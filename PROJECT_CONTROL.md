@@ -209,3 +209,14 @@ Prepare detailed acceptance criteria and tests before implementation.
 - GitHub compare at this review: candidate branch `12 commits ahead and 0 behind` `main`. The latest branch head includes both the source fix and this audit register update.
 - Production alias, SSO protection, project secrets and billing settings were not changed. No browser automation or metered test was run. No spend incurred or approved.
 - Phase 1 remains NOT PASSED at provisional 68% implementation estimate. Browser/device runtime acceptance and PNG export verification remain mandatory; Phase 2 remains blocked.
+
+
+### Accessibility and candidate redeployment increment — 2026-12-17
+
+- Additional source audit confirmed all 13 form controls have associated labels (the signature checkbox is labelled by its wrapping label); all JavaScript ID references resolve; no `innerHTML` assignment was found in the app script; the export status uses a polite live region.
+- Added a polite, atomic live announcement for the character count and a named group for the nine typography style buttons. Source commit: `f89c3ef084ce8f834c6ef40326a1cfcf4b71c188`; source blob SHA: `97e55720062640cda7095bab0b11b5a9ea1b8495`.
+- Latest Preview deployment: `https://texture-beautiful-text-b1y58geo3.vercel.app`; deployment ID `dpl_CeuZhUKXKHmGYE6nDmu5axGsXddP`; state `READY`; no production alias.
+- Authenticated fetch returned HTTP 200; served source includes the new live count announcement and named style group. This does not verify screen-reader output, keyboard navigation or browser behaviour.
+- Branch comparison: 14 commits ahead, 0 behind `main` at audit time.
+- Accessibility increment is source-only. Contrast, screen reader, keyboard and touch acceptance remain untested. No browser automation, production promotion, SSO modification or spend occurred.
+- Phase 1 remains NOT PASSED. Phase 2 remains blocked.
