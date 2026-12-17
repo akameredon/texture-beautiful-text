@@ -143,3 +143,18 @@ Prepare detailed acceptance criteria and tests before implementation.
 | Date | Event | Evidence / decision |
 |---|---|---|
 | 2026-12-17 | Baseline source inspected; Phase 1 audit opened | Commit `a7365ef780e4eb4bed9e9993926805016c5621aa`; three source files reviewed; Phase 1 not accepted. |
+
+
+### Static QA continuation — 2026-12-17
+
+- Rechecked Vercel project and deployment through the authenticated project connection. The candidate deployment is still `READY`, points to branch `phase-1/final-qa-candidate` and source commit `a2faabc148fb0301d61a83bb54127ba24757f1b0`. Project SSO protection remains enabled for non-custom domains. Production aliases were not changed.
+- Rechecked GitHub compare: candidate is 4 commits ahead of `main`, 0 behind. The earlier 3-commits-ahead note above is superseded by this verified count.
+- Re-read the complete candidate `index.html` and performed a source-level parity/failure-path inspection. This is static inspection only; no browser runtime or PNG file was executed.
+- Static findings to address before sign-off:
+  1. Preview-only style effects are not all represented in SVG export: Romantic italic styling, Playful rotation, and several CSS text shadows/glows (Vibrant, Street, Futuristic) are absent from the SVG text attributes/effects. This creates known preview/export visual differences.
+  2. The preview signature is styled at 9 CSS pixels while the SVG signature is fixed at 18 export pixels. The apparent signature size therefore is not derived from the same shared layout scale.
+  3. Preview surface textures are rendered with a CSS `:after` overlay at the same stacking level as the words, whereas SVG texture elements are emitted before the text. Their compositing order may differ and needs screenshot verification.
+  4. The typography measurement helper does not include style-specific italic font state in its canvas font string. This can make Romantic text measurement differ from its actual preview glyph metrics.
+  5. The preview layout calls canvas text measurement without a guarded fallback when a 2D context cannot be created. Export reports a caught failure, but preview failure-state handling is not demonstrated.
+- No changes were made to production, Vercel SSO, secrets, billing or wallet usage. No browser automation was run and no spend was incurred or approved.
+- Current disposition: Phase 1 remains NOT PASSED. Fix the source-level parity issues on the isolated candidate branch, then complete authorised browser/device acceptance and regression testing before sign-off. Do not promote or begin Phase 2.
