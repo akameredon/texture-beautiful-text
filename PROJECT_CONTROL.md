@@ -23,11 +23,47 @@ Percentages below are provisional completion estimates informed by source inspec
 
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
-| 1 | Core beauty engine | 89% | Candidate deployed; automated acceptance passed in Chromium, Firefox and WebKit; physical-device, human screen-reader and final sign-off gates remain |
-| 2 | More beauty, more expression | 0% | Planned; blocked pending Phase 1 sign-off |
+| 1 | Core beauty engine | 100% | **PASSED — owner sign-off with explicitly documented accepted limitations** (2026-12-17); candidate-only; production not promoted |
+| 2 | More beauty, more expression | 0% | **Unblocked — Phase 1 sign-off recorded; not yet started** |
 | 3 | Social publishing formats | 0% | Planned |
 | 4 | Creation workflow and retention | 0% | Planned |
 | 5 | Quality, growth and sustainable business | 0% | Planned |
+
+
+
+## FORMAL PHASE 1 CLOSURE — OWNER SIGN-OFF (2026-12-17)
+
+<badge>Phase 1: PASSED WITH ACCEPTED LIMITATIONS</badge>
+
+The user explicitly instructed: **“Pass phase 1.”** This is recorded as the project owner's formal acceptance and sign-off of Phase 1 with the exceptions below. The phase is closed for workflow purposes; this is not a claim that every physical-device, assistive-technology or human test was performed.
+
+### Final candidate evidence
+- Source branch: `phase-1/final-qa-candidate`.
+- Latest source commit: `b245a6cb2dfb23cf8571abdb307e63fcd1684e97`; `index.html` blob `5c7d699246f0c4c334b51e5956e569acf8a6e15b`.
+- Latest preview deployment: `dpl_GSLhJt2jkCJXpR7XJ27XyadVxiXW`, URL `https://texture-beautiful-text-1lsmcpbyi.vercel.app`, state READY, no production alias; Vercel source metadata matches the latest source commit.
+- Production URL and aliases were not changed. Preview SSO protection remains enabled.
+- Latest-candidate browser tests: all four PNG formats exported with exact dimensions in Chromium; square PNG exported with exact dimensions in Firefox and WebKit; no JavaScript page errors in these runs.
+- Injected SVG image-decode failure produced the explicit “Export failed: The design image could not be decoded.” state; export controls were restored and no uncaught page errors occurred.
+- Stress sample: 1,000-character text exported in Chromium. This is a smoke test, not a low-end-device benchmark.
+- StyleLock: rich HTML + plain-text clipboard payload read back; pasted contenteditable retained the selected per-letter colours, Cormorant Garamond font and background; PNG clipboard produced `image/png`; plain-text copy passed; permission-denied messages were checked. Third-party destination applications may still strip formatting.
+- Mobile viewport emulation at 390px showed all three StyleLock controls and no horizontal overflow. This is not physical-device acceptance.
+
+### Accepted limitations and deferred work
+The owner's sign-off accepts these as documented limitations/deferred items rather than representing them as completed tests:
+1. No physical iPhone/Android device or native Safari test was performed.
+2. No live VoiceOver/NVDA session or independent human accessibility review was performed.
+3. Low-end physical-device performance, sustained memory use and long-session testing remain unmeasured.
+4. Fabric texture and broader dot/shape decoration treatments remain unimplemented.
+5. Custom foreground/background colour pairs do not yet receive automatic contrast validation; built-in preset sampling passed the recorded minimum threshold.
+6. The full Colour Symphony catalogue is staged scope; only the documented first slice is implemented. Direct per-character overrides, saved named palettes, image palette extraction, advanced gradient geometry, effects, word backgrounds/highlighting, animation and additional export formats are deferred.
+7. Paste fidelity across every third-party application cannot be guaranteed; only browser clipboard and contenteditable acceptance was performed.
+8. The exact metered browser-session charge was not exposed in the test result and remains to be reconciled against billing records. No amount is invented here.
+
+### Workflow decision
+- Phase 1 is **CLOSED / PASSED WITH ACCEPTED LIMITATIONS** by explicit owner sign-off.
+- Phase 2 is now **UNBLOCKED**, but has not started.
+- This sign-off does **not** authorise production promotion. Production remains unchanged until a separate deployment decision and production acceptance.
+- Historical audit entries below are retained as evidence of the state at the time; this closure record supersedes their earlier “Phase 1 NOT PASSED” status statements.
 
 ## Phase 1 — Core beauty engine audit
 
