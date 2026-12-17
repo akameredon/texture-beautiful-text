@@ -238,3 +238,12 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Added one shared `frameColor()` rule and applied it to both preview and SVG export. Source commit: `42015acf507ff0db48db403e80457c64bd9b312f`; `index.html` blob SHA: `f461808509fbd87cb96e44396533916fce3c8878`.
 - Candidate preview redeployed: `https://texture-beautiful-text-mzdxyjnp7.vercel.app`; deployment ID `dpl_8k25z7DYQ2FYcbggxh81P5FFEHhP`; Vercel state `READY`; target is an unaliased preview. Authenticated fetch returned HTTP 200 and confirmed the shared frame-colour helper is present in served HTML and referenced by both preview and export code.
 - This verifies source delivery only. No browser interaction, screenshot comparison, PNG download, or real-device acceptance has been performed. Phase 1 remains NOT PASSED; Phase 2 remains blocked. Production alias and SSO protection remain unchanged. No metered browser test or cash spend was incurred or approved.
+
+
+### PNG export state-race remediation — 2026-12-17
+
+- Further source audit identified a user-interaction race: while PNG export awaited web-font readiness, editor controls remained active. A user could change text, style, or output format after export captured settings, potentially creating a mismatch between the canvas dimensions and displayed design.
+- Export now temporarily disables editor controls and restores each control's prior disabled state in `finally`, including after export errors. This prevents editor-state changes during asynchronous export.
+- Source commit: `f61aed7f3ed71954ccaf456934812b1a8902179b`; `index.html` blob SHA: `c26bdc7a9c921d607ef921c3cfe38de4856d7e05`.
+- Candidate preview: `https://texture-beautiful-text-2gqxe0c1p.vercel.app`; deployment ID `dpl_5m9NcvHQW5V85LxVQDwThroRuukg`; Vercel state `READY`. Authenticated fetch returned HTTP 200 and confirmed the control-lock and restoration code in served HTML.
+- This is a source-level race-condition remediation and delivery check, not a demonstrated browser test. No PNG was downloaded or inspected. Phase 1 remains NOT PASSED; Phase 2 remains blocked. Production remains unchanged. No metered browser session or cash spend was used.
