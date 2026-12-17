@@ -158,3 +158,15 @@ Prepare detailed acceptance criteria and tests before implementation.
   5. The preview layout calls canvas text measurement without a guarded fallback when a 2D context cannot be created. Export reports a caught failure, but preview failure-state handling is not demonstrated.
 - No changes were made to production, Vercel SSO, secrets, billing or wallet usage. No browser automation was run and no spend was incurred or approved.
 - Current disposition: Phase 1 remains NOT PASSED. Fix the source-level parity issues on the isolated candidate branch, then complete authorised browser/device acceptance and regression testing before sign-off. Do not promote or begin Phase 2.
+
+
+### Candidate parity remediation and redeployment — 2026-12-17
+
+- Implemented a source-level parity pass on the isolated candidate branch. Romantic italic state is now included in canvas measurement and SVG output; Playful rotation and the Vibrant/Street/Futuristic text effects are represented in SVG; signature font sizing and letter spacing are scaled from the preview dimensions; preview stacking order was adjusted so surface texture sits beneath the words.
+- JavaScript syntax validation of the candidate inline script passed using a parser-only compile check. This does not execute the app and is not a substitute for browser testing.
+- Updated source file: `index.html`, blob SHA `138224cd226c30da98e76d1a317454d29fe40341`.
+- Source commit: `124b94e79c4d9ef00e1f6ec211b8b83b1c237999`.
+- Fresh Vercel preview deployment created from that exact source: `https://texture-beautiful-text-rn625qkcx.vercel.app`, deployment `dpl_FzBU2v49mk4reNP6zxSa8JddDCz9`, state `READY`. This deployment is newer than the prior candidate URL; use this URL for any next acceptance work. It does not change production.
+- Latest GitHub comparison: candidate is 6 commits ahead of `main`, 0 behind. This supersedes the earlier 4-commit count above.
+- Vercel project SSO protection still applies to non-custom preview domains. No bypass link was generated and no protection setting was changed. No interactive browser/device test or PNG export test has been performed. No spend was incurred or approved.
+- Phase 1 remains NOT PASSED. Next gate is authorised runtime acceptance against the new preview, defect logging/fixes, regression checks and formal sign-off. Phase 2 remains blocked.
