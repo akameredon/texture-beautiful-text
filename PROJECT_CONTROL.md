@@ -92,6 +92,13 @@ These are risks identified by source inspection, not assertions that each has al
 
 ### Phase 1 remediation activity — 2026-12-17
 
+- Follow-up code review found and fixed a critical preview/export scale mismatch: preview typography now scales from export coordinates to the actual preview width. Decoration visibility now respects the selected frame setting.
+- Further hardening: uppercase styles are measured after case conversion; long-word splitting now uses Unicode grapheme clusters where `Intl.Segmenter` is available; preview recomputes on viewport resize and after web fonts finish loading.
+- Fetch verification: production alias `https://texture-beautiful-text.vercel.app` is publicly readable but is a different, older UI build (it still shows the earlier format selector and 2× export details). The new preview returns Vercel `login_required` due project SSO protection.
+- No interactive browser test has been run: browser automation is metered and would consume wallet credits; the approved project cash spend remains ₦0. Do not incur that cost without explicit approval.
+- The latest preview deployment is READY, but this is deployment readiness only; client-side rendering, controls and PNG download remain unverified in a real browser.
+
+
 - Created isolated branch: `phase-1/core-engine-remediation`.
 - Commit `f45ca75937a7d1791d8ef4914dbc9b94b00719cd`: replaced heuristic font sizing with measured wrapping/fitting; added typography controls, palette, texture, decoration and export handling.
 - Commit `5a24286aa4a725ef9dca28feed4ad89e2c60aab2`: corrected preview/export gradient handling so default gradient looks remain visible while custom colours remain selectable.
@@ -100,7 +107,7 @@ These are risks identified by source inspection, not assertions that each has al
 - Vercel project SSO protection is enabled for non-custom domains. The preview URL may require authorised access. A web fetch could not access the preview, so no browser-render or interaction test is claimed.
 - Vercel build-event query returned no events; runtime log query returned no records. This is not proof of zero client-side errors.
 - Remaining mandatory work: browser/device acceptance for short/long text, long unbroken strings, blank lines, emoji and non-Latin text; verify preview/export parity and all four dimensions; test failed font/network and null-blob export paths; accessibility and mobile/desktop checks.
-- Current Phase 1 estimate is 50% implementation progress only, not a QA score or acceptance. Phase 1 remains NOT PASSED. Phase 2 remains blocked.
+- Current Phase 1 estimate is 60% implementation progress only, not a QA score or acceptance. Phase 1 remains NOT PASSED. Phase 2 remains blocked.
 
 ## Phase 2 — More beauty, more expression
 
