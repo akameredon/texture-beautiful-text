@@ -336,3 +336,12 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Mobile emulation at 390px: all three controls visible; document width equals viewport width (no horizontal overflow); no page errors.
 - Destination applications are not universal: acceptance confirms clipboard payload creation and Chromium clipboard readback, not identical formatting in every third-party paste target. Native iOS/Safari and physical-device acceptance remain outstanding.
 - StyleLock implementation is **browser-tested, not fully accepted** pending native mobile/browser and destination-app compatibility checks. Phase 1 remains **NOT PASSED**; Phase 2 remains blocked; production remains unchanged.
+
+### StyleLock follow-up fix and paste-target validation — 2026-12-17
+- Fixed HTML escaping in the outer rich-clipboard wrapper's font-family declaration after an actual contenteditable paste test exposed malformed markup.
+- Fix commit: `b245a6cb2dfb23cf8571abdb307e63fcd1684e97`.
+- Latest candidate preview: `https://texture-beautiful-text-1lsmcpbyi.vercel.app` (deployment `dpl_GSLhJt2jkCJXpR7XJ27XyadVxiXW`, READY, no aliases, target null; SSO retained).
+- Retested paste into a browser contenteditable: formatted text inserted; wrapper background remained #111; pasted glyphs retained individual colours and Cormorant Garamond font styling; no page errors.
+- Re-ran PNG clipboard copy on the latest candidate after waiting for font readiness: clipboard read returned `image/png`; success status shown; no page errors.
+- The browser's internal contenteditable is a controlled test target, not proof that every external app preserves all styles. Native Safari/iOS and real destination apps still need acceptance.
+- Phase 1 remains **NOT PASSED**; Phase 2 remains blocked; production remains unchanged.
