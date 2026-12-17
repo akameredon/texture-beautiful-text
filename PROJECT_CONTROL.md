@@ -275,3 +275,12 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Accessibility checks: all 13 form controls expose associated labels; the nine-style group has an accessible name and `aria-pressed` state; the character counter has a polite live region; keyboard navigation exposes a visible focus outline. Actual VoiceOver/NVDA announcements remain untested.
 - Runtime result: no JavaScript page errors were observed in the main Chromium, Firefox or WebKit runs. This is browser automation evidence, not physical-device or human sign-off.
 - Phase 1 provisional completion estimate updated from 69% to 89% to reflect implemented and browser-verified work. This is not a passed-phase or production-readiness claim. Phase 1 remains NOT PASSED pending physical-device testing, screen-reader/human accessibility review, performance review, closure of acknowledged feature gaps or explicit scope acceptance, and formal sign-off. Phase 2 remains blocked.
+
+
+### Branding refinement — 2026-12-17
+
+- Implemented the requested wordmark treatment: only the **U** in **TEXTURE** is blue (`#1677ff`); the remaining letters are explicitly near-black (`#171717`). The tagline retains its muted neutral colour.
+- Source commit: `f624af6b8844632571586ff9d76d36402156a761`.
+- Preview deployment: `dpl_FM6ztx5ivfehfEfR2ZgwHzH9gaNA` — READY, unaliased preview.
+- Browser verification: HTTP 200; computed wordmark colour `rgb(23, 23, 23)`; U colour `rgb(22, 119, 255)`; tagline remains muted; no JavaScript page errors and no horizontal overflow at 390px viewport width.
+- Production alias remains unchanged. Phase 1 status remains NOT PASSED pending the outstanding physical-device, assistive-technology, performance and formal acceptance gates.
