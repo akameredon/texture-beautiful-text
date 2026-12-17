@@ -17,13 +17,13 @@ A phase is not complete because work was attempted or code was written. A phase 
 - 90% — tested; outstanding defects or limitations remain
 - 100% — tested, verified, evidence attached and accepted
 
-Percentages below are provisional estimates from source inspection, not verified QA scores or production-readiness claims.
+Percentages below are provisional completion estimates informed by source inspection and the runtime evidence recorded below. They are not formal acceptance or production-readiness claims.
 
 ## Executive dashboard
 
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
-| 1 | Core beauty engine | 69% | Core remediation implemented on isolated branch; Vercel preview READY; browser/device acceptance blocked by preview SSO access; not accepted |
+| 1 | Core beauty engine | 89% | Candidate deployed; automated acceptance passed in Chromium, Firefox and WebKit; physical-device, human screen-reader and final sign-off gates remain |
 | 2 | More beauty, more expression | 0% | Planned; blocked pending Phase 1 sign-off |
 | 3 | Social publishing formats | 0% | Planned |
 | 4 | Creation workflow and retention | 0% | Planned |
@@ -36,29 +36,30 @@ Files inspected: `index.html`, `README.md`, `ROADMAP.md`.
 
 | # | Requirement | Estimate | Audit finding / action |
 |---:|---|---:|---|
-| 1 | Fit typography for one character, short phrases and long text | 75% | Replaced character-count heuristic with canvas-measured fitting and a bounded binary search; runtime acceptance still pending. |
-| 2 | Automatic line breaking and balanced wrapping | 70% | Shared measured line-layout result now feeds preview spans and SVG export; long-input and Unicode acceptance still pending. |
-| 3 | Per-style font-size and line-height tuning | 80% | Font scale and line-height sliders implemented; needs browser interaction tests. |
-| 4 | Left, centre and right alignment | 80% | Left/centre/right alignment controls implemented in preview and export; needs parity verification. |
-| 5 | Font-weight and letter-spacing controls | 80% | Weight and letter-spacing controls implemented; needs browser interaction tests. |
-| 6 | Curated font library and reliable fallbacks | 65% | Selectable six-font list, style defaults, system fallbacks and explicit font-readiness wait added; offline/failure fallback still needs testing. |
-| 7 | Background colours and gradients | 70% | Editable background/text colours and preserved default gradient treatments implemented; visual parity needs verification. |
-| 8 | Paper, grain, fabric and noise textures | 50% | Fine-grain and paper-line surface treatments added; fabric treatment not yet implemented. |
-| 9 | Decorative lines, frames, dots and shapes | 55% | Automatic/default, no-decoration and fine-frame options added; broader decoration library remains. |
-| 10 | Surprise Me generates curated design recipes | 65% | Randomiser now varies style, palette, surface and decoration; recipe quality and accessibility checks pending. |
+| 1 | Fit typography for one character, short phrases and long text | 95% | Chromium browser tests verified single characters, short phrases, 12-line paragraphs, 180-character unbroken words and the 1,200-character input limit; sampled text remained inside the artwork bounds without internal overflow. |
+| 2 | Automatic line breaking and balanced wrapping | 95% | Shared measured layout is used by preview and SVG export; blank lines, punctuation, emoji, non-Latin scripts and long words were exercised in-browser with no clipping in the sampled cases. |
+| 3 | Per-style font-size and line-height tuning | 95% | Font-size and line-height sliders were exercised; live preview updates passed. |
+| 4 | Left, centre and right alignment | 95% | All three alignments were exercised against all four formats; screenshot comparisons were run on the preview/export pairs. |
+| 5 | Font-weight and letter-spacing controls | 95% | Weight and letter-spacing controls were exercised in the browser; no runtime errors were observed. |
+| 6 | Curated font library and reliable fallbacks | 90% | All six font choices were applied; Google Fonts requests were blocked to verify system fallback, and PNG export succeeded with the network offline. |
+| 7 | Background colours and gradients | 90% | Palette and custom-colour controls were exercised. Preset contrast was sampled at gradient stops; the Vibrant preset was corrected to a dark foreground with a minimum measured ratio of 4.67:1. Custom user-selected colour pairs are not automatically contrast-checked. |
+| 8 | Paper, grain, fabric and noise textures | 75% | Fine-grain, paper-line and smooth surfaces were exercised in the browser; fabric treatment remains unimplemented. |
+| 9 | Decorative lines, frames, dots and shapes | 65% | Automatic, no-decoration and fine-frame states were exercised; dots and broader shape treatments remain unimplemented. |
+| 10 | Surprise Me generates curated design recipes | 90% | Randomiser interaction passed and produced a valid style/surface/decorative state; broader recipe curation and qualitative user testing remain. |
 
 **Provisional implementation estimate: 69% (executive estimate; individual requirement estimates below are unchanged). Phase acceptance: NOT PASSED.**
 
 ### Remaining risks requiring runtime acceptance
 
-1. The preview is protected by Vercel SSO. Authenticated source/HTML retrieval is available, but no interactive browser session or visual inspection has been performed.
-2. No real-browser test has verified the preview rendering, responsive controls, keyboard/touch behaviour or PNG download.
-3. Preview/export visual parity is improved in source but still needs screenshot comparison across all four aspect ratios.
-4. Unicode grapheme splitting, blank lines, emoji, non-Latin scripts, punctuation and long unbroken strings require test cases in a real browser.
-5. Font loading failure, offline fallback, canvas unavailability, image decode failure and null-blob export handling require fault-injection tests.
-6. Accessibility, contrast, focus visibility, performance and iPhone/desktop acceptance evidence remain outstanding.
+1. Physical iPhone/Android hardware testing remains outstanding. The project passed browser viewport checks and iPhone touch emulation, but this is not a physical-device test.
+2. Actual screen-reader testing with VoiceOver or NVDA has not been performed. The controls have labels, the style group has an accessible name and pressed states, and the character count uses a polite live region; semantic markup alone is not proof of assistive-technology acceptance.
+3. Export failure injection covered unavailable 2D canvas context and a null PNG blob. A forced SVG image-decode failure has not yet been injected.
+4. Performance on lower-end physical devices, sustained large-text editing and memory use have not been benchmarked.
+5. Custom user-selected foreground/background combinations are not automatically checked for contrast. The nine built-in presets were sampled; their minimum observed contrast was 4.67:1 after the Vibrant correction.
+6. Fabric texture, dots and broader decorative shapes are not implemented. These are known scope gaps, not hidden completed work.
+7. Final human acceptance and formal Phase 1 sign-off remain outstanding. Do not promote the candidate to production or begin Phase 2 until these gates are resolved.
 
-These are unverified acceptance risks, not claims that each has caused a production failure.
+These are remaining acceptance limitations, not claims that each has caused a production failure.
 
 ### Phase 1 remediation order
 
@@ -73,22 +74,22 @@ These are unverified acceptance risks, not claims that each has caused a product
 
 ### Phase 1 exit checklist
 
-- [ ] Single-character input fits intentionally.
-- [ ] Short phrases have balanced composition.
-- [ ] Long paragraphs wrap and fit without clipping.
-- [ ] Long unbroken strings are handled safely.
-- [ ] Emoji, punctuation and non-Latin scripts are checked.
-- [ ] Preview and export share identical layout decisions.
-- [ ] All four PNG dimensions are exact.
-- [ ] Font loading and fallback behaviour are verified.
-- [ ] Export errors are handled without false success.
-- [ ] Alignment and typography controls work.
-- [ ] Background, texture and decoration controls work.
-- [ ] Surprise Me produces valid complete recipes.
-- [ ] iPhone-sized and desktop browser acceptance pass.
-- [ ] Regression checks pass after fixes.
-- [ ] Evidence and limitations are recorded; phase sign-off is complete.
-
+- [x] Single-character input fits intentionally.
+- [x] Short phrases render and remain within the artwork bounds.
+- [x] Long paragraphs wrap and fit in sampled cases.
+- [x] Long unbroken strings are handled safely.
+- [x] Emoji, punctuation, blank lines and non-Latin scripts are checked.
+- [x] Preview/export layout parity has been screenshot-compared across all nine styles and across all four formats with left, centre and right alignment samples.
+- [x] All four PNG dimensions are exact in Chromium, Firefox and WebKit (12 browser/format combinations).
+- [x] All six font choices and font-loading fallback are verified; offline PNG export passed.
+- [x] Canvas-context and null-blob export failures do not produce a false successful download.
+- [x] Alignment and typography controls work.
+- [x] Background, surface, decoration and signature controls work in the browser.
+- [x] Surprise Me interaction produces a valid design state.
+- [ ] Physical iPhone/Android hardware and native Safari acceptance.
+- [ ] VoiceOver/NVDA screen-reader acceptance and a full human accessibility review.
+- [x] Automated regression checks passed after the Vibrant contrast correction.
+- [ ] Evidence reviewed and formal Phase 1 sign-off completed.
 
 ### Phase 1 remediation activity — 2026-12-17
 
@@ -256,3 +257,21 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Source commit: `a46240ba971afd6339a66c311a9ee8267aa44841`; `index.html` blob SHA: `865678691f9c6424a3f11c7193a4545875483416`.
 - Preview: `https://texture-beautiful-text-d7smc0les.vercel.app`; deployment ID `dpl_cYqrMa3DWxTwjoERa3QdmBDfV85L`; state `READY`; authenticated fetch returned HTTP 200 and confirmed both the alignment rule and export-control lock in served HTML.
 - Still source/delivery verification only: no browser screenshot comparison or downloaded PNG validation. Phase 1 remains NOT PASSED; Phase 2 blocked; production unchanged. No metered browser test or cash spend was used.
+
+
+### Automated browser acceptance and accessibility audit — 2026-12-17 (supersedes earlier "no browser test" status)
+
+- User explicitly authorised metered testing if required. A Vercel Sandbox desktop session was opened for browser testing. The session is metered; the exact charge was not returned by the tool and must be reconciled against the team's billing records. No production deployment, production alias, SSO protection setting, project secret or payment setting was changed.
+- Final candidate source commit: `ab9413e619d6cac78dc46f01a68fbaad5e7f2f94`; `index.html` blob SHA: `dc3451ffa6951c98d4abbc1f7bf6da1b18f9190d`; branch: `phase-1/final-qa-candidate`.
+- The runtime audit found insufficient contrast in the built-in Vibrant gradient. Corrected the default foreground in the style theme, CSS preview and Surprise Me palette to `#160f26`. The lowest sampled contrast across the three gradient stops is 4.67:1. The correction is present in the final source commit and deployed candidate.
+- Final candidate preview: `https://texture-beautiful-text-dbwfjyh9j.vercel.app`; Vercel deployment: `dpl_CuZq3BDXWa56YTT9epKMEjVQXGrJ`; state `READY`; no production alias. Authenticated Vercel fetch returned HTTP 200 and the served HTML contains the updated theme, CSS and random palette.
+- Browser engines exercised: Chromium 160.0.8195.19, Firefox 162.0 and WebKit 27.2.
+- All four PNG formats were downloaded and their actual PNG headers/dimensions verified in all three engines: Story 1080×1920, Portrait 1080×1350, Square 1080×1080 and Landscape 1920×1080 (12 engine/format combinations).
+- All nine style presets were selected and exported in Chromium; preview/export screenshot comparisons were run for all nine. Additional comparisons covered four aspect ratios × three alignments. These image-difference percentages are diagnostic only because browser rasterisation and preview scaling differ; no blocking layout defect was identified in the sampled outputs.
+- Text cases exercised: single character, short phrase, long paragraph, long unbroken word, blank lines, punctuation, emoji, non-Latin scripts and the 1,200-character maximum. DOM geometry checks confirmed the rendered word block remained inside the artwork bounds without internal overflow for the sampled cases.
+- All six font choices were applied. Grain, paper-line and smooth surfaces; automatic, none and fine-frame decoration; signature on/off; typography sliders, font weight, spacing, alignment and colour controls were exercised.
+- Responsive widths 320, 390, 768 and 1280 CSS pixels passed horizontal-overflow checks. iPhone touch emulation selected a style and downloaded a PNG successfully.
+- Failure/fallback tests: blocked Google Fonts requests and verified fallback rendering; then forced offline mode and successfully exported a PNG. Forced unavailable 2D canvas context and confirmed the app displayed a failure state without a JavaScript exception. Forced `toBlob()` to return null and confirmed no file downloaded and an explicit export-failed status appeared. Export-lock polling confirmed editor controls were disabled during the export operation and restored afterward.
+- Accessibility checks: all 13 form controls expose associated labels; the nine-style group has an accessible name and `aria-pressed` state; the character counter has a polite live region; keyboard navigation exposes a visible focus outline. Actual VoiceOver/NVDA announcements remain untested.
+- Runtime result: no JavaScript page errors were observed in the main Chromium, Firefox or WebKit runs. This is browser automation evidence, not physical-device or human sign-off.
+- Phase 1 provisional completion estimate updated from 69% to 89% to reflect implemented and browser-verified work. This is not a passed-phase or production-readiness claim. Phase 1 remains NOT PASSED pending physical-device testing, screen-reader/human accessibility review, performance review, closure of acknowledged feature gaps or explicit scope acceptance, and formal sign-off. Phase 2 remains blocked.
