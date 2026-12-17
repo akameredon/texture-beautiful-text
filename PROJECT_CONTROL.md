@@ -230,3 +230,11 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Latest preview deployment: `dpl_CeuZhUKXKHmGYE6nDmu5axGsXddP`, URL `https://texture-beautiful-text-b1y58geo3.vercel.app`, state READY. Authenticated fetch confirmed HTTP 200 and both markup changes in the served page.
 - A follow-up source check confirmed the signature checkbox is labelled by its wrapping label; all 13 form controls have associated labels; all JavaScript ID selectors resolve; no `innerHTML` assignment was found in the app script.
 - This is not a screen-reader or keyboard test. Contrast, actual announcements, touch, browser rendering and PNG export remain unverified. Phase 1 remains NOT PASSED; Phase 2 remains blocked. No production promotion or spend.
+
+
+### Frame colour parity correction — 2026-12-17
+
+- Static source audit found a reproducible mismatch in the frame colour rule: an explicitly enabled frame on non-Luxury/non-Futuristic styles used the selected text colour in CSS preview but purple in SVG/PNG export.
+- Added one shared `frameColor()` rule and applied it to both preview and SVG export. Source commit: `42015acf507ff0db48db403e80457c64bd9b312f`; `index.html` blob SHA: `f461808509fbd87cb96e44396533916fce3c8878`.
+- Candidate preview redeployed: `https://texture-beautiful-text-mzdxyjnp7.vercel.app`; deployment ID `dpl_8k25z7DYQ2FYcbggxh81P5FFEHhP`; Vercel state `READY`; target is an unaliased preview. Authenticated fetch returned HTTP 200 and confirmed the shared frame-colour helper is present in served HTML and referenced by both preview and export code.
+- This verifies source delivery only. No browser interaction, screenshot comparison, PNG download, or real-device acceptance has been performed. Phase 1 remains NOT PASSED; Phase 2 remains blocked. Production alias and SSO protection remain unchanged. No metered browser test or cash spend was incurred or approved.
