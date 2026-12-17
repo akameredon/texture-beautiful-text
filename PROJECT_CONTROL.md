@@ -170,3 +170,13 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Latest GitHub comparison: candidate is 6 commits ahead of `main`, 0 behind. This supersedes the earlier 4-commit count above.
 - Vercel project SSO protection still applies to non-custom preview domains. No bypass link was generated and no protection setting was changed. No interactive browser/device test or PNG export test has been performed. No spend was incurred or approved.
 - Phase 1 remains NOT PASSED. Next gate is authorised runtime acceptance against the new preview, defect logging/fixes, regression checks and formal sign-off. Phase 2 remains blocked.
+
+
+### Authenticated deployment inspection — 2026-12-17
+
+- Used the connected Vercel account's protected-deployment fetch capability to retrieve the latest candidate URL. The deployment returned HTTP 200 and the complete HTML document; this confirms the deployed page is being served and matches the candidate deployment metadata.
+- Latest deployment: `dpl_FzBU2v49mk4reNP6zxSa8JddDCz9`; URL: `https://texture-beautiful-text-rn625qkcx.vercel.app`; source commit: `124b94e79c4d9ef00e1f6ec211b8b83b1c237999`; state: `READY`.
+- Latest GitHub source blob SHA for `index.html`: `138224cd226c30da98e76d1a317454d29fe40341`. The retrieved HTML contains the current typography controls, measured line layout, SVG/PNG export flow, palette, texture and decoration controls, and the latest preview/export parity changes.
+- Clarification to earlier SSO notes: anonymous preview access remains blocked by project SSO, but the authenticated Vercel fetch route can retrieve the HTML without changing SSO settings or making the deployment public. This route does not execute client-side JavaScript or provide real-browser interaction evidence.
+- No browser interaction, touch/keyboard, screenshot parity, PNG download, offline/font-failure or device test has yet been executed. No metered desktop/browser automation was started; no spend was incurred or authorised.
+- Production alias and project protection settings remain unchanged. Phase 1 remains NOT PASSED; Phase 2 remains blocked.
