@@ -92,11 +92,11 @@ These are risks identified by source inspection, not assertions that each has al
 
 ### Phase 1 remediation activity — 2026-12-17
 
-- Created isolated branch: `phase-1/core-engine-remediation`.
-- Commit `f45ca75937a7d1791d8ef4914dbc9b94b00719cd`: replaced heuristic font sizing with measured wrapping/fitting; added typography controls, palette, texture, decoration and export handling.
-- Commit `5a24286aa4a725ef9dca28feed4ad89e2c60aab2`: corrected preview/export gradient handling so default gradient looks remain visible while custom colours remain selectable.
-- Preview deployment: `https://texture-beautiful-text-m24cmbti4.vercel.app`, deployment `dpl_4NQrP18MuuRLVTCsHYafQF2EntR4`, Vercel state `READY`.
-- The Git repository is not linked to the Vercel project, so the preview was created from the branch source as a direct file deployment; it is not an automatic Git preview and does not update production.
+- Created isolated working branch `phase-1/core-engine-remediation`, then recreated the final implementation on clean branch `phase-1/core-engine-remediation-clean` from the latest main to eliminate branch divergence.
+- Final clean-branch commit `2d2376ab323f87adba1eaa6af34ec9a9ddc26275`: replaced heuristic font sizing with measured wrapping/fitting; added typography controls, palette, texture, decoration and export handling.
+- The final commit also corrects preview/export gradient handling so default gradient looks remain visible while custom colours remain selectable.
+- Latest preview deployment: `https://texture-beautiful-text-6ja8zvzb8.vercel.app`, deployment `dpl_ELtzBVEm6CxM3YQwusBJmbMSWVan`, Vercel state `READY`, metadata identifies final clean-branch commit `2d2376ab323f87adba1eaa6af34ec9a9ddc26275`.
+- The Git repository is not linked to the Vercel project, so the preview was created from the branch source as a direct file deployment; it is not an automatic Git preview and does not update production. The clean branch is one commit ahead of main and has no behind commits.
 - Vercel project SSO protection is enabled for non-custom domains. The preview URL may require authorised access. A web fetch could not access the preview, so no browser-render or interaction test is claimed.
 - Vercel build-event query returned no events; runtime log query returned no records. This is not proof of zero client-side errors.
 - Remaining mandatory work: browser/device acceptance for short/long text, long unbroken strings, blank lines, emoji and non-Latin text; verify preview/export parity and all four dimensions; test failed font/network and null-blob export paths; accessibility and mobile/desktop checks.
