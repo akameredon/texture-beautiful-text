@@ -180,3 +180,12 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Clarification to earlier SSO notes: anonymous preview access remains blocked by project SSO, but the authenticated Vercel fetch route can retrieve the HTML without changing SSO settings or making the deployment public. This route does not execute client-side JavaScript or provide real-browser interaction evidence.
 - No browser interaction, touch/keyboard, screenshot parity, PNG download, offline/font-failure or device test has yet been executed. No metered desktop/browser automation was started; no spend was incurred or authorised.
 - Production alias and project protection settings remain unchanged. Phase 1 remains NOT PASSED; Phase 2 remains blocked.
+
+
+### Accessibility refinement — 2026-12-17
+
+- Added visible keyboard focus indicators for buttons and style choices, and exposed the selected design style through `aria-pressed` on each style button. This improves keyboard discoverability and communicates selection state to assistive technology.
+- Source commit: `46b35640382ebfe469222969a8729ba10256ed9f`; updated `index.html` source was deployed to preview `https://texture-beautiful-text-8hzv5ss8e.vercel.app`, deployment `dpl_JA2YNmhHzfmzqrf37xeJw1cCVrgu`, state `READY`.
+- The latest deployment is a preview only. Production aliases and SSO settings were not changed.
+- The deployment was fetched through the authenticated Vercel route; HTTP response and presence of the new focus/ARIA source markers were checked. This is deployment/source verification, not a browser-based accessibility audit. Keyboard navigation, screen-reader announcement, touch, visual parity and PNG export remain untested.
+- Phase 1 remains NOT PASSED. No spend was incurred or approved; Phase 2 remains blocked.
