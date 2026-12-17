@@ -284,3 +284,14 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Preview deployment: `dpl_FM6ztx5ivfehfEfR2ZgwHzH9gaNA` — READY, unaliased preview.
 - Browser verification: HTTP 200; computed wordmark colour `rgb(23, 23, 23)`; U colour `rgb(22, 119, 255)`; tagline remains muted; no JavaScript page errors and no horizontal overflow at 390px viewport width.
 - Production alias remains unchanged. Phase 1 status remains NOT PASSED pending the outstanding physical-device, assistive-technology, performance and formal acceptance gates.
+
+
+### Branded PNG signature feature — 2026-12-17
+
+- Added a branded signature lockup to the live preview and SVG-to-PNG export. The lockup reads **TEXTURE** with only the **U** in blue (`#1677ff`) and all other letters near-black (`#171717`), plus the tagline “WORDS, WITH FEELING.”
+- A light translucent badge is used behind the signature to preserve legibility on dark and bright artwork backgrounds.
+- The existing “Include TEXTURE signature” checkbox remains functional: enabled by default, and users can still opt out.
+- Browser verification on the latest preview: HTTP 200; brand wordmark present; U computed as blue and other letters as near-black; branded 1080×1920 PNG downloaded successfully; no JavaScript page errors; signature checkbox successfully removes the mark from both preview and exported output.
+- Source commit: `7d25b43316e2319cb7ffd92dc9af99a008950170`.
+- Preview deployment: `dpl_o1RbN8RznhAUE2HCvMVsLepsFzpF` — READY, unaliased.
+- Production alias remains unchanged. This feature is recorded in the Phase 1 candidate; phase acceptance gates remain unchanged.
