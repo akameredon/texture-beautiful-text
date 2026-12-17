@@ -325,3 +325,14 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Image clipboard path uses the same SVG-to-PNG export renderer and requires browser support for `image/png` clipboard writes.
 - No clipboard or destination-app acceptance test has yet been completed. Feature is implemented but **NOT ACCEPTED** pending interactive browser testing, permission-denied tests, clipboard payload inspection, and mobile/iOS behavior checks.
 - Phase 1 remains **NOT PASSED**; Phase 2 remains blocked; production remains unchanged.
+
+### StyleLock browser acceptance — 2026-12-17
+- Candidate deployment: `https://texture-beautiful-text-jk3bn3t6v.vercel.app` (deployment `dpl_GVZTNBnsm9M9reQXRtYoSFDCmCSV`, READY, unaliased preview; SSO protection retained).
+- Desktop Chromium via Playwright: HTTP 200; no page errors; all three copy controls present.
+- Rich clipboard test: read back both `text/html` and `text/plain`; plain fallback preserved exact text; HTML payload contained the selected red character colour and Cormorant Garamond font declaration.
+- PNG clipboard test: `ClipboardItem.supports('image/png')` true; clipboard read returned `image/png`; app reported successful copy.
+- Plain-text test: copied exact text to clipboard.
+- Permission-denied test: rich and plain actions showed clear failure/fallback messages; no uncaught page errors.
+- Mobile emulation at 390px: all three controls visible; document width equals viewport width (no horizontal overflow); no page errors.
+- Destination applications are not universal: acceptance confirms clipboard payload creation and Chromium clipboard readback, not identical formatting in every third-party paste target. Native iOS/Safari and physical-device acceptance remain outstanding.
+- StyleLock implementation is **browser-tested, not fully accepted** pending native mobile/browser and destination-app compatibility checks. Phase 1 remains **NOT PASSED**; Phase 2 remains blocked; production remains unchanged.
