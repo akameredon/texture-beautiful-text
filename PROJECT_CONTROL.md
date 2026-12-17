@@ -303,6 +303,15 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Implemented in the candidate source: six colour treatments (letter-by-letter, smooth multi-stop gradient, word-by-word, alternating, deterministic pseudo-random distribution, and solid colour); five editable palette swatches; same-character colour consistency mode; shuffle, reverse and reset palette controls; per-grapheme colour assignment in the live preview and SVG-backed PNG export.
 - Shared palette/colour interpolation functions drive both preview and export. Existing TEXTURE signature and opt-out remain unchanged. Core colour controls are client-side and do not require an AI API.
 - Source commit: `ca28bd451efefcffcbe6964aaa4381ccfb024f39`; `index.html` blob SHA: `1545d41aff297d5ee815e9272081634e01b4220d`.
-- Candidate preview deployment: `https://texture-beautiful-text-texture-beautiful-text-dbmoiaw7v.vercel.app` (Vercel deployment ID `dpl_4Cjca8vhzdsXSmwXEkpoQb2nQRre`, state READY). Deployment metadata records source commit `ca28bd451efefcffcbe6964aaa4381ccfb024f39`. No production alias was assigned.
+- Candidate preview deployment: `https://texture-beautiful-text-4wiymc0hv.vercel.app` (Vercel deployment ID `dpl_4Cjca8vhzdsXSmwXEkpoQb2nQRre`, state READY). Deployment metadata records source commit `ca28bd451efefcffcbe6964aaa4381ccfb024f39`. No production alias was assigned.
 - Not yet implemented in this slice: direct per-character override editor, saved named palettes, image palette extraction, advanced gradient geometry, colour effects, word background/highlighting, animation, extra export formats, full accessibility contrast tooling and the remaining catalogue items.
 - Acceptance state: implementation committed and preview deployed; browser/runtime parity, exported-file inspection, regression and accessibility tests still required. This feature slice is NOT ACCEPTED yet. Phase 1 remains NOT PASSED; production remains unchanged; Phase 2 remains blocked.
+
+
+### Colour Symphony deployment correction and test gate — 2026-12-17
+
+- Latest candidate source commit: `ef81fd64d31515663f9540e9359896f9daec268b`; index blob `2590121e0ce1fff93e4fa38b6e1b12c850959a5e`.
+- Latest candidate deployment verified through Vercel: `dpl_2BzYfu3FsEEaTwjYix8N9hDsAZGj`, URL `https://texture-beautiful-text-4wiymc0hv.vercel.app`, state READY, no aliases, target null. Production remains unchanged.
+- The previous entry's malformed URL was a register typo; the correct URL is recorded above.
+- A browser automation attempt reached Vercel SSO rather than the application. An authenticated server-side fetch returned HTTP 200 and the expected HTML, but this is not proof of interactive execution or PNG correctness. Runtime acceptance is still outstanding.
+- The whitespace/grapheme separator escapes in the new colour engine were corrected in the latest source commit. The feature remains unaccepted pending interactive preview, exported PNG inspection, regression and accessibility testing.
