@@ -23,7 +23,7 @@ Percentages below are provisional estimates from source inspection, not verified
 
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
-| 1 | Core beauty engine | 14% | Audit failed; remediation required; not accepted |
+| 1 | Core beauty engine | 50% | Core remediation committed on isolated branch; Vercel preview deployment READY; browser/device acceptance and defect retest still pending; not accepted |
 | 2 | More beauty, more expression | 0% | Planned; blocked pending Phase 1 sign-off |
 | 3 | Social publishing formats | 0% | Planned |
 | 4 | Creation workflow and retention | 0% | Planned |
@@ -36,16 +36,16 @@ Files inspected: `index.html`, `README.md`, `ROADMAP.md`.
 
 | # | Requirement | Estimate | Audit finding / action |
 |---:|---|---:|---|
-| 1 | Fit typography for one character, short phrases and long text | 35% | Current character-count sizing is heuristic; replace with measured fit and bounds checks. |
-| 2 | Automatic line breaking and balanced wrapping | 20% | Preview CSS wraps; SVG export does not share the same wrapping/layout engine. |
-| 3 | Per-style font-size and line-height tuning | 0% | Controls absent. |
-| 4 | Left, centre and right alignment | 0% | Preview/export are centre-aligned. |
-| 5 | Font-weight and letter-spacing controls | 0% | Hard-coded by style. |
-| 6 | Curated font library and reliable fallbacks | 20% | Some fonts load, but no selectable font system or robust offline fallback strategy. |
-| 7 | Background colours and gradients | 20% | Fixed examples exist; user-selectable palette system absent. |
-| 8 | Paper, grain, fabric and noise textures | 0% | Not implemented. |
-| 9 | Decorative lines, frames, dots and shapes | 10% | A few fixed decorations exist; configurable system absent. |
-| 10 | Surprise Me generates curated design recipes | 35% | Currently changes style only, not a complete recipe. |
+| 1 | Fit typography for one character, short phrases and long text | 75% | Replaced character-count heuristic with canvas-measured fitting and a bounded binary search; runtime acceptance still pending. |
+| 2 | Automatic line breaking and balanced wrapping | 70% | Shared measured line-layout result now feeds preview spans and SVG export; long-input and Unicode acceptance still pending. |
+| 3 | Per-style font-size and line-height tuning | 80% | Font scale and line-height sliders implemented; needs browser interaction tests. |
+| 4 | Left, centre and right alignment | 80% | Left/centre/right alignment controls implemented in preview and export; needs parity verification. |
+| 5 | Font-weight and letter-spacing controls | 80% | Weight and letter-spacing controls implemented; needs browser interaction tests. |
+| 6 | Curated font library and reliable fallbacks | 65% | Selectable six-font list, style defaults, system fallbacks and explicit font-readiness wait added; offline/failure fallback still needs testing. |
+| 7 | Background colours and gradients | 70% | Editable background/text colours and preserved default gradient treatments implemented; visual parity needs verification. |
+| 8 | Paper, grain, fabric and noise textures | 50% | Fine-grain and paper-line surface treatments added; fabric treatment not yet implemented. |
+| 9 | Decorative lines, frames, dots and shapes | 55% | Automatic/default, no-decoration and fine-frame options added; broader decoration library remains. |
+| 10 | Surprise Me generates curated design recipes | 65% | Randomiser now varies style, palette, surface and decoration; recipe quality and accessibility checks pending. |
 
 **Provisional implementation estimate: 14%. Phase acceptance: NOT PASSED.**
 
@@ -88,6 +88,19 @@ These are risks identified by source inspection, not assertions that each has al
 - [ ] iPhone-sized and desktop browser acceptance pass.
 - [ ] Regression checks pass after fixes.
 - [ ] Evidence and limitations are recorded; phase sign-off is complete.
+
+
+### Phase 1 remediation activity — 2026-12-17
+
+- Created isolated branch: `phase-1/core-engine-remediation`.
+- Commit `f45ca75937a7d1791d8ef4914dbc9b94b00719cd`: replaced heuristic font sizing with measured wrapping/fitting; added typography controls, palette, texture, decoration and export handling.
+- Commit `5a24286aa4a725ef9dca28feed4ad89e2c60aab2`: corrected preview/export gradient handling so default gradient looks remain visible while custom colours remain selectable.
+- Preview deployment: `https://texture-beautiful-text-m24cmbti4.vercel.app`, deployment `dpl_4NQrP18MuuRLVTCsHYafQF2EntR4`, Vercel state `READY`.
+- The Git repository is not linked to the Vercel project, so the preview was created from the branch source as a direct file deployment; it is not an automatic Git preview and does not update production.
+- Vercel project SSO protection is enabled for non-custom domains. The preview URL may require authorised access. A web fetch could not access the preview, so no browser-render or interaction test is claimed.
+- Vercel build-event query returned no events; runtime log query returned no records. This is not proof of zero client-side errors.
+- Remaining mandatory work: browser/device acceptance for short/long text, long unbroken strings, blank lines, emoji and non-Latin text; verify preview/export parity and all four dimensions; test failed font/network and null-blob export paths; accessibility and mobile/desktop checks.
+- Current Phase 1 estimate is 50% implementation progress only, not a QA score or acceptance. Phase 1 remains NOT PASSED. Phase 2 remains blocked.
 
 ## Phase 2 — More beauty, more expression
 
