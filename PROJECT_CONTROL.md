@@ -23,7 +23,7 @@ Percentages below are provisional estimates from source inspection, not verified
 
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
-| 1 | Core beauty engine | 65% | Core remediation implemented on isolated branch; Vercel preview READY; browser/device acceptance blocked by preview SSO access; not accepted |
+| 1 | Core beauty engine | 68% | Core remediation implemented on isolated branch; Vercel preview READY; browser/device acceptance blocked by preview SSO access; not accepted |
 | 2 | More beauty, more expression | 0% | Planned; blocked pending Phase 1 sign-off |
 | 3 | Social publishing formats | 0% | Planned |
 | 4 | Creation workflow and retention | 0% | Planned |
@@ -189,3 +189,13 @@ Prepare detailed acceptance criteria and tests before implementation.
 - The latest deployment is a preview only. Production aliases and SSO settings were not changed.
 - The deployment was fetched through the authenticated Vercel route; HTTP response and presence of the new focus/ARIA source markers were checked. This is deployment/source verification, not a browser-based accessibility audit. Keyboard navigation, screen-reader announcement, touch, visual parity and PNG export remain untested.
 - Phase 1 remains NOT PASSED. No spend was incurred or approved; Phase 2 remains blocked.
+
+
+### Preview failure-path remediation — 2026-12-17
+
+- Re-audited the current candidate source after the accessibility update. GitHub source blob SHA before this patch: `71798c0e2bfde0b814cf0b7a330d308a4a18c56c`.
+- Found a verified failure-path gap: if the browser cannot create a 2D canvas context for text measurement, initial render and later control updates could throw out of `paint()`; the download handler could then continue with a stale prior layout.
+- Fixed on the isolated candidate branch: `paint()` now clears the stale preview, records a visible status message and returns a failure result when layout measurement fails; PNG export stops rather than using stale layout; minimum-size fallback uses the same uppercase-transformed text that the normal layout path measures.
+- Source commit: `7a3e7eec87d4fe92d8d4e7070cabd422e5504b71`; updated source blob SHA: `f26dc9df7fd69828575804dc5d430e8399faa5e0`.
+- This is a source-level defensive fix only. No browser fault-injection, live preview interaction or PNG download test has been run. No production deployment, SSO change, paid testing or spend occurred.
+- Phase 1 estimate is adjusted to 68% as a provisional implementation estimate, not a QA pass. Phase 1 remains NOT PASSED; Phase 2 remains blocked.
