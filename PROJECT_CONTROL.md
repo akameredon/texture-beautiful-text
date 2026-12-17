@@ -315,3 +315,13 @@ Prepare detailed acceptance criteria and tests before implementation.
 - The previous entry's malformed URL was a register typo; the correct URL is recorded above.
 - A browser automation attempt reached Vercel SSO rather than the application. An authenticated server-side fetch returned HTTP 200 and the expected HTML, but this is not proof of interactive execution or PNG correctness. Runtime acceptance is still outstanding.
 - The whitespace/grapheme separator escapes in the new colour engine were corrected in the latest source commit. The feature remains unaccepted pending interactive preview, exported PNG inspection, regression and accessibility testing.
+
+
+## StyleLock — Copy With Style (2026-12-17)
+- Implemented in candidate branch only; production unchanged.
+- Source commit: `411240913c1130a9dca9ac60150af83c32995159`.
+- Adds three explicit actions: **Copy with Style** (clipboard `text/html` plus `text/plain` fallback), **Copy as Image** (PNG clipboard only when supported), and **Copy Plain Text**.
+- Rich HTML is generated from the active TEXTURE layout, including the current per-character Colour Symphony palette, font family, size, weight, italic, letter spacing, alignment, background, line spacing, and optional TEXTURE signature. Clipboard support and destination-app formatting behavior vary.
+- Image clipboard path uses the same SVG-to-PNG export renderer and requires browser support for `image/png` clipboard writes.
+- No clipboard or destination-app acceptance test has yet been completed. Feature is implemented but **NOT ACCEPTED** pending interactive browser testing, permission-denied tests, clipboard payload inspection, and mobile/iOS behavior checks.
+- Phase 1 remains **NOT PASSED**; Phase 2 remains blocked; production remains unchanged.
