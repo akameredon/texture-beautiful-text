@@ -295,3 +295,14 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Source commit: `7d25b43316e2319cb7ffd92dc9af99a008950170`.
 - Preview deployment: `dpl_o1RbN8RznhAUE2HCvMVsLepsFzpF` — READY, unaliased.
 - Production alias remains unchanged. This feature is recorded in the Phase 1 candidate; phase acceptance gates remain unchanged.
+
+
+### Colour Symphony — first implementation slice — 2026-12-17
+
+- Approved product direction: implement the full Colour Symphony catalogue as staged scope, not as a single untested feature dump. The complete catalogue remains a roadmap; no claim is made that all 208 proposed capabilities are implemented.
+- Implemented in the candidate source: six colour treatments (letter-by-letter, smooth multi-stop gradient, word-by-word, alternating, deterministic pseudo-random distribution, and solid colour); five editable palette swatches; same-character colour consistency mode; shuffle, reverse and reset palette controls; per-grapheme colour assignment in the live preview and SVG-backed PNG export.
+- Shared palette/colour interpolation functions drive both preview and export. Existing TEXTURE signature and opt-out remain unchanged. Core colour controls are client-side and do not require an AI API.
+- Source commit: `ca28bd451efefcffcbe6964aaa4381ccfb024f39`; `index.html` blob SHA: `1545d41aff297d5ee815e9272081634e01b4220d`.
+- Candidate preview deployment: `https://texture-beautiful-text-texture-beautiful-text-dbmoiaw7v.vercel.app` (Vercel deployment ID `dpl_4Cjca8vhzdsXSmwXEkpoQb2nQRre`, state READY). Deployment metadata records source commit `ca28bd451efefcffcbe6964aaa4381ccfb024f39`. No production alias was assigned.
+- Not yet implemented in this slice: direct per-character override editor, saved named palettes, image palette extraction, advanced gradient geometry, colour effects, word background/highlighting, animation, extra export formats, full accessibility contrast tooling and the remaining catalogue items.
+- Acceptance state: implementation committed and preview deployed; browser/runtime parity, exported-file inspection, regression and accessibility tests still required. This feature slice is NOT ACCEPTED yet. Phase 1 remains NOT PASSED; production remains unchanged; Phase 2 remains blocked.
