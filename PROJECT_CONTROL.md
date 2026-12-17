@@ -23,7 +23,7 @@ Percentages below are provisional estimates from source inspection, not verified
 
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
-| 1 | Core beauty engine | 68% | Core remediation implemented on isolated branch; Vercel preview READY; browser/device acceptance blocked by preview SSO access; not accepted |
+| 1 | Core beauty engine | 69% | Core remediation implemented on isolated branch; Vercel preview READY; browser/device acceptance blocked by preview SSO access; not accepted |
 | 2 | More beauty, more expression | 0% | Planned; blocked pending Phase 1 sign-off |
 | 3 | Social publishing formats | 0% | Planned |
 | 4 | Creation workflow and retention | 0% | Planned |
@@ -47,11 +47,11 @@ Files inspected: `index.html`, `README.md`, `ROADMAP.md`.
 | 9 | Decorative lines, frames, dots and shapes | 55% | Automatic/default, no-decoration and fine-frame options added; broader decoration library remains. |
 | 10 | Surprise Me generates curated design recipes | 65% | Randomiser now varies style, palette, surface and decoration; recipe quality and accessibility checks pending. |
 
-**Provisional implementation estimate: 65%. Phase acceptance: NOT PASSED.**
+**Provisional implementation estimate: 69% (executive estimate; individual requirement estimates below are unchanged). Phase acceptance: NOT PASSED.**
 
 ### Remaining risks requiring runtime acceptance
 
-1. The new preview deployment is protected by Vercel SSO and cannot currently be inspected by the browser-fetch service.
+1. The preview is protected by Vercel SSO. Authenticated source/HTML retrieval is available, but no interactive browser session or visual inspection has been performed.
 2. No real-browser test has verified the preview rendering, responsive controls, keyboard/touch behaviour or PNG download.
 3. Preview/export visual parity is improved in source but still needs screenshot comparison across all four aspect ratios.
 4. Unicode grapheme splitting, blank lines, emoji, non-Latin scripts, punctuation and long unbroken strings require test cases in a real browser.
@@ -220,3 +220,13 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Branch comparison: 14 commits ahead, 0 behind `main` at audit time.
 - Accessibility increment is source-only. Contrast, screen reader, keyboard and touch acceptance remain untested. No browser automation, production promotion, SSO modification or spend occurred.
 - Phase 1 remains NOT PASSED. Phase 2 remains blocked.
+
+
+### Further accessibility increment — 2026-12-17
+
+- Added `aria-live="polite"` and `aria-atomic="true"` to the live character counter so text-length updates can be announced to assistive technology.
+- Added `role="group"` and an accessible name to the nine-style selector container.
+- Source commit: `f89c3ef084ce8f834c6ef40326a1cfcf4b71c188`; source blob SHA: `97e55720062640cda7095bab0b11b5a9ea1b8495`.
+- Latest preview deployment: `dpl_CeuZhUKXKHmGYE6nDmu5axGsXddP`, URL `https://texture-beautiful-text-b1y58geo3.vercel.app`, state READY. Authenticated fetch confirmed HTTP 200 and both markup changes in the served page.
+- A follow-up source check confirmed the signature checkbox is labelled by its wrapping label; all 13 form controls have associated labels; all JavaScript ID selectors resolve; no `innerHTML` assignment was found in the app script.
+- This is not a screen-reader or keyboard test. Contrast, actual announcements, touch, browser rendering and PNG export remain unverified. Phase 1 remains NOT PASSED; Phase 2 remains blocked. No production promotion or spend.
