@@ -23,7 +23,7 @@ Percentages below are provisional estimates from source inspection, not verified
 
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
-| 1 | Core beauty engine | 50% | Core remediation committed on isolated branch; Vercel preview deployment READY; browser/device acceptance and defect retest still pending; not accepted |
+| 1 | Core beauty engine | 65% | Core remediation implemented on isolated branch; Vercel preview READY; browser/device acceptance blocked by preview SSO access; not accepted |
 | 2 | More beauty, more expression | 0% | Planned; blocked pending Phase 1 sign-off |
 | 3 | Social publishing formats | 0% | Planned |
 | 4 | Creation workflow and retention | 0% | Planned |
@@ -47,18 +47,18 @@ Files inspected: `index.html`, `README.md`, `ROADMAP.md`.
 | 9 | Decorative lines, frames, dots and shapes | 55% | Automatic/default, no-decoration and fine-frame options added; broader decoration library remains. |
 | 10 | Surprise Me generates curated design recipes | 65% | Randomiser now varies style, palette, surface and decoration; recipe quality and accessibility checks pending. |
 
-**Provisional implementation estimate: 14%. Phase acceptance: NOT PASSED.**
+**Provisional implementation estimate: 65%. Phase acceptance: NOT PASSED.**
 
-### Source-inspection risks requiring runtime tests
+### Remaining risks requiring runtime acceptance
 
-1. Preview and export use different text layout mechanisms; long text can wrap in preview but not export.
-2. Export sizing uses explicit line lengths rather than measured glyph widths and total block bounds.
-3. External font readiness is not explicitly awaited before export rendering.
-4. Emoji, non-Latin scripts, punctuation, blank lines and long unbroken strings lack demonstrated acceptance coverage.
-5. Export failure handling does not visibly cover every failure path, including a null canvas blob and all object URL cleanup paths.
-6. No automated test suite or recorded real-device acceptance evidence was found in the inspected repository.
+1. The new preview deployment is protected by Vercel SSO and cannot currently be inspected by the browser-fetch service.
+2. No real-browser test has verified the preview rendering, responsive controls, keyboard/touch behaviour or PNG download.
+3. Preview/export visual parity is improved in source but still needs screenshot comparison across all four aspect ratios.
+4. Unicode grapheme splitting, blank lines, emoji, non-Latin scripts, punctuation and long unbroken strings require test cases in a real browser.
+5. Font loading failure, offline fallback, canvas unavailability, image decode failure and null-blob export handling require fault-injection tests.
+6. Accessibility, contrast, focus visibility, performance and iPhone/desktop acceptance evidence remain outstanding.
 
-These are risks identified by source inspection, not assertions that each has already caused a live failure.
+These are unverified acceptance risks, not claims that each has caused a production failure.
 
 ### Phase 1 remediation order
 
@@ -92,22 +92,14 @@ These are risks identified by source inspection, not assertions that each has al
 
 ### Phase 1 remediation activity — 2026-12-17
 
-- Follow-up code review found and fixed a critical preview/export scale mismatch: preview typography now scales from export coordinates to the actual preview width. Frame decoration now appears for every style when selected and hides when disabled. Gradient direction was aligned between preview and SVG export; SVG grain filter is now correctly defined inside SVG defs.
-- Further hardening: uppercase styles are measured after case conversion; long-word splitting now uses Unicode grapheme clusters where `Intl.Segmenter` is available; preview recomputes on viewport resize and after web fonts finish loading.
-- Fetch verification: production alias `https://texture-beautiful-text.vercel.app` is publicly readable but is a different, older UI build (it still shows the earlier format selector and 2× export details). The new preview returns Vercel `login_required` due project SSO protection.
-- No interactive browser test has been run: browser automation is metered and would consume wallet credits; the approved project cash spend remains ₦0. Do not incur that cost without explicit approval.
-- The latest preview deployment is READY, but this is deployment readiness only; client-side rendering, controls and PNG download remain unverified in a real browser.
-
-
-- Created isolated branch: `phase-1/core-engine-remediation`.
-- Commit `f45ca75937a7d1791d8ef4914dbc9b94b00719cd`: replaced heuristic font sizing with measured wrapping/fitting; added typography controls, palette, texture, decoration and export handling.
-- Commit `5a24286aa4a725ef9dca28feed4ad89e2c60aab2`: corrected preview/export gradient handling so default gradient looks remain visible while custom colours remain selectable.
-- Preview deployment: `https://texture-beautiful-text-m24cmbti4.vercel.app`, deployment `dpl_4NQrP18MuuRLVTCsHYafQF2EntR4`, Vercel state `READY`.
-- The Git repository is not linked to the Vercel project, so the preview was created from the branch source as a direct file deployment; it is not an automatic Git preview and does not update production.
-- Vercel project SSO protection is enabled for non-custom domains. The preview URL may require authorised access. A web fetch could not access the preview, so no browser-render or interaction test is claimed.
-- Vercel build-event query returned no events; runtime log query returned no records. This is not proof of zero client-side errors.
-- Remaining mandatory work: browser/device acceptance for short/long text, long unbroken strings, blank lines, emoji and non-Latin text; verify preview/export parity and all four dimensions; test failed font/network and null-blob export paths; accessibility and mobile/desktop checks.
-- Current Phase 1 estimate is 65% implementation progress only, not a QA score or acceptance. Phase 1 remains NOT PASSED. Phase 2 remains blocked.
+- Candidate branch: `phase-1/final-qa-candidate`; based on latest main. GitHub compare verified 3 commits ahead and 0 behind at the last check.
+- Final implementation source commit deployed: `a2faabc148fb0301d61a83bb54127ba24757f1b0`.
+- Source changes: measured typography fitting and wrapping; preview font scaling to match export coordinates; alignment, font family/size/weight/line-height/letter-spacing controls; editable palette; textures and frame decoration; richer Surprise Me recipes; font readiness handling; Unicode grapheme-aware long-word splitting; uppercase-aware measurement; resize/font-load preview recalculation; defensive PNG export handling.
+- Latest Vercel preview: `https://texture-beautiful-text-hyoqreh37.vercel.app`, deployment `dpl_7yX4DgAF2kwy4wPHFTRDQs9ppZu1`, state `READY`. It is a direct source deployment and does not update production.
+- Preview fetch returned `login_required` because project SSO protection applies to preview domains. The production alias `https://texture-beautiful-text.vercel.app` is publicly readable but serves an older UI build, not this candidate.
+- No interactive browser test has been run. The available browser automation is metered and would consume wallet credits; no spend was approved. Approved cash spend remains ₦0.
+- Vercel READY confirms deployment creation only; it does not verify client-side behaviour or PNG export.
+- Phase 1 remains NOT PASSED. Phase 2 remains blocked pending browser/device acceptance, defect correction, regression testing and sign-off.
 
 ## Phase 2 — More beauty, more expression
 
