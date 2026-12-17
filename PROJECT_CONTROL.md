@@ -199,3 +199,13 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Source commit: `7a3e7eec87d4fe92d8d4e7070cabd422e5504b71`; updated source blob SHA: `f26dc9df7fd69828575804dc5d430e8399faa5e0`.
 - This is a source-level defensive fix only. No browser fault-injection, live preview interaction or PNG download test has been run. No production deployment, SSO change, paid testing or spend occurred.
 - Phase 1 estimate is adjusted to 68% as a provisional implementation estimate, not a QA pass. Phase 1 remains NOT PASSED; Phase 2 remains blocked.
+
+
+### Candidate preview redeployment verification — 2026-12-17
+
+- Latest candidate source commit deployed: `7a3e7eec87d4fe92d8d4e7070cabd422e5504b71` (branch `phase-1/final-qa-candidate`).
+- New preview: `https://texture-beautiful-text-dvkhgraqh.vercel.app`; deployment ID `dpl_Fi3VtReocA5u3QzKdASYGHXBqFQ6`; Vercel state `READY`; target is Preview (no production alias).
+- Authenticated deployment fetch returned HTTP 200 and the served HTML contained the new preview-failure status handling, stale-layout export guard and uppercase fallback correction. This verifies deployed source delivery, not JavaScript execution or visual behaviour.
+- GitHub compare at this review: candidate branch `12 commits ahead and 0 behind` `main`. The latest branch head includes both the source fix and this audit register update.
+- Production alias, SSO protection, project secrets and billing settings were not changed. No browser automation or metered test was run. No spend incurred or approved.
+- Phase 1 remains NOT PASSED at provisional 68% implementation estimate. Browser/device runtime acceptance and PNG export verification remain mandatory; Phase 2 remains blocked.
