@@ -247,3 +247,12 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Source commit: `f61aed7f3ed71954ccaf456934812b1a8902179b`; `index.html` blob SHA: `c26bdc7a9c921d607ef921c3cfe38de4856d7e05`.
 - Candidate preview: `https://texture-beautiful-text-2gqxe0c1p.vercel.app`; deployment ID `dpl_5m9NcvHQW5V85LxVQDwThroRuukg`; Vercel state `READY`. Authenticated fetch returned HTTP 200 and confirmed the control-lock and restoration code in served HTML.
 - This is a source-level race-condition remediation and delivery check, not a demonstrated browser test. No PNG was downloaded or inspected. Phase 1 remains NOT PASSED; Phase 2 remains blocked. Production remains unchanged. No metered browser session or cash spend was used.
+
+
+### Alignment margin parity correction — 2026-12-17
+
+- Static layout comparison found left/right alignment used 14% margins in SVG layout calculations while the live preview content box uses 12% padding on both sides. This could shift aligned text and alter wrapping between preview and exported PNG.
+- Updated the shared layout calculation to use 12% left/right margins, matching the preview content box for centre, left, and right alignment.
+- Source commit: `a46240ba971afd6339a66c311a9ee8267aa44841`; `index.html` blob SHA: `865678691f9c6424a3f11c7193a4545875483416`.
+- Preview: `https://texture-beautiful-text-d7smc0les.vercel.app`; deployment ID `dpl_cYqrMa3DWxTwjoERa3QdmBDfV85L`; state `READY`; authenticated fetch returned HTTP 200 and confirmed both the alignment rule and export-control lock in served HTML.
+- Still source/delivery verification only: no browser screenshot comparison or downloaded PNG validation. Phase 1 remains NOT PASSED; Phase 2 blocked; production unchanged. No metered browser test or cash spend was used.
