@@ -61,16 +61,16 @@ Files inspected: `index.html`, `README.md`, `ROADMAP.md`.
 
 These are remaining acceptance limitations, not claims that each has caused a production failure.
 
-### Phase 1 remediation order
+### Phase 1 remediation order and closure state
 
-- P1: One shared text-layout engine for preview and export.
-- P1: Measure text, wrap long input, fit within canvas bounds; handle single characters, multi-line text and unbroken strings.
-- P1: Deterministic PNG export; wait for fonts, validate canvas/blob and handle errors cleanly.
-- P1: Verify all four aspect ratios and preview/export parity.
-- P2: Alignment, font-size, line-height, weight and letter-spacing controls.
-- P2: Selectable palettes, backgrounds, textures and decorations.
-- P2: Full curated design-recipe randomiser.
-- P2: Keyboard, touch, responsive mobile and desktop checks.
+- [x] P1 — One shared text-layout engine for preview and export.
+- [x] P1 — Measure text, wrap long input and fit within canvas bounds; sampled single characters, paragraphs, Unicode and unbroken strings passed.
+- [x] P1 — Deterministic PNG export, font readiness, canvas/blob validation and defensive error states passed automated browser checks.
+- [x] P1 — All four aspect ratios and preview/export parity sampled; exact PNG dimensions verified in Chromium, Firefox and WebKit.
+- [x] P2 — Alignment, font family/size, line-height, weight and letter-spacing controls exercised.
+- [~] P2 — Palettes, backgrounds, grain/paper textures and frame decoration exercised; fabric and broader dot/shape decorations remain unimplemented.
+- [x] P2 — Surprise Me interaction exercised; qualitative recipe curation/user testing remains.
+- [~] P2 — Keyboard, touch emulation, responsive viewport and desktop checks passed; physical device and screen-reader checks remain.
 
 ### Phase 1 exit checklist
 
