@@ -24,7 +24,7 @@ Percentages below are provisional completion estimates informed by source inspec
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
 | 1 | Core beauty engine | — | PASSED WITH ACCEPTED LIMITATIONS; external physical-device and assistive-technology verification limitations remain |
-| 2 | More beauty, more expression | — | IN PROGRESS; Build 03.1 has 15 styles (six featured plus browse-all), 30 retained recipes, four canvas cards, refined workspace hierarchy and export busy feedback; Chromium interaction/export checks passed; broader visual, device and accessibility acceptance remains |
+| 2 | More beauty, more expression | — | IN PROGRESS; Build 04 implements 25 styles, 30 retained recipes, four canvas cards, progressive gallery and export feedback; Chromium regression and PNG checks pass; full Phase 2 composition, visual and device/accessibility acceptance remains |
 | 3 | Social publishing formats | — | NOT STARTED |
 | 4 | Creation workflow and retention | — | NOT STARTED |
 | 5 | Quality, growth and sustainable business | — | NOT STARTED |
@@ -812,3 +812,57 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Latest preview deployment: `dpl_8FjLewHfWa71FujQfSnp181uo1m2`; https://texture-beautiful-text-g4xylr2qu.vercel.app; READY; target null (preview); exact source commit `670a08c56d6ce0e4f169ddc1f0b68707cf14fea2`.
 - Vercel SSO protection remains enabled; production alias and production deployment are unchanged.
 - P2.1.4 remains IN PROGRESS. P2.1.5 still requires visual screenshot review, additional browser/device coverage, actual assistive-technology testing and independent usability evidence.
+
+### Phase 2 Build 04 — Complete the 25-style catalogue and release gates (2026-12-18)
+
+**Implementation**
+- Application commit: `2ee15337bd6121ead4c9dcdca568bf5a93a3cba0`.
+- Added ten distinct styles: Coastal, Art Deco, Pastel, Industrial, Heritage, Neon, Nordic, Desert, Cyberpunk and Newspaper.
+- Total catalogue: 25 distinct styles. The original nine and all six prior additions were retained.
+- Each added style has an individual theme palette, font/weight configuration and visual gallery art treatment. All 25 are included in the existing style selection/randomisation model.
+- Six featured styles remain visible by default; Browse all reveals the full 25.
+- All 30 recipe definitions and four validated canvas formats remain.
+- No API, serverless function, database, authentication or payment system was introduced.
+
+**Regression evidence**
+- Environment: isolated Vercel sandbox; Chromium 161.0.8219.4 / Playwright; exact Build 04 source.
+- JavaScript syntax parse: PASS.
+- 25 unique style cards: PASS; six featured initially; Browse all reveals all 25.
+- All 25 styles selected: PASS.
+- All 30 recipes applied without changing user text: PASS.
+- Birthday search and Business collection filter: six matches each.
+- Four canvas selections: PASS; exact dimensions.
+- Six responsive widths (320, 360, 390, 768, 1024, 1280 CSS px): no horizontal overflow.
+- PNG download: PASS; all four canvas formats yielded valid PNG signatures and exact dimensions; all 25 styles exported valid Landscape PNGs at 1920×1080.
+- Browser page and console errors: zero.
+- Tests were run on the exact application source commit `2ee1533`. The final preview will be built from the subsequent docs/config-integrated branch head and rechecked.
+
+**Static security analysis**
+- Gitleaks 8.30.1: 100 Git commits / approximately 399.72 KB scanned; zero leaks found.
+- Semgrep: `p/javascript`, `p/secrets`, `p/security-audit`; 45 rules on application JavaScript/HTML; zero findings, zero blocking findings.
+- No package.json or lockfile exists; there is no declared app dependency graph. A package-manager dependency audit is therefore not applicable, not a claim that all browser/platform dependencies are vulnerability-free.
+- Added `vercel.json` with CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy.
+- Exact deployed response headers must be verified before this security gate is marked complete.
+
+**Structured logging / endpoints**
+- Static source/deployment inventory: zero application API routes and zero serverless functions. Application endpoint structured logging is N/A for the current architecture.
+- Vercel runtime error query for seven days: no runtime errors found.
+- Vercel runtime log query for latest 30 minutes: no records. A 24-hour query was rejected by the Hobby plan's one-hour runtime-log retention; do not interpret it as a clean 24-hour log window.
+- Any future endpoint is blocked from release until structured JSON logs, request/correlation IDs, event/outcome/duration fields, redaction and failure-path tests exist.
+
+**Rollback and data**
+- Current verified production baseline: `dpl_EZss78UanPAT1RZwJqvrhr22Ji9z`, READY, target production, with production aliases `texture-beautiful-text.vercel.app` and `texture-beautiful-text-macdonaldakadonye-8369s-projects.vercel.app`. Vercel marks it as a rollback candidate.
+- Only one production deployment was returned by the current production-target query. Revalidate it as a distinct eligible rollback target immediately before any future production promotion; if no prior target exists, block production release until a rollback target is retained.
+- Rollback steps and database-change policy are documented in `standards/SECURITY_AND_RELEASE_GATES.md`.
+- No database exists or was changed; database rollback is N/A.
+- No production promotion or alias change was performed.
+
+**Disposition**
+- 25-style catalogue: COMPLETE for the current approved scope.
+- Recorded Build 04 Chromium regression: PASS.
+- Secret scan: PASS. Static application security scan: PASS.
+- Endpoint logging: N/A (no application endpoints).
+- Rollback plan: documented; candidate identified; revalidation required before production change.
+- Security-header verification on the exact final preview: PENDING.
+- Full Phase 2: IN PROGRESS; remaining composition features, visual screenshot comparison, broader browser/device, real assistive-technology and independent-user acceptance remain.
+- Do not claim overall project 90% completion from the 25-style catalogue completion.
