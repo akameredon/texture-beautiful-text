@@ -162,9 +162,21 @@ textarea{width:100%;resize:vertical;min-height:112px;border:1px solid var(--line
 @media(min-width:801px){.canvas-options{gap:9px}.canvas-option{padding:11px}}
 
 .glyph.word-highlight{border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}@media(max-width:420px){.controlgrid{grid-template-columns:1fr 1fr}}.composition-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.composition-tools .control{min-width:0}.composition-note{font-size:10px;color:var(--muted);line-height:1.45;margin:9px 0 0}@media(max-width:420px){.composition-tools{grid-template-columns:1fr}}
-/* Mobile grid hardening: prevent intrinsic recipe/editor widths from expanding the single-column layout. */
-@media(max-width:800px){.workspace{grid-template-columns:minmax(0,1fr)!important;min-width:0}.workspace>*{min-width:0;max-width:100%}.panel,.left,.right,.recipe-starter,.featured-recipes,.recipe-grid{min-width:0;max-width:100%}textarea,.fieldhead,.recipe-heading,.recipe-controls{min-width:0;max-width:100%}.featured-recipes,.recipe-grid{grid-template-columns:minmax(0,1fr)}}
-</style></head>
+/* Mobile grid hardening: constrain nested grid tracks and children to the viewport. */
+@media(max-width:800px){
+ html,body{width:100%;max-width:100%}
+ .wrap{width:100%;max-width:100%;min-width:0}
+ .workspace{display:grid;grid-template-columns:minmax(0,1fr)!important;width:100%;min-width:0}
+ .workspace>.left,.workspace>.right{width:100%;max-width:100%;min-width:0}
+ .right{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+ .panel,.left,.right,.recipe-starter,.featured-recipes,.recipe-grid,.controlgrid,.composition-tools{width:100%;min-width:0;max-width:100%}
+ .controlgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .composition-tools{grid-template-columns:minmax(0,1fr)}
+ .composition-tools .control,.control{width:100%;min-width:0;max-width:100%}
+ .control input,.control select,.control textarea,.control .select{width:100%;min-width:0;max-width:100%}
+ .featured-recipes,.recipe-grid{grid-template-columns:minmax(0,1fr)}
+ textarea,.fieldhead,.recipe-heading,.recipe-controls{min-width:0;max-width:100%}
+}</style></head>
 <body>
 <header class="top"><div class="brand">TEXT<span>U</span>RE.</div><div class="tag">WORDS, WITH FEELING.</div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">THE TEXT COMPOSITION STUDIO</div><h1>Give your words<br>a beautiful form.</h1><p>Write something real. Find its visual voice. Make a creation worth keeping.</p></section>
