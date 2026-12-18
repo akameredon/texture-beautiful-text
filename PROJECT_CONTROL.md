@@ -442,3 +442,29 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Deployment source commit: fdb97f59e982dfe959f606549cfab99432cd389c on phase-1/undeferred-remediation; target null (preview only).
 - Authenticated Vercel fetch returned HTTP 200 and confirmed the deployed HTML contains the individual-letter editor, keyboard-selectable glyph support and contrast warning.
 - The deployment carries only a preview/branch alias; no production target or production promotion was set. Production remains unchanged. Vercel SSO protection remains enabled.
+
+### Phase 2 — guided creation and launch UX (2026-12-18)
+
+**Status: IN PROGRESS — not signed off; production unchanged.**
+
+Owner direction: finish the phase quickly for a public-user launch, with a very simple first-use experience, polished visual hierarchy and progressive disclosure. The core should be understandable without a tutorial; advanced creative controls remain available without crowding the first screen.
+
+**Implemented in candidate commit 1f26bb1ad69ed44a8149eb271fb74a7d6a0c8b89:**
+- Added a guided “Start with a beautiful design” entry point with 30 curated starting recipes across Quotes, Poetry, Announcements, Birthday and Business.
+- Applying a recipe sets the design style and Colour Symphony mode/palette while preserving the user's text.
+- Grouped Colour Symphony, Typography and Finishing Touches into native expandable sections, closed by default, reducing first-screen cognitive load while retaining existing controls.
+- Added mobile-first responsive layout for the recipe selector and action.
+
+**New Phase 2 acceptance IDs (authored for this implementation; not claimed to be historical catalogue labels):**
+- P2-UX01 — first-use screen prioritises text entry, ready-made design choice and live preview.
+- P2-UX02 — 30 named recipes appear under five clear collections.
+- P2-UX03 — applying a recipe changes style and palette without overwriting user text.
+- P2-UX04 — advanced colour, typography and finishing controls are progressively disclosed.
+- P2-UX05 — advanced controls remain available and editable after recipe selection.
+- P2-UX06 — recipe selector/action reflows on narrow mobile viewports.
+
+**Not yet verified:** runtime/browser acceptance of this new UI, all 30 recipe applications, actual exported PNGs after applying recipes, keyboard/screen-reader behavior of the disclosure/recipe flow, native device behavior, and qualitative first-time-user comprehension. No screenshots or user-study results are claimed.
+
+**Remaining Phase 2 work before closure:** verify all 30 recipes and export parity; implement or explicitly defer the remaining planned composition capabilities (single-word/initials treatments, highlighted-word backgrounds, editorial/mixed-font composition, and image/pattern backgrounds with legible overlays); complete responsive and accessibility review; record evidence and known limitations. Existing text wrapping, emoji/grapheme handling, colour palettes/contrast sampling, style effects, textures and signature are reused but still require Phase 2 regression coverage.
+
+**Release gate:** Phase 2 is not complete and no public launch or production promotion is authorised by this entry. The owner has asked for launch preparation; keep all changes on the candidate branch until Phase 2 acceptance and explicit production approval.
