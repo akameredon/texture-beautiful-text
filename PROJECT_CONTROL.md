@@ -902,3 +902,37 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Gitleaks 8.30.1: 115 commits / approximately 431.97 KB scanned; zero leaks.
 - Semgrep: 127 rules across 15 tracked files; zero findings and zero scan errors.
 - The following final commit only updates the security scan record; no application source or deployment configuration changed after this scan.
+
+
+## Launch Readiness Review — Engineering Charter (2026-12-18)
+
+**Workstream:** launch-readiness/operational-charter. **Disposition: NOT CLEARED; documentation/design phase prepared, operational controls not live.** No application source, Vercel configuration, production deployment, alias, database or user data changed in this workstream.
+
+### Verified live configuration at review
+- Vercel project: `prj_hbCrx8ChJiBZDy6cqwL1oeIPLSye`; latest Build 04 preview remains READY: `dpl_6aUMkdcpEbRJCkPJNKFpTznW1gp6`, target null.
+- Project SSO protection enabled; production domains unchanged.
+- Active Vercel feature flags: zero.
+- Vercel Web Analytics: disabled (enabledAt null).
+- Seven-day runtime error query: no runtime errors returned.
+- Latest 30-minute production runtime log query: no records returned. This does not measure client-side browser errors or establish zero errors.
+- Production deployment inventory: one production-target deployment returned, `dpl_EZss78UanPAT1RZwJqvrhr22Ji9z`, READY and marked rollback candidate. A distinct prior rollback target has not been verified.
+- App architecture remains static/client-side with no app API endpoints, serverless functions or database. Backend QPS, backend shadow traffic, endpoint tracing and DB dual-write are not applicable at this stage.
+
+### Documents added
+- `launch/ENGINEERING_CHARTER.md`: North Star, proposed guardrails, non-goals, staged rollout, kill-switch contract, rollback triggers, privacy, dogfooding and LRR/ORR gates.
+- `launch/DESIGN_DOC_01_METRICS_PRIVACY.md`: privacy-minimised event model and metrics acceptance.
+- `launch/DESIGN_DOC_02_FLAGS_ROLLOUT.md`: runtime flag catalogue, cohort design and kill-switch acceptance.
+- `launch/DESIGN_DOC_03_OBSERVABILITY_SLO.md`: browser SLIs/SLOs, dashboard and load-test plan.
+- `launch/DESIGN_DOC_04_RELEASE_RECOVERY.md`: release, rollback, SEV and migration policy.
+
+### Open critical blockers
+1. Human DRIs are role placeholders only; product, technical, security, observability, release and on-call primary/backup assignments require explicit acceptance.
+2. No dynamic flags/kill-switches are configured or tested.
+3. No production telemetry, SLO dashboard or alert routing is live.
+4. No forecast peak QPS/concurrency has been supplied; no load/shadow benchmark has been run. Backend shadow traffic is N/A until a backend exists.
+5. No on-call rotation or acknowledged escalation path is verified.
+6. No automated rollback workflow or rollback rehearsal exists; distinct prior production target must be verified before release.
+7. Proposed SLO thresholds require owner ratification and baseline measurement.
+8. No public percentage rollout is configured. Dogfooding remains on protected preview.
+
+**Decision:** no 1%, 5%, 25% or 100% rollout; no production promotion. Existing rollback runbook remains documented, not automated or rehearsed. This register does not claim operational readiness.
