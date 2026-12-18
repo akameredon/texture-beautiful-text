@@ -614,3 +614,37 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Immediate next work is Phase 2.1.1: re-audit current source and rendered state, followed by design-system specification, screen architecture, front-end redesign and verification.
 - No production aliases, deployment protection, phase status or release permissions changed.
 - This roadmap is a management and architecture baseline, not a claim that its planned features have already been implemented.
+
+### Phase 2 — Visual choice architecture build 01 — 2026-12-18
+
+**Scope:** P2.1.1 current-source re-audit and first P2.1.4 front-end browsing implementation.
+
+**Source commit:** `15a728a9a20c963c82facb337140bb3500cd45ad`  
+**File:** `index.html`  
+**Blob:** `d4f4d04a2a69abe4e15cc9facd90fd425aef4f7b` before this change; updated in the above commit.  
+**Preview deployment:** `dpl_6BrBH66xqRWLY6vyB9wi79MAHrKx`  
+**Preview URL:** https://texture-beautiful-text-k2utdnxsd.vercel.app  
+**Deployment state:** READY; target null (preview); source SHA matches the commit above.  
+**Production:** not promoted; production aliases and SSO protection unchanged.
+
+**Implemented in this build**
+- Replaced the 30-item native recipe dropdown and separate apply button with five featured visual recipe cards and an expandable full recipe browser.
+- Added searchable recipe catalogue and collection filter across Quotes, Poetry, Announcements, Birthday and Business.
+- Recipe cards show their actual palette colours, title, collection and style; selecting a card applies its recipe while preserving the user's text.
+- Rebuilt all nine style choices as visual cards with distinct typographic/colour sample tiles and visible selected states.
+- Added restrained editorial typography, spacing/surface refinements, card feedback, hover/selection transitions, responsive gallery layouts and reduced-motion support.
+- Added accessible labels for recipe search and collection filter, button names and live result/status text.
+
+**Verification performed**
+- Vercel deployment state READY.
+- Authenticated Vercel deployment fetch returned HTTP 200.
+- Fetched deployed HTML confirmed recipe grid, featured gallery, browse-all interface, removal of legacy recipe select and reduced-motion rule.
+- Source downloaded from the exact Git commit in Vercel Sandbox; Node.js `vm.Script` syntax parse passed.
+- Static source assertions passed: 9 style cards, 30 recipe definitions, recipe grid, featured gallery, search, collection filter, no legacy select, reduced-motion rule, accessible search label and live result status.
+
+**Not yet verified**
+- No interactive browser was available in the desktop sandbox; no click-through, actual mobile browser, screenshot comparison, axe scan, keyboard walkthrough or PNG/clipboard regression was performed for this build.
+- No physical iPhone/Android or assistive-technology session.
+- Visual quality is not yet owner-accepted. Build 01 is a first implementation slice, not Phase 2 completion.
+
+**Disposition:** IN PROGRESS. P2.1.1 source re-audit completed for the current branch. First P2.1.4 visual browsing slice implemented and preview deployed. P2.1.2 design-system documentation, P2.1.3 screen-state specification, full visual/functional verification, composition scope, style/size expansion and Phase 2 final audit remain open.
