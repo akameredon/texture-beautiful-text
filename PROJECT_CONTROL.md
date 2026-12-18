@@ -999,3 +999,29 @@ Do not label Phase 2 90% accepted until runtime regression, visual/export parity
 
 ### Release decision
 **Production promotion DENIED pending remediation and a successful rerun.** The owner’s explicit request to deploy does not override the previously stated evidence gate: production remains held until browser/export acceptance evidence exists. PR #2 remains draft and unmerged. Preview only; production aliases and configuration unchanged. Phases 3–5 remain NOT STARTED and are outside this Phase 2 build.
+
+
+## 2026-12-18 — Investor-readiness preparation and cross-browser status
+
+**Branch:** `phase-2/90-percent-execution`  
+**Investor preparation files:** `investor/README.md`, `01-investment-brief.md`, `02-pitch-deck-narrative.md`, `03-financial-model.md`, `04-data-room-checklist.md`, `05-validation-plan.md`.
+
+### Investor preparation delivered
+- Added an evidence-based investor preparation room with an investment brief, pitch-deck narrative, financial-model specification, data-room checklist and 90-day validation plan.
+- Updated the README to reflect the current 25-style product catalogue and link the investor preparation room.
+- The materials position TEXTURE as a working, early-stage text-composition product seeking potential equity/strategic investment while founder retains ownership; they do not represent a priced round, binding offer or approved valuation.
+- Unknowns remain explicitly marked: revenue, customers, active users, retention, conversion, CAC, pricing validation, market sizing, legal entity, cap table, IP assignments, registered IP and valuation. No such facts were invented.
+
+### Browser evidence — latest observed run
+- GitHub Actions run ID: `50251503380`.
+- Static source checks: PASS in Chromium, Firefox and WebKit jobs.
+- Browser acceptance: Chromium job PASS; Firefox job PASS; WebKit job was still IN PROGRESS at the time of this record.
+- Do not declare the complete cross-browser suite green until the WebKit job and overall workflow conclude successfully.
+- External physical-device, native Safari/iOS, real-world clipboard destinations, assistive-technology and independent usability evidence remain outstanding.
+
+### Investor and release ruling
+- Investor materials are **prepared as a draft evidence room**, not final diligence clearance.
+- Product status remains **working product / pre-traction evidence not supplied**.
+- Do not claim product-market fit, revenue, customer traction, valuation, registered IP or investment commitments without evidence.
+- Do not merge PR #2 or promote production solely because the investor package exists. Keep the production release gate tied to complete browser and release evidence.
+- No production aliases, project security settings, billing, database, analytics, secrets or existing user data were changed by this investor-preparation work.
