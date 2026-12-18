@@ -409,3 +409,29 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Authenticated Vercel fetch returned HTTP 200 and confirmed the deployed HTML contains Fabric weave, Dot field, contrastWarning and the updated `#a78bfa` default swatch.
 - Preview SSO protection remains enabled. No production alias was assigned or promoted; production remains unchanged.
 - Billing reconciliation attempt using the Vercel billing-charges endpoint returned `costs_not_found` (404). This is not evidence of zero spend. R8 remains OPEN; exact metered browser-session charges are UNKNOWN pending a usable billing record.
+
+### R6 Stage A — direct per-character colour overrides — 2026-12-18
+
+**Status: IMPLEMENTED; Chromium acceptance PASS for the recorded matrix.** This is the first implementation slice within the approved individual-letter-colouring category (catalogue range 1–14). The A01–A14 checklist below is a new implementation acceptance breakdown, not a claim that the original historical item labels have been recovered.
+
+- A01 — select a visible character directly in the live preview.
+- A02 — select a character by keyboard focus and Enter/Space.
+- A03 — store a colour override by grapheme position, so adjacent identical characters can differ.
+- A04 — apply a custom colour using the native colour input.
+- A05 — reset only the selected character to its generated palette colour.
+- A06 — clear all character overrides.
+- A07 — show the current override count and disable unavailable reset actions.
+- A08 — use the same override in the live preview renderer.
+- A09 — use the same override in SVG-backed PNG export.
+- A10 — use the same override in StyleLock rich HTML clipboard output.
+- A11 — include explicit letter overrides in sampled contrast checks, including gradient mode.
+- A12 — treat emoji/ZWJ sequences as grapheme clusters, not separate UTF-16 code units.
+- A13 — preserve overrides when changing style and export aspect ratio.
+- A14 — clear position-based overrides when source text changes, preventing stale colours from shifting to different characters.
+
+**Browser evidence:** headless Chromium / Playwright on the isolated source branch. HTTP 200; no page errors. A custom green override was visible in the preview, present in the SVG tspan and present in rich clipboard HTML. Resetting the selected character restored the palette colour. Keyboard selection worked. A white per-character override against a white background correctly caused a contrast failure while gradient mode was active. The string A👩‍💻B produced exactly three selectable grapheme positions; the middle emoji cluster accepted an independent magenta override. All nine style presets rendered. All four PNG outputs had valid PNG signatures and exact dimensions: Story 1080×1920; Portrait 1080×1350; Square 1080×1080; Landscape 1920×1080. The override survived style and format changes and Clear all removed it. Responsive widths 320, 390, 768 and 1280 CSS px had no horizontal overflow. Text edits cleared stale overrides. No JS page errors were recorded.
+
+**Boundaries:** overrides are in-memory for the current editing session; they are not saved as named/persistent project data. Native iOS/Android, Safari/WebKit/Firefox, assistive-technology and independent human accessibility checks remain outstanding. The original exact 208 catalogue item names remain unrecovered; this A01–A14 acceptance map must not be represented as a verbatim reproduction of that source list.
+
+- Source implementation commits: d7baac433193f43c5cfde9604c6d08fa531e81a8 (feature) and c53cc0dc4516571bb279b0b138e7c3922628577a (contrast sampling correction).
+- Latest source branch: phase-1/undeferred-remediation. Preview deployment is pending after this source and audit update. Production remains unchanged.
