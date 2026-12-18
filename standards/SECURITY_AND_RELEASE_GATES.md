@@ -51,7 +51,7 @@ A Code Freeze is **not declared** by this document. When the owner explicitly de
 | Style PNG exports | 25/25 at 1920×1080 |
 | Browser page/console errors | 0 |
 
-This is a recorded Chromium regression suite on the exact source. It is not proof of cross-browser, physical-device, actual iOS clipboard, screen-reader or independent-user acceptance. Those remain separate gates.
+Clipboard regression also passed in Chromium: plain text readback matched exactly; rich copy exposed `text/html` plus `text/plain`, and an actual contenteditable paste retained styled spans and the supplied text; image copy exposed `image/png`. This is a recorded Chromium regression suite on the exact source. It is not proof of cross-browser, physical-device, actual iOS clipboard, third-party destination app, screen-reader or independent-user acceptance. Those remain separate gates.
 
 ## 4. Static security analysis
 
@@ -81,7 +81,7 @@ The new `vercel.json` configures:
 - Content Security Policy with explicit self, inline app, Google Fonts, data/blob image and worker allowances; no object embedding; no framing; self-only form actions.
 - HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and a restrictive Permissions-Policy.
 
-A local HTTP simulation using the exact `vercel.json` headers returned all six headers, zero CSP violations, zero browser console errors, and zero axe-core WCAG 2.2 A/AA violations (23 rules passed; two checks incomplete/manual). An initial simulation caught a blocked Google Fonts preconnect; the CSP `connect-src` allow-list was corrected to include only `fonts.googleapis.com` and `fonts.gstatic.com`. Exact deployed response headers still need to be checked on the protected preview before this gate is marked complete. The local simulation is not a substitute for observing the deployed response.
+A local HTTP simulation using the exact `vercel.json` headers returned all six headers, zero CSP violations, zero browser console errors, and zero axe-core WCAG 2.2 A/AA violations (23 rules passed; two checks incomplete/manual). The expanded 25-style gallery also passed the same axe scan. An initial simulation caught a blocked Google Fonts preconnect; the CSP `connect-src` allow-list was corrected to include only `fonts.googleapis.com` and `fonts.gstatic.com`. Exact deployed response headers still need to be checked on the protected preview before this gate is marked complete. No temporary public share bypass was created; SSO protection is preserved. The local simulation is not a substitute for observing the deployed response.
 
 ### Limits
 
