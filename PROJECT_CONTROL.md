@@ -956,7 +956,7 @@ Do not label Phase 2 90% accepted until runtime regression, visual/export parity
 ## 2026-12-18 — Mixed-font composition and browser-suite build addendum
 
 **Branch:** `phase-2/90-percent-execution`  
-**Application source commit:** `2c34fa7f8afb452e2319b83d9bfdca130e3f9336`  
+**Application source commit:** `bf04ea930e365ca1246df3ea9b8ff36d7359d13a`  
 **Latest branch head at this addendum:** `b54da1654ea5bd0f277c223e7923688265b86954`  
 **Preview:** `https://texture-beautiful-text-c0tb37s8e.vercel.app`  
 **Vercel deployment:** `dpl_FAw6HT2NkZ9Lhi8k2Uuy9ecb2Nby` — READY, target `null` (preview only).
