@@ -4,6 +4,7 @@
 **Source branch:** `phase-1/undeferred-remediation`
 **Application commit:** `2ee15337bd6121ead4c9dcdca568bf5a93a3cba0`
 **Security-header configuration commit:** `eabd243e2e9fc85337a12e46647aee18898a46c0`
+**Final recorded static-scan source:** `9daeb3d1ce3e686aca29ff8e523cbdff46e45ad7`
 
 ## 1. Mandatory Definition of Done
 
@@ -58,7 +59,7 @@ Clipboard regression also passed in Chromium: plain text readback matched exactl
 ### Gitleaks
 
 - Scanner: Gitleaks 8.30.1.
-- Scope: Git history, 107 commits, approximately 425.73 KB scanned (before the final CSP allow-list-only correction).
+- Scope: Git history, 111 commits, approximately 429.84 KB scanned (before the final CSP allow-list-only correction).
 - Result: **0 leaks found**.
 
 ### Semgrep
