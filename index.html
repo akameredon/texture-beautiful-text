@@ -374,7 +374,7 @@ async function canvasForExport(s){
  ctx.restore();return canvas;
 }
 async function blobFromCanvas(canvas){
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+ const blob=await Promise.race([new Promise(resolve=>canvas.toBlob(resolve,'image/png')),new Promise(resolve=>setTimeout(()=>resolve(null),5000))]);
  if(blob&&blob.size)return blob;
  const data=canvas.toDataURL('image/png'),parts=data.split(','),binary=atob(parts[1]);let bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type:'image/png'});
 }
