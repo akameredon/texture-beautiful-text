@@ -106,3 +106,10 @@ The owner-approved 208-item catalogue is grouped as follows: 1–14 individual-l
 Chromium evidence: default sample had 22 visible glyphs; custom green character colour matched preview, SVG and rich HTML; one-letter reset passed; keyboard selection passed; white-on-white override failed contrast correctly in gradient mode; A👩‍💻B exposed three grapheme selections; all nine styles rendered; all four PNG formats exported with exact dimensions and valid signatures; style/format persistence and Clear all passed; responsive widths 320/390/768/1280 had no horizontal overflow; no page errors.
 
 Overrides are session-only, not named/saved palettes or persistent documents. Native mobile, other browser engines and human assistive-technology testing remain open. The A01–A14 list is an implementation acceptance map, not a recovered verbatim catalogue.
+
+### Stage A preview deployment
+
+- READY preview: https://texture-beautiful-text-iyzeh46j7.vercel.app
+- Deployment: dpl_2wohWCyknL7Q914CHTCCXYW3LUEt
+- Deployed source commit: fdb97f59e982dfe959f606549cfab99432cd389c
+- Authenticated HTTP 200 check confirmed the letter editor and keyboard-selection controls are present. Preview remains SSO-protected. No production promotion occurred.
