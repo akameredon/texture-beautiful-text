@@ -981,3 +981,21 @@ Do not label Phase 2 90% accepted until runtime regression, visual/export parity
 - Browser/export suite: **AUTHORED — EXECUTION NOT VERIFIED**.
 - Phase 2: **IN PROGRESS / NOT ACCEPTED**. Keep PR #2 in draft. No merge or production promotion.
 - Phases 3, 4 and 5: **NOT STARTED**. This work is not a claim that the whole product is 90% complete.
+
+
+## 2026-12-18 — Chromium acceptance run: release blocked
+
+**Run:** GitHub Actions run `50248927713` (run 36), job `154979263678`  
+**Source commit:** `c5d5a5ffb53cd39d761e4f84bdfa91377cfad836`  
+**Runner:** Ubuntu 24.04; Chromium installed successfully.
+
+- Dependency-free static QA: PASS.
+- Playwright install and Chromium installation: PASS.
+- Browser/export suite: **FAIL — 100 assertions executed, 5 failures**.
+- Mixed-font rendering, mixed-font word pairing/wrapping, all four PNG export signatures/dimensions/decode assertions, and most interactive checks passed in this run.
+- Clipboard fallback/readback assertions failed. The test output does not yet establish whether the failure is a test harness issue or application behavior; investigate actual clipboard payload and operation status before classifying.
+- Horizontal overflow assertions failed at 320px, 360px and 390px. This is a genuine release blocker until diagnosed and corrected.
+- Do not infer a 95% product pass rate from assertion count; the suite is a partial automated scope, not the complete acceptance matrix.
+
+### Release decision
+**Production promotion DENIED pending remediation and a successful rerun.** The owner’s explicit request to deploy does not override the previously stated evidence gate: production remains held until browser/export acceptance evidence exists. PR #2 remains draft and unmerged. Preview only; production aliases and configuration unchanged. Phases 3–5 remain NOT STARTED and are outside this Phase 2 build.
