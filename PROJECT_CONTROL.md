@@ -866,3 +866,14 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Security-header verification on the exact final preview: PENDING.
 - Full Phase 2: IN PROGRESS; remaining composition features, visual screenshot comparison, broader browser/device, real assistive-technology and independent-user acceptance remain.
 - Do not claim overall project 90% completion from the 25-style catalogue completion.
+
+### Build 04.1 — CSP correction and clipboard regression (2026-12-18)
+
+- CSP configuration correction commit: `eabd243e2e9fc85337a12e46647aee18898a46c0`.
+- A local HTTP server applied the exact `vercel.json` response headers to the app. Six configured security headers were present; browser CSP violation events: zero; browser console errors: zero.
+- The initial CSP simulation exposed a blocked Google Fonts preconnect. `connect-src` now allows only the two required Google Fonts origins in addition to self. The repeated simulation passed.
+- Re-ran all Build 04 style/recipe/canvas/responsive/PNG regression tests under the simulated CSP: PASS.
+- Axe-core scan on the full 25-style expanded gallery at 390×844 CSS px: zero WCAG 2.2 A/AA violations; 23 rules passed; two checks incomplete/manual.
+- Clipboard regression with Chromium permission grants: Copy Plain Text returned the exact original text; Copy with Style produced `text/html` and `text/plain` clipboard types, and an actual paste into a contenteditable target retained styled spans and the supplied text; Copy as Image returned `image/png`. PASS.
+- The clipboard test uses a local Chromium browser and is not an external iOS/Safari or third-party app certification.
+- The local response-header simulation validates the header configuration and CSP compatibility, not the actual protected Vercel response. Exact deployed response headers remain pending because the preview is SSO-protected and no temporary public share bypass was created.
