@@ -9,6 +9,7 @@ const scriptEnd = html.lastIndexOf('</script>');
 assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'inline application script exists');
 new Script(html.slice(scriptStart + 8, scriptEnd), { filename: 'index.html:inline-script' });
 new Script(readFileSync('scripts/texture-browser-qa.cjs', 'utf8'), { filename: 'scripts/texture-browser-qa.cjs' });
+new Script(readFileSync('scripts/texture-webkit-export-qa.cjs', 'utf8'), { filename: 'scripts/texture-webkit-export-qa.cjs' });
 
 const documentMarkup = html.slice(0, scriptStart);
 const ids = [...documentMarkup.matchAll(/id="([^"]+)"/g)].map((match) => match[1]);
