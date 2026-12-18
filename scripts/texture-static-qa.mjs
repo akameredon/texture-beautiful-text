@@ -40,7 +40,7 @@ for (const feature of ['fontMix','secondaryFont','function fontForWord(','functi
   assert.ok(html.includes(feature), 'mixed-font composition capability exists: ' + feature);
 }
 assert.ok(html.includes("'fontMix','secondaryFont'"), 'font pairing controls repaint the composition');
-for (const contract of ['function compositionText(','function isHighlightedWord(','highlightRects','imageLayer','backgroundImageData','file.size>5242880',"'image/png','image/jpeg','image/webp'"]) {
+for (const contract of ['function compositionText(','function isHighlightedWord(','style.backgroundColor','ornamentSvg','backgroundImageData','file.size>5242880',"'image/png','image/jpeg','image/webp'"]) {
   assert.ok(html.includes(contract), 'render/export contract exists: ' + contract);
 }
 assert.ok(html.includes('probe.naturalWidth*probe.naturalHeight>25000000'), 'local image pixel-count limit is enforced');
