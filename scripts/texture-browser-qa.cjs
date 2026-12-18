@@ -80,7 +80,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const formats=[['story',1080,1920],['portrait',1080,1350],['square',1080,1080],['landscape',1920,1080]];
   for(const [format,width,height] of formats){
    await page.locator('#canvasOptions button[data-format="' + format + '"]').click();
-   const exported=await page.evaluate(async()=>{
+   const exported=await Promise.race([page.evaluate(async()=>{
     const original=HTMLAnchorElement.prototype.click;let href=null;
     HTMLAnchorElement.prototype.click=function(){href=this.href};
     try{
@@ -93,7 +93,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
       return {type:blob.type,size:blob.size,signature:Array.from(bytes.slice(0,8)),headerWidth:new DataView(bytes.buffer).getUint32(16),headerHeight:new DataView(bytes.buffer).getUint32(20),decodedWidth:img.naturalWidth,decodedHeight:img.naturalHeight};
      }finally{URL.revokeObjectURL(objectUrl)}
     }finally{HTMLAnchorElement.prototype.click=original}
-   });
+   }),wait(20000).then(async()=>{const status=await page.locator('#status').innerText().catch(()=> 'status unavailable');throw new Error(browserName+' '+format+' export timed out: '+status)})]);
    check(exported.type==='image/png'&&exported.size>100,format+' export creates a non-empty PNG blob');
    check(JSON.stringify(exported.signature)===JSON.stringify([137,80,78,71,13,10,26,10]),format+' export has PNG signature');
    check(exported.headerWidth===width&&exported.headerHeight===height,format+' PNG has exact dimensions');
