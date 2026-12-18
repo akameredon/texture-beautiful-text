@@ -391,3 +391,21 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Latest source commit at this entry: `35c5edd8ef91569a37d13baa7d22feb68aaebacd`. Preview deployment for this exact commit is the next gate; earlier preview `dpl_FL6jCWUQ21XbL7D3fZKfmjGa7oZd` was READY for commit `6d47943309d065bcb945fb2d1a8418f3bc9521fc`, before the final contrast refinements.
 - R1, R2, R3, R6, R7 and R8 remain OPEN / NOT VERIFIED. The exact item-by-item names of the previously agreed 208-feature Colour Symphony catalogue have not yet been recovered from the available project records; only the approved category ranges are known (1–14 letter colouring; 15–35 gradient mixing; 36–46 word-by-word; 47–62 automatic distribution; 63–92 palettes; 93–115 effects; 116–129 backgrounds/highlighting; 130–150 typography; 151–166 animation; 167–180 smart controls; 181–190 accessibility/quality; 191–208 export/sharing). Do not invent the missing original item names; R6 catalogue freeze remains blocked until the original list is recovered or the owner approves a replacement inventory.
 - Production aliases and settings remain unchanged. No production promotion occurred.
+
+
+### Expanded R4/R5 Chromium regression — 2026-12-18
+
+- Repeated the remediation browser run against the latest source on the isolated branch using headless Chromium 161.0.8219.4.
+- Selected all nine existing design presets; each rendered without a page error.
+- With fabric texture and dot decoration enabled, downloaded all four formats and verified actual PNG headers and dimensions: Story 1080×1920; Portrait 1080×1350; Square 1080×1080; Landscape 1920×1080.
+- Responsive widths 320, 390, 768 and 1280 CSS px each reported document scroll width equal to viewport width.
+- Contrast fixtures: default palette on default background passed at 4.60:1; black-on-white passed; white-on-white failed as expected. No page errors were observed.
+- Combined with the prior smoke run, dots (225 preview circles), geometric shapes and corner marks rendered; SVG generation included dot and fabric layers; PNG signature and dimensions were valid.
+- These results raise R4/R5 evidence confidence but do not close either workstream: no Firefox/WebKit rerun for these new controls, no native iOS/Android, no human AT review, no independent visual review, and no full 208-feature catalogue implementation.
+
+### Preview deployment — 2026-12-18
+
+- Latest remediation branch source/documentation commit deployed to Vercel preview: `dpl_CfFLxjYJ2cpzu3aK9DV6D3pZ6tFG`, URL `https://texture-beautiful-text-7lksspmgg.vercel.app`, state READY, source branch `phase-1/undeferred-remediation`, commit `ddcbfdfe918749caf833924c47dbc0069be519de`, target null (preview only).
+- Authenticated Vercel fetch returned HTTP 200 and confirmed the deployed HTML contains Fabric weave, Dot field, contrastWarning and the updated `#a78bfa` default swatch.
+- Preview SSO protection remains enabled. No production alias was assigned or promoted; production remains unchanged.
+- Billing reconciliation attempt using the Vercel billing-charges endpoint returned `costs_not_found` (404). This is not evidence of zero spend. R8 remains OPEN; exact metered browser-session charges are UNKNOWN pending a usable billing record.
