@@ -161,7 +161,10 @@ textarea{width:100%;resize:vertical;min-height:112px;border:1px solid var(--line
 @media(max-width:380px){.canvas-options{grid-template-columns:1fr 1fr}.canvas-option{padding:8px;gap:7px}.canvas-preview{width:32px;height:40px;flex-basis:32px}.canvas-copy small{font-size:8px}}
 @media(min-width:801px){.canvas-options{gap:9px}.canvas-option{padding:11px}}
 
-.glyph.word-highlight{border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}@media(max-width:420px){.controlgrid{grid-template-columns:1fr 1fr}}.composition-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.composition-tools .control{min-width:0}.composition-note{font-size:10px;color:var(--muted);line-height:1.45;margin:9px 0 0}@media(max-width:420px){.composition-tools{grid-template-columns:1fr}}</style></head>
+.glyph.word-highlight{border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}@media(max-width:420px){.controlgrid{grid-template-columns:1fr 1fr}}.composition-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.composition-tools .control{min-width:0}.composition-note{font-size:10px;color:var(--muted);line-height:1.45;margin:9px 0 0}@media(max-width:420px){.composition-tools{grid-template-columns:1fr}}
+/* Mobile grid hardening: prevent intrinsic recipe/editor widths from expanding the single-column layout. */
+@media(max-width:800px){.workspace{grid-template-columns:minmax(0,1fr)!important;min-width:0}.workspace>*{min-width:0;max-width:100%}.panel,.left,.right,.recipe-starter,.featured-recipes,.recipe-grid{min-width:0;max-width:100%}textarea,.fieldhead,.recipe-heading,.recipe-controls{min-width:0;max-width:100%}.featured-recipes,.recipe-grid{grid-template-columns:minmax(0,1fr)}}
+</style></head>
 <body>
 <header class="top"><div class="brand">TEXT<span>U</span>RE.</div><div class="tag">WORDS, WITH FEELING.</div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">THE TEXT COMPOSITION STUDIO</div><h1>Give your words<br>a beautiful form.</h1><p>Write something real. Find its visual voice. Make a creation worth keeping.</p></section>
