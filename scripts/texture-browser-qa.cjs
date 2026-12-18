@@ -40,7 +40,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   check((await page.locator('#rendered').innerText()).includes('T'),'initials composition renders initials');
   await page.locator('#compositionMode').selectOption('standard');
   await page.locator('#font').selectOption('DM Sans'); await page.locator('#secondaryFont').selectOption('Playfair Display'); await page.locator('#fontMix').selectOption('alternate');
-  await page.locator('#copy').fill('First Second Third Fourth Fifth'); await page.evaluate(()=>document.fonts.ready);
+  await page.locator('#copy').fill('First Second Third Fourth Fifth'); await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,5000))]));
   const fontRuns=await page.locator('#rendered .glyph').evaluateAll(nodes=>nodes.filter(n=>n.textContent.trim()).slice(0,12).map(n=>getComputedStyle(n).fontFamily));
   check(fontRuns.length>=6,'mixed-font glyph runs render');
   check(fontRuns[0].includes('DM Sans')&&fontRuns[6].includes('Playfair Display'),'alternating word fonts are applied to rendered glyphs');
