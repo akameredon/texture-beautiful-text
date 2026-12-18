@@ -287,7 +287,7 @@ The internal system may be sophisticated. The customer experience must remain ca
 
 A new isolated implementation branch, phase-2/90-percent-execution, now contains the next composition slice. It preserves the 25-style, 30-recipe and four-format baseline. Added treatments include first-word hero and initials compositions, word highlights with adjustable colours, three background patterns and local background image selection with file-size and decoded-pixel limits. Source and export paths were updated together.
 
-The protected Vercel preview is READY at https://texture-beautiful-text-ezprng08i.vercel.app (deployment dpl_DhFn1TwbqdigUwppQncm4zdgJHpP; branch head afdead7cf8fa5352c5a76137df41118993b7999e). It remains SSO-protected and is not production.
+The protected Vercel preview is READY at https://texture-beautiful-text-ezprng08i.vercel.app (deployment dpl_DhFn1TwbqdigUwppQncm4zdgJHpP; application preview source commit afdead7cf8fa5352c5a76137df41118993b7999e; latest branch head e1e9a37284d3f40ef408de5b356b56b74080b621). It remains SSO-protected and is not production.
 
 Static verification passed in-session: inline JavaScript syntax compilation, 66 unique HTML IDs, 28 resolvable label targets, 25 style definitions, 30 recipe definitions, four canvas dimensions, composition/export source assertions and the CSP local-image allowance. A static QA workflow was added, but no workflow-run records were returned. Browser execution, screenshot comparisons, PNG readback, clipboard paste, real-device, screen-reader and independent usability acceptance remain NOT RUN.
 
