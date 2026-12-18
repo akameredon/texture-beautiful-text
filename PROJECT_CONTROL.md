@@ -435,3 +435,10 @@ Prepare detailed acceptance criteria and tests before implementation.
 
 - Source implementation commits: d7baac433193f43c5cfde9604c6d08fa531e81a8 (feature) and c53cc0dc4516571bb279b0b138e7c3922628577a (contrast sampling correction).
 - Latest source branch: phase-1/undeferred-remediation. Preview deployment is pending after this source and audit update. Production remains unchanged.
+
+### Stage A preview deployment — 2026-12-18
+
+- Stage A source and audit records deployed to Vercel preview: deployment dpl_2wohWCyknL7Q914CHTCCXYW3LUEt, URL https://texture-beautiful-text-iyzeh46j7.vercel.app, state READY.
+- Deployment source commit: fdb97f59e982dfe959f606549cfab99432cd389c on phase-1/undeferred-remediation; target null (preview only).
+- Authenticated Vercel fetch returned HTTP 200 and confirmed the deployed HTML contains the individual-letter editor, keyboard-selectable glyph support and contrast warning.
+- The deployment carries only a preview/branch alias; no production target or production promotion was set. Production remains unchanged. Vercel SSO protection remains enabled.
