@@ -656,3 +656,37 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - P2.1.4 is explicitly marked IN PROGRESS, with the first visual-browsing implementation identified.
 - P2.1.2, P2.1.3 and P2.1.5–P2.1.8 remain open.
 - This update does not close Phase 2 or authorize Phase 3.
+
+### Phase 2 — Canvas format visual selection build 02 — 2026-12-18
+
+**Scope:** P2.1.2 token foundation (partial) and P2.1.4 canvas choice architecture slice.
+
+**Source commit:** `c60ba82005653764bb806970368d22869867acf3`  
+**File:** `index.html`  
+**Preview deployment:** `dpl_9zSqPVoRrYzHSeFRT4mU1DKFrb8a`  
+**Preview URL:** https://texture-beautiful-text-bijn43r23.vercel.app  
+**Deployment state:** READY; target null (preview); source SHA matches the commit.  
+**Production:** not promoted; production aliases and SSO protection unchanged.
+
+**Implemented**
+- Replaced the visible canvas-format dropdown with four visual, keyboard-operable selection cards: Story, Portrait, Square and Landscape.
+- Cards show aspect-ratio silhouettes, readable format names, exact pixel dimensions and a selected checkmark/state.
+- Retained the existing format state element for compatibility with the shared rendering/export code; it is visually hidden from customers and synchronized by the new card controls.
+- Format selection immediately updates the live preview, export dimensions and selected card state through the existing `paint()` flow.
+- Added a first shared token layer for paper, ink, muted text, borders, accent, surfaces, radii, spacing and focus treatment; this is a foundation, not a complete design-system refactor.
+- Preserved the recipe browser, all nine styles, existing Colour Symphony and export/copy controls.
+
+**Verification**
+- Vercel deployment reached READY with exact source commit `c60ba82005653764bb806970368d22869867acf3`.
+- Authenticated deployment fetch returned HTTP 200.
+- Deployed HTML confirms all four format choices, dimensions, hidden compatibility state and removal of the old visible format dropdown.
+- Exact source downloaded by commit SHA in Vercel Sandbox; Node.js `vm.Script` syntax parse passed.
+- Static assertions passed for four format options, all four dimensions, keyboard-operable button markup, format synchronization handler, click handler, preserved live preview, PNG export control, reduced-motion rule, recipe browser and nine style cards.
+- Duplicate-ID static check reported three strings (`bg`, `txEffect`) inside generated SVG templates, not verified duplicate live DOM IDs; this requires browser DOM inspection rather than treating source-string matches as an actual DOM defect.
+
+**Not verified**
+- Interactive browser click-through and visual screenshot comparison unavailable in this sandbox.
+- No mobile physical-device, assistive-technology or independent-user testing.
+- Format card selection has source/static evidence only; runtime interaction is not yet independently browser-tested.
+
+**Disposition:** IN PROGRESS. Build 02 is a coherent visual selection slice; it does not complete P2.1.2, P2.1.4 or Phase 2.
