@@ -5,7 +5,8 @@ on:
       - phase-2/90-percent-execution
   pull_request:
     branches:
-      - phase-2/90-percent-execution
+      - phase-1/undeferred-remediation
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
