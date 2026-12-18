@@ -40,8 +40,6 @@ for (const contract of ['function compositionText(','function isHighlightedWord(
 }
 assert.ok(html.includes('probe.naturalWidth*probe.naturalHeight>25000000'), 'local image pixel-count limit is enforced');
 assert.ok(html.includes('hasHighlights?contrastRatio'), 'highlight text contrast is included in the warning');
-//
-}
 
 const csp = vercel.headers?.flatMap((entry) => entry.headers || []).find((header) => header.key === 'Content-Security-Policy')?.value || '';
 assert.ok(csp.includes("img-src 'self' data: blob:"), 'CSP permits local data/blob image rendering');
