@@ -951,3 +951,33 @@ This addendum supersedes earlier Phase 2 snapshots in this register where they c
 - Production launch: NOT CLEARED.
 
 Do not label Phase 2 90% accepted until runtime regression, visual/export parity and the required accessibility/usability evidence are complete. The next delegated task is the browser acceptance pass on the protected preview; if a metered browser tool would incur spend, do not incur it without owner approval.
+
+
+## 2026-12-18 — Mixed-font composition and browser-suite build addendum
+
+**Branch:** `phase-2/90-percent-execution`  
+**Application source commit:** `2c34fa7f8afb452e2319b83d9bfdca130e3f9336`  
+**Latest branch head at this addendum:** `b54da1654ea5bd0f277c223e7923688265b86954`  
+**Preview:** `https://texture-beautiful-text-c0tb37s8e.vercel.app`  
+**Vercel deployment:** `dpl_FAw6HT2NkZ9Lhi8k2Uuy9ecb2Nby` — READY, target `null` (preview only).
+
+### Implementation added
+- Font pairing controls: one font, alternating words, and first-word/supporting-text pairing.
+- Word-aware text measurement and wrapping account for the selected font assigned to each word.
+- Per-word font assignments are applied to live preview glyphs, SVG (and therefore PNG) export, and rich HTML clipboard output.
+- Added a dependency-isolated Chromium browser acceptance script covering the 25-style gallery, 30 recipes, composition modes, mixed-font selection/wrapping, highlights, patterns, local image valid/invalid/oversize/decode cases, four PNG dimensions and decode, clipboard readback, responsive widths, keyboard focus, reduced motion, and page errors.
+- No production deployment, alias, project protection, database, billing, analytics, or secret changes.
+
+### Evidence and limitations
+- Inline application JavaScript compiles successfully with `new Function` against the fetched branch source.
+- Static inspection confirms 68 unique HTML IDs and zero duplicate IDs.
+- The Chromium suite is committed but has **not** produced browser results. GitHub Actions run `50248259524` / run number 36 completed with failure and returned zero jobs; no browser assertions can be called passed from that run.
+- The protected Vercel preview is READY and matches branch head `b54da1654ea5bd0f277c223e7923688265b86954`; browser interaction against that protected deployment has not been performed.
+- No metered external browser session was opened. A connected, approved browser session or successful non-metered CI execution is still required for real browser evidence.
+- Physical iOS/Android, native Safari, VoiceOver/NVDA/TalkBack, independent usability, visual screenshot comparison, and full accessibility review remain outstanding.
+
+### Acceptance ruling
+- Mixed-font implementation: **IMPLEMENTED — RUNTIME ACCEPTANCE PENDING**.
+- Browser/export suite: **AUTHORED — EXECUTION NOT VERIFIED**.
+- Phase 2: **IN PROGRESS / NOT ACCEPTED**. Keep PR #2 in draft. No merge or production promotion.
+- Phases 3, 4 and 5: **NOT STARTED**. This work is not a claim that the whole product is 90% complete.
