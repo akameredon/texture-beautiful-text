@@ -30,7 +30,7 @@ const server = http.createServer((req,res)=>{res.writeHead(200,{'content-type':'
   await page.locator('#copy').fill('Safari export acceptance — words with feeling.');
   await page.locator('#styles [data-style="vibrant"]').click();
   for(const [format,width,height] of formats){
-   await page.locator('#canvasOptions [data-format="'+format+'"]').click();
+   await page.locator('#format').selectOption(format);
    const result=await page.evaluate(async()=>{
     const original=HTMLAnchorElement.prototype.click;let href=null;
     HTMLAnchorElement.prototype.click=function(){href=this.href};
