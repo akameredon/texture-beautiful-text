@@ -79,11 +79,25 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   await page.locator('#fontMix').selectOption('alternate'); await page.locator('#font').selectOption('DM Sans'); await page.locator('#secondaryFont').selectOption('Playfair Display');
   const formats=[['story',1080,1920],['portrait',1080,1350],['square',1080,1080],['landscape',1920,1080]];
   for(const [format,width,height] of formats){
-   await page.locator('#canvasOptions button[data-format="' + format + '"]').click(); const dl=page.waitForEvent('download',{timeout:20000}); await page.locator('#download').click(); await page.waitForFunction(()=>{const status=document.querySelector('#status').textContent;return status.includes('PNG export created')||status.includes('Export failed')},undefined,{timeout:20000}).catch(()=>{}); const download=await dl,path=await download.path(),png=fs.readFileSync(path);
-   check(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),format+' export has PNG signature');
-   check(png.readUInt32BE(16)===width&&png.readUInt32BE(20)===height,format+' PNG has exact dimensions');
-   const decoded=await page.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();return [img.naturalWidth,img.naturalHeight]},png.toString('base64'));
-   check(decoded[0]===width&&decoded[1]===height,format+' PNG decodes at exact dimensions');
+   await page.locator('#canvasOptions button[data-format="' + format + '"]').click();
+   const exported=await page.evaluate(async()=>{
+    const original=HTMLAnchorElement.prototype.click;let href=null;
+    HTMLAnchorElement.prototype.click=function(){href=this.href};
+    try{
+     await download();
+     if(!href)throw new Error('PNG export did not trigger the download link');
+     const response=await fetch(href);if(!response.ok)throw new Error('PNG object URL fetch failed: '+response.status);
+     const blob=await response.blob(),bytes=new Uint8Array(await blob.arrayBuffer());
+     const objectUrl=URL.createObjectURL(blob),img=new Image();
+     try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Generated PNG failed browser decode'));img.src=objectUrl});
+      return {type:blob.type,size:blob.size,signature:Array.from(bytes.slice(0,8)),headerWidth:new DataView(bytes.buffer).getUint32(16),headerHeight:new DataView(bytes.buffer).getUint32(20),decodedWidth:img.naturalWidth,decodedHeight:img.naturalHeight};
+     }finally{URL.revokeObjectURL(objectUrl)}
+    }finally{HTMLAnchorElement.prototype.click=original}
+   });
+   check(exported.type==='image/png'&&exported.size>100,format+' export creates a non-empty PNG blob');
+   check(JSON.stringify(exported.signature)===JSON.stringify([137,80,78,71,13,10,26,10]),format+' export has PNG signature');
+   check(exported.headerWidth===width&&exported.headerHeight===height,format+' PNG has exact dimensions');
+   check(exported.decodedWidth===width&&exported.decodedHeight===height,format+' PNG decodes at exact dimensions');
   }
   if(browserName==='chromium'){
    await page.locator('#canvasOptions [data-format="square"]').click(); await page.locator('#copyStyle').click();
