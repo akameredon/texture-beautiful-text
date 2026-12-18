@@ -258,7 +258,7 @@ Execute in order; do not skip ahead:
 1. **P2.1.1 — Re-audit current source and rendered state:** COMPLETE for the current branch/source snapshot; reconcile again after subsequent changes.
 2. **P2.1.2 — Design-system specification:** OPEN — formalise tokens, typography, spacing, colour, surfaces, cards, control states, focus and motion.
 3. **P2.1.3 — Screen architecture/prototypes:** OPEN — specify mobile-first create screen, style gallery, recipe browser, canvas selector, advanced panels and export states.
-4. **P2.1.4 — Implement front-end redesign:** IN PROGRESS — first slice replaces recipe dropdown with featured cards/search/filter gallery and turns nine styles into visual cards. Remaining screen redesign and polish are not complete.
+4. **P2.1.4 — Implement front-end redesign:** IN PROGRESS — visual recipe browser, nine visual style cards and four visual canvas-format cards are implemented in successive preview builds. Remaining first-screen/preview hierarchy, complete screen states and visual polish are not complete.
 5. **P2.1.5 — Visual/functional verification:** OPEN — interactive browser, screenshot comparisons, responsive/browser checks, keyboard/focus, reduced motion, export and regression.
 6. **P2.1.6 — Complete composition scope:** word/initials treatments, highlights, mixed-font editorial compositions and image/pattern backgrounds with readable overlays and output parity.
 7. **P2.1.7 — Expand style and size libraries:** only after browsing UX and shared rendering are sound.
@@ -269,7 +269,7 @@ Execute in order; do not skip ahead:
 - Phase 1.1: remediation evidence recorded; external verification limitations remain.
 - Phase 2: IN PROGRESS.
 - Source audit baseline: 9 styles, 30 recipes, 4 fixed formats.
-- Recipe selector was recorded as a native select; visual browser not yet verified as implemented.
+- Recipe selector has been replaced by featured cards and a searchable/filterable visual browser in preview build 01; canvas selector has been replaced by four visual format cards in preview build 02. Both are source/deployment-verified, but interactive browser acceptance remains open.
 - Historic 208 individual labels remain unrecovered; never fabricate them.
 - Stage A per-character override has recorded Chromium acceptance evidence.
 - Preview remains separate from production; preserve SSO and production aliases.
