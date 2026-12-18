@@ -260,7 +260,7 @@ Execute in order; do not skip ahead:
 3. **P2.1.3 — Screen architecture/prototypes:** COMPLETE — canonical mobile-first screen architecture and text wireframes authored in `standards/TEXTURE_SCREEN_ARCHITECTURE.md`, including screen states, focus order, responsive behavior, recipe/style/canvas decisions and implementation traceability. This is a design specification, not implemented UI acceptance.
 4. **P2.1.4 — Implement front-end redesign:** IN PROGRESS — Build 03 implements the refined first-screen hierarchy and 15 distinct visual styles; Build 03.1 now presents six featured styles with an explicit Browse all control for the complete gallery and adds accessible PNG-export busy feedback. The visual recipe browser, all 30 recipes and four canvas-format cards remain. Build 04 expands the style catalogue to 25; Chromium interaction/export regression passed for all 25 styles, all 30 recipes, search/filter, featured/browse-all behavior, four formats, six responsive widths and PNG signature/dimension checks. Semgrep (45 rules) and Gitleaks (100 commits) reported zero findings. The preview includes baseline security headers; exact response-header verification is pending. Structured endpoint logging is N/A because the app has no application API routes or serverless functions. Rollback baseline has been identified and documented; revalidation is required before production change. Remaining: complete UI state polish, formal screenshot comparison, full design-token migration and broader browser/accessibility review.
 5. **P2.1.5 — Visual/functional verification:** OPEN — interactive browser, screenshot comparisons, responsive/browser checks, keyboard/focus, reduced motion, export and regression.
-6. **P2.1.6 — Complete composition scope:** word/initials treatments, highlights, mixed-font editorial compositions and image/pattern backgrounds with readable overlays and output parity.
+6. **P2.1.6 — Complete composition scope:** PARTIAL — first-word hero and initials modes, configurable word highlighting, grid/dot/diagonal patterns and local image backgrounds are implemented in the isolated Phase 2 branch. Mixed-font editorial composition remains open. New SVG/PNG and rich-clipboard paths were updated; visual/export parity is not yet runtime-verified.
 7. **P2.1.7 — Expand style and size libraries:** the 25-style catalogue target is MET for the current approved scope; all 30 recipes and four validated formats remain. Further styles require a newly approved target; size-library expansion remains subject to validated presets and safe custom sizing.
 8. **P2.1.8 — Complete Phase 2 acceptance:** reconcile Colour Symphony inventory, independent usability, physical-device and assistive-technology evidence, owner sign-off.
 
@@ -281,3 +281,14 @@ A first-time user can create a beautiful, personal composition in a few clear st
 The internal system may be sophisticated. The customer experience must remain calm and effortless.
 
 **The customer must see simplicity. The engineering behind that simplicity can be extraordinarily sophisticated.**
+
+
+## Latest Phase 2 execution update — 2026-12-18
+
+A new isolated implementation branch, phase-2/90-percent-execution, now contains the next composition slice. It preserves the 25-style, 30-recipe and four-format baseline. Added treatments include first-word hero and initials compositions, word highlights with adjustable colours, three background patterns and local background image selection with file-size and decoded-pixel limits. Source and export paths were updated together.
+
+The protected Vercel preview is READY at https://texture-beautiful-text-ezprng08i.vercel.app (deployment dpl_DhFn1TwbqdigUwppQncm4zdgJHpP; branch head afdead7cf8fa5352c5a76137df41118993b7999e). It remains SSO-protected and is not production.
+
+Static verification passed in-session: inline JavaScript syntax compilation, 66 unique HTML IDs, 28 resolvable label targets, 25 style definitions, 30 recipe definitions, four canvas dimensions, composition/export source assertions and the CSP local-image allowance. A static QA workflow was added, but no workflow-run records were returned. Browser execution, screenshot comparisons, PNG readback, clipboard paste, real-device, screen-reader and independent usability acceptance remain NOT RUN.
+
+Phase 2 remains IN PROGRESS and NOT ACCEPTED. Mixed-font editorial composition and runtime verification remain open. This update does not authorize Phase 3, production promotion or public launch.
