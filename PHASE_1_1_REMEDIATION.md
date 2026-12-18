@@ -68,3 +68,16 @@ Phase 1.1 can close only after all R1–R8 have evidence, blockers are resolved 
 ## 2026-12-18 implementation update
 
 R4 and R5 have initial implementation on the remediation branch: fabric weave, dots, geometric shapes, corner marks, and sampled WCAG contrast warnings. Initial Chromium smoke checks passed for those controls and one Story PNG export. This is partial evidence only; R4/R5 remain PARTIAL pending cross-format/style parity, fuller colour test fixtures and accessibility review. The exact individual names of the 208-item catalogue have not been recovered; the known category ranges are recorded in PROJECT_CONTROL.md. R6 remains OPEN and must not be populated with invented original labels.
+
+
+## 2026-12-18 expanded test and deployment update
+
+- Headless Chromium 161.0.8219.4 selected all nine styles, exported all four formats with fabric texture and dot decoration, and verified exact PNG dimensions: 1080×1920, 1080×1350, 1080×1080 and 1920×1080.
+- Responsive widths 320, 390, 768 and 1280 CSS px had no horizontal overflow. No page errors were recorded.
+- Contrast fixtures passed/failed as expected: default palette 4.60:1 pass, black-on-white pass, white-on-white fail.
+- Candidate preview: https://texture-beautiful-text-7lksspmgg.vercel.app (READY; deployment dpl_CfFLxjY2cpzu3aK9DV6D3pZ6tFG; source commit ddcbfdfe918749caf833924c47dbc0069be519de). Preview remains protected; production is unchanged.
+- R4 and R5 remain PARTIAL pending cross-browser/native-device/AT and fuller colour QA. R8 billing endpoint returned costs_not_found; actual cost remains UNKNOWN.
+
+### Confirmed Colour Symphony scope ranges
+
+The owner-approved 208-item catalogue is grouped as follows: 1–14 individual-letter colouring; 15–35 gradient mixing; 36–46 word-by-word mixing; 47–62 automatic distribution; 63–92 palettes; 93–115 effects; 116–129 backgrounds/highlighting; 130–150 typography; 151–166 animation; 167–180 smart controls; 181–190 accessibility/professional QA; 191–208 export/sharing. The exact original item labels have not been recovered from the current records. Do not invent those labels or silently shrink scope; R6 remains blocked until the original list is recovered or the owner approves a replacement inventory.
