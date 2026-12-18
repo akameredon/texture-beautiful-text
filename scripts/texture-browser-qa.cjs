@@ -29,6 +29,8 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   check(await recipeCards.count()===30,'all 30 recipes are browseable');
   const original='TEXTURE keeps every word intact.'; await page.locator('#copy').fill(original);
   for(let i=0;i<await recipeCards.count();i++){await recipeCards.nth(i).click();check(await page.locator('#copy').inputValue()===original,'recipe '+(i+1)+' preserves original writing');}
+  await page.locator('details.advanced-section').nth(1).locator('summary').click();
+  await page.locator('details.advanced-section').nth(2).locator('summary').click();
   await page.locator('#compositionMode').selectOption('single-word');
   check((await page.locator('#rendered').innerText()).trim()==='TEXTURE','hero-word composition renders first word');
   await page.locator('#compositionMode').selectOption('initials');
@@ -74,20 +76,23 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   await page.locator('#fontMix').selectOption('alternate'); await page.locator('#font').selectOption('DM Sans'); await page.locator('#secondaryFont').selectOption('Playfair Display');
   const formats=[['story',1080,1920],['portrait',1080,1350],['square',1080,1080],['landscape',1920,1080]];
   for(const [format,width,height] of formats){
-   await page.locator('#format').selectOption(format); const dl=page.waitForEvent('download'); await page.locator('#download').click(); const download=await dl,path=await download.path(),png=fs.readFileSync(path);
+   await page.locator('#canvasOptions [data-format="'+format+'"]).click(); const dl=page.waitForEvent('download'); await page.locator('#download').click(); const download=await dl,path=await download.path(),png=fs.readFileSync(path);
    check(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),format+' export has PNG signature');
    check(png.readUInt32BE(16)===width&&png.readUInt32BE(20)===height,format+' PNG has exact dimensions');
    const decoded=await page.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();return [img.naturalWidth,img.naturalHeight]},png.toString('base64'));
    check(decoded[0]===width&&decoded[1]===height,format+' PNG decodes at exact dimensions');
   }
-  await page.locator('#format').selectOption('square'); await page.locator('#copyStyle').click();
+  await page.locator('#canvasOptions [data-format="square"]').click(); await page.locator('#copyStyle').click();
+  await page.waitForFunction(() => document.querySelector('#status').textContent.includes('Copied HTML formatting'));
   const clipboard=await page.evaluate(async()=>{const items=await navigator.clipboard.read();let htmlText='',plainText='';for(const item of items){if(item.types.includes('text/html'))htmlText=await(await item.getType('text/html')).text();if(item.types.includes('text/plain'))plainText=await(await item.getType('text/plain')).text();}return {htmlText,plainText};}).catch(()=>({htmlText:'',plainText:''}));
   check(clipboard.htmlText.includes('font-family')&&clipboard.htmlText.includes('Playfair Display'),'rich clipboard contains mixed font styling');
   check(clipboard.plainText.includes('A long editorial composition'),'rich clipboard includes plain-text fallback');
   await page.locator('#copyPlain').click();
+  await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Plain text copied'));
   const plain=await page.evaluate(()=>navigator.clipboard.readText()).catch(()=>'');
   check(plain.includes('A long editorial composition'),'plain clipboard readback matches source');
   await page.locator('#copyImage').click();
+  await page.waitForFunction(() => document.querySelector('#status').textContent.includes('clipboard'));
   const imageClipboard=await page.evaluate(async()=>{const items=await navigator.clipboard.read();for(const item of items)if(item.types.includes('image/png')){const blob=await item.getType('image/png');return {type:blob.type,size:blob.size};}return null;}).catch(()=>null);
   check(!!imageClipboard&&imageClipboard.type==='image/png'&&imageClipboard.size>100,'image clipboard writes a non-empty PNG blob');
   for(const width of [320,360,390,768,1024,1280]){
