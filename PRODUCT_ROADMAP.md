@@ -255,11 +255,11 @@ Never claim celebrity endorsement, universal font availability, universal clipbo
 
 Execute in order; do not skip ahead:
 
-1. **P2.1.1 — Re-audit current source and rendered state:** inspect exact branch, every screen/control, responsive breakpoints and preview deployment; reconcile the register.
-2. **P2.1.2 — Design-system specification:** tokens, typography, spacing, colour, surfaces, cards, control states, focus and motion.
-3. **P2.1.3 — Screen architecture/prototypes:** mobile-first create screen, style gallery, recipe browser, canvas selector, advanced panels and export states.
-4. **P2.1.4 — Implement front-end redesign:** preserve current features; replace recipe dropdown; improve style browsing, hierarchy, mobile and desktop.
-5. **P2.1.5 — Visual/functional verification:** screenshot comparisons, responsive/browser checks, keyboard/focus, reduced motion, export and regression.
+1. **P2.1.1 — Re-audit current source and rendered state:** COMPLETE for the current branch/source snapshot; reconcile again after subsequent changes.
+2. **P2.1.2 — Design-system specification:** OPEN — formalise tokens, typography, spacing, colour, surfaces, cards, control states, focus and motion.
+3. **P2.1.3 — Screen architecture/prototypes:** OPEN — specify mobile-first create screen, style gallery, recipe browser, canvas selector, advanced panels and export states.
+4. **P2.1.4 — Implement front-end redesign:** IN PROGRESS — first slice replaces recipe dropdown with featured cards/search/filter gallery and turns nine styles into visual cards. Remaining screen redesign and polish are not complete.
+5. **P2.1.5 — Visual/functional verification:** OPEN — interactive browser, screenshot comparisons, responsive/browser checks, keyboard/focus, reduced motion, export and regression.
 6. **P2.1.6 — Complete composition scope:** word/initials treatments, highlights, mixed-font editorial compositions and image/pattern backgrounds with readable overlays and output parity.
 7. **P2.1.7 — Expand style and size libraries:** only after browsing UX and shared rendering are sound.
 8. **P2.1.8 — Complete Phase 2 acceptance:** reconcile Colour Symphony inventory, independent usability, physical-device and assistive-technology evidence, owner sign-off.
