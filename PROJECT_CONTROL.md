@@ -902,3 +902,52 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Gitleaks 8.30.1: 115 commits / approximately 431.97 KB scanned; zero leaks.
 - Semgrep: 127 rules across 15 tracked files; zero findings and zero scan errors.
 - The following final commit only updates the security scan record; no application source or deployment configuration changed after this scan.
+
+
+
+## Latest delegated-execution addendum — 2026-12-18
+
+This addendum supersedes earlier Phase 2 snapshots in this register where they conflict. It records the isolated Phase 2 composition build; it does not change production or grant launch approval.
+
+### Current work package
+- Branch: phase-2/90-percent-execution.
+- Draft review: https://github.com/akameredon/texture-beautiful-text/pull/2
+- Latest branch head: afdead7cf8fa5352c5a76137df41118993b7999e.
+- Vercel preview: https://texture-beautiful-text-ezprng08i.vercel.app; deployment dpl_DhFn1TwbqdigUwppQncm4zdgJHpP; state READY; target is preview (null target); source is the exact branch head above. SSO protection remains enabled. This is not a public unauthenticated release.
+- Production alias, production deployment, account access, secrets, billing and database were not changed.
+
+### Implemented in this package
+- Full-text, first-word hero composition and initials composition. Original writing remains in the editor; composition mode changes only the artwork text.
+- Word highlighting with configurable background and foreground colours.
+- Grid, dot and diagonal pattern backgrounds.
+- Local-only PNG/JPEG/WebP background image selection, 5 MB file-size limit and 25-megapixel decoded-image limit. The selected image remains in browser memory and is embedded into the SVG/PNG and rich-HTML output; no image-upload service is used.
+- Shared composition settings are consumed by preview and SVG/PNG export; SVG word-highlight rectangles and local image/pattern layers are emitted for output. Rich HTML clipboard was updated to retain highlight and background treatments.
+- Contrast warning now includes the chosen highlight foreground/background pair when highlights are enabled. Background-image contrast remains a manual visual check because image pixels vary.
+- Existing 25 styles, 30 recipe definitions and four canvas dimensions retained.
+- No new runtime package dependency.
+
+### Verification performed in this work session
+- Inline application JavaScript parsed successfully with Node/V8 compilation (new Function compile-only; application code was not executed).
+- Static source assertions passed: 66 unique HTML IDs, 28 label targets resolve, 25 style definitions, 30 recipe definitions, four expected canvas formats, 10 composition/export contract assertions, and CSP data/blob image allowance.
+- Static QA script itself parsed successfully. A dependency-free GitHub Actions workflow was added, but the GitHub workflow-run lookup returned no run records; CI execution is therefore UNVERIFIED, not passed.
+- Vercel build reached READY for the exact branch head.
+- No browser interaction, visual screenshot comparison, real PNG decode/readback, clipboard paste, device test, screen-reader test or independent usability session has yet been run against this new build.
+
+### Remaining Phase 2 gates
+1. Browser regression for all three composition modes, word highlights, all three patterns and local image upload/clear, including export and rich clipboard parity.
+2. Mixed-font/editorial hierarchy treatment remains open; no claim that the full composition scope is complete.
+3. Test local-image failure cases: malformed image, wrong MIME, over-5-MB file, over-25-MP dimensions, decode failure, memory pressure and clear/reselect.
+4. Test highlighted words across wrapping, repeated spaces, punctuation, case differences, Unicode graphemes and multiple lines; verify text contrast warning and SVG rectangle geometry.
+5. Verify preview/export visual parity and exact PNG dimensions for all four formats and the new treatments.
+6. Run keyboard/focus/reduced-motion and WCAG 2.2 AA checks; perform physical device and real assistive-technology acceptance where available.
+7. Reconcile remaining design-token migration and independent first-time-user usability.
+
+### Current ruling
+- Phase 2: IN PROGRESS; new composition implementation slice committed and protected preview built.
+- Static source verification: PASS for the checks listed above.
+- Runtime/browser acceptance: NOT RUN.
+- CI workflow execution: UNVERIFIED.
+- Phase 2 acceptance: NOT PASSED.
+- Production launch: NOT CLEARED.
+
+Do not label Phase 2 90% accepted until runtime regression, visual/export parity and the required accessibility/usability evidence are complete. The next delegated task is the browser acceptance pass on the protected preview; if a metered browser tool would incur spend, do not incur it without owner approval.
