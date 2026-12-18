@@ -16,7 +16,7 @@ The first-use interface is intentionally simple. Advanced controls are grouped i
 ## Current MVP
 
 - Live text preview
-- Nine visual treatments: Luxury, Minimal, Vibrant, Romantic, Editorial, Street, Futuristic, Playful and Bold
+- 25 retained visual styles, including Luxury, Minimal, Vibrant, Romantic, Editorial, Street, Futuristic, Playful, Bold, Coastal, Art Deco, Pastel, Industrial, Heritage, Neon, Nordic, Desert, Cyberpunk and Newspaper
 - 30 ready-made design recipes across Quotes, Poetry, Announcements, Birthday and Business
 - Progressive disclosure: simple first-use flow with optional advanced Colour Symphony, typography and finishing controls
 - Per-character colour overrides, gradient/word/alternate colour modes, five editable palette colours and sampled contrast warnings
@@ -46,7 +46,7 @@ The first production deployment is hosted on Vercel. The GitHub repository is no
 
 ## Product roadmap
 
-See [ROADMAP.md](./ROADMAP.md) for the 50 proposed product improvements, grouped by delivery phase.
+See [ROADMAP.md](./ROADMAP.md) for the 50 proposed product improvements, grouped by delivery phase. See [investor/](./investor/README.md) for the evidence-based investor preparation room, pitch narrative, financial model specification, diligence checklist and validation plan.
 
 ## Quality bar
 
