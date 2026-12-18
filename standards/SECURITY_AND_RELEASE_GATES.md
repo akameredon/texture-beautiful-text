@@ -1,6 +1,8 @@
 # TEXTURE — Security, Regression and Release Gates
 
-**Status:** Build 04 candidate; preview only. Production unchanged.
+**Status:** Build 04 preview READY; production unchanged.
+**Latest preview:** `dpl_6aUMkdcpEbRJCkPJNKFpTznW1gp6` — https://texture-beautiful-text-hw9i2ic0d.vercel.app
+**Preview source:** `36428ab37171860fafc24f3452b184c0d58e9c64` (branch `phase-1/undeferred-remediation`, target `null` / preview).
 **Source branch:** `phase-1/undeferred-remediation`
 **Application commit:** `2ee15337bd6121ead4c9dcdca568bf5a93a3cba0`
 **Security-header configuration commit:** `eabd243e2e9fc85337a12e46647aee18898a46c0`
@@ -139,7 +141,7 @@ Rollback is a controlled production action and is not executed by this plan. Own
 - Static application security scan: **PASS**.
 - Structured endpoint logging: **N/A — no application endpoints**.
 - Rollback plan: **documented; production baseline identified; revalidation required immediately before any production change**.
-- Security-header response verification: **PENDING exact preview deployment**.
+- Security-header response verification: **local config/CSP simulation PASS; exact protected Vercel response header readback PENDING**.
 - Cross-browser, physical-device, assistive-technology and independent usability acceptance: **OPEN**.
 - Production promotion: **NOT AUTHORIZED**.
 
