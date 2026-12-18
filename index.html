@@ -366,10 +366,10 @@ async function canvasForExport(s){
   const mark=$('#mark'),r=mark.getBoundingClientRect(),x=r.left-box.left,y=r.top-box.top;
   ctx.save();roundedRect(ctx,x,y,r.width,r.height,8);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();ctx.strokeStyle='rgba(23,23,23,.08)';ctx.lineWidth=1;ctx.stroke();
   const brand=$('#mark .mark-word'),tag=$('#mark .mark-tag'),br=brand.getBoundingClientRect(),tr=tag.getBoundingClientRect(),bs=getComputedStyle(brand),ts=getComputedStyle(tag);
-  ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font=bs.fontWeight+' '+parseFloat(bs.fontSize)+'px '+bs.fontFamily;
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font=bs.fontWeight+' '+parseFloat(bs.fontSize)+'px '+bs.fontFamily;
   const by=br.top-box.top+parseFloat(bs.fontSize)*.83,bx=br.left-box.left;
   const full='TEXTURE',left=bx+br.width/2-ctx.measureText(full).width/2;ctx.fillStyle='#171717';ctx.fillText('TEXT',left,by);const prefix=ctx.measureText('TEXT').width;ctx.fillStyle='#1677ff';ctx.fillText('U',left+prefix,by);ctx.fillStyle='#171717';ctx.fillText('RE',left+prefix+ctx.measureText('U').width,by);
-  ctx.font=ts.fontWeight+' '+parseFloat(ts.fontSize)+'px '+ts.fontFamily;ctx.fillStyle=ts.color;ctx.fillText(tag.textContent,tr.left-box.left+tr.width/2,tr.top-box.top+parseFloat(ts.fontSize)*.85);ctx.restore();
+  ctx.textAlign='center';ctx.font=ts.fontWeight+' '+parseFloat(ts.fontSize)+'px '+ts.fontFamily;ctx.fillStyle=ts.color;ctx.fillText(tag.textContent,tr.left-box.left+tr.width/2,tr.top-box.top+parseFloat(ts.fontSize)*.85);ctx.restore();
  }
  ctx.restore();return canvas;
 }
