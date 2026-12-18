@@ -81,3 +81,28 @@ R4 and R5 have initial implementation on the remediation branch: fabric weave, d
 ### Confirmed Colour Symphony scope ranges
 
 The owner-approved 208-item catalogue is grouped as follows: 1–14 individual-letter colouring; 15–35 gradient mixing; 36–46 word-by-word mixing; 47–62 automatic distribution; 63–92 palettes; 93–115 effects; 116–129 backgrounds/highlighting; 130–150 typography; 151–166 animation; 167–180 smart controls; 181–190 accessibility/professional QA; 191–208 export/sharing. The exact original item labels have not been recovered from the current records. Do not invent those labels or silently shrink scope; R6 remains blocked until the original list is recovered or the owner approves a replacement inventory.
+
+## R6 Stage A — direct per-character overrides
+
+**Status: IMPLEMENTED; Chromium acceptance PASS for the recorded matrix.** This is the first delivery slice for individual-letter colouring (approved catalogue range 1–14). The A01–A14 acceptance IDs below are newly authored testable delivery criteria, not recovered original catalogue labels.
+
+| ID | Acceptance criterion | Result |
+|---|---|---|
+| A01 | Select a visible glyph in preview | Pass |
+| A02 | Keyboard selection with Enter/Space | Pass |
+| A03 | Independent position-based override | Pass |
+| A04 | Apply custom colour | Pass |
+| A05 | Reset one glyph | Pass |
+| A06 | Clear all overrides | Pass |
+| A07 | Override count and disabled states | Pass |
+| A08 | Preview uses override | Pass |
+| A09 | SVG/PNG export uses override | Pass |
+| A10 | StyleLock rich HTML uses override | Pass |
+| A11 | Contrast sampling includes overrides in gradient mode | Pass |
+| A12 | Emoji ZWJ grapheme selection | Pass |
+| A13 | Preserve across style and format changes | Pass |
+| A14 | Clear stale overrides after source-text edits | Pass |
+
+Chromium evidence: default sample had 22 visible glyphs; custom green character colour matched preview, SVG and rich HTML; one-letter reset passed; keyboard selection passed; white-on-white override failed contrast correctly in gradient mode; A👩‍💻B exposed three grapheme selections; all nine styles rendered; all four PNG formats exported with exact dimensions and valid signatures; style/format persistence and Clear all passed; responsive widths 320/390/768/1280 had no horizontal overflow; no page errors.
+
+Overrides are session-only, not named/saved palettes or persistent documents. Native mobile, other browser engines and human assistive-technology testing remain open. The A01–A14 list is an implementation acceptance map, not a recovered verbatim catalogue.
