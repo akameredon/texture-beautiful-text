@@ -549,3 +549,43 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Authenticated deployment fetch returned HTTP 200 and the served HTML includes the updated muted contrast colour, 30-recipe library, letter-position slider and advanced disclosure controls.
 - Vercel project protection remains enabled; this preview is not a public launch URL for unauthenticated users.
 - Production URL and aliases remain unchanged.
+
+### UI/UX standards audit — 2026-12-18
+
+**Current implementation inventory (verified by source inspection)**
+- 9 typography style presets: Luxury, Minimal, Vibrant, Romantic, Editorial, Street, Futuristic, Playful, Bold.
+- 30 ready-made recipes across five collections (recipe selector is currently a native select containing 30 options).
+- 4 output formats: Story 9:16, Portrait 4:5, Square 1:1, Landscape 16:9.
+- 6 font families plus Style default.
+- 5 editable palette colours; 6 colour modes; 2 distribution modes.
+- 3 advanced disclosure sections.
+- Font size slider: 65–145%; line-height: 90–150%; letter spacing: -3px to +8px.
+- The four output aspect ratios are not a custom-dimension feature; arbitrary width/height is not currently exposed.
+- No claim is made that the current design has been independently validated by professional UX practitioners or representative users.
+
+**UI/UX risks identified**
+1. Thirty recipes in one native select create a long, difficult-to-scan choice list. Replace with a curated visual browser: 5–6 featured cards, category filters, search where useful, and a clearly labelled “Browse all designs” surface. Do not show all 30 as simultaneous controls.
+2. Nine style buttons are currently shown together. This can be a compact 3×3 grid on desktop but should become a curated visual style gallery with preview tiles, clear selected state and progressive browsing on mobile.
+3. Keep the first screen focused on the core task: write → choose a design → preview → export. Put advanced customisation behind three clearly named, keyboard-accessible groups.
+4. Add useful export presets by real use case, not an arbitrary explosion of dimensions. Keep Story, Portrait, Square and Landscape visible; add a small number of validated platform presets and a Custom size option only after the export engine safely supports dimension limits, aspect-ratio handling, memory checks and preview parity.
+5. Motion must be purposeful and brief: selection feedback, panel expansion, preview transition and export progress only. Respect prefers-reduced-motion; no decorative motion that delays typing or exporting.
+6. Use native select controls only for compact, predictable option sets. Long visual choices should use searchable/category-filtered galleries or grouped lists. Menus are for temporary actions, not as a substitute for a large visual catalogue.
+7. Keep a visible selection state that does not rely on colour alone; use text, shape/checkmark and focus indication.
+8. Provide a visible primary action, logical reading/tab order, labels, inline feedback, sensible defaults, undo/reset where destructive changes occur, and no dead-end controls.
+9. Keep mobile targets at least WCAG 2.2 AA minimum 24×24 CSS px with spacing; aim for 44×44 CSS px for primary touch controls. Maintain keyboard operation and visible focus.
+10. Validate typography hierarchy, line length, spacing, contrast, text resizing/reflow, wrapping, emoji and multilingual text; do not use motion as the only way to convey state.
+
+**Standards and references adopted**
+- W3C WCAG 2.2 AA as the accessibility baseline, including contrast, resize/reflow, keyboard, focus, target size and motion requirements.
+- Nielsen Norman Group progressive disclosure: primary tasks first; advanced features in clearly named secondary groups; avoid deep navigation layers.
+- Apple Human Interface Guidelines: legible typography, familiar menu behavior and comfortable touch controls.
+- Baymard dropdown guidance: avoid using dropdowns as the default for long catalogues; its 5–10 option guidance is context-specific rather than a universal hard limit.
+
+**Capability / verification boundary**
+- Can implement source changes, responsive layouts, animations, export formats, automated browser checks, static accessibility scans and test fixtures.
+- Cannot personally perform a physical iPhone/Android touch session, operate a real VoiceOver/NVDA/TalkBack user session, recruit representative human participants, or independently certify accessibility without external devices/people/services. These are solvable verification dependencies, not proof that the product cannot meet the standard.
+- Browser emulation and automated scans are evidence, not substitutes for physical-device, assistive-technology and human usability testing.
+- Cannot guarantee third-party apps preserve rich clipboard styling, guarantee universal font availability, or guarantee a public figure will endorse or promote TEXTURE.
+- Do not market unverified endorsements or imply any association with Barack Obama.
+
+**Disposition:** This is a newly adopted design and quality standard, not evidence that the implementation already conforms. UI redesign, style/recipe browsing, expanded validated output sizes and usability testing remain open work. Phase 2 stays IN PROGRESS; no production promotion or phase closure is authorized.
