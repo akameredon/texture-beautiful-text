@@ -63,3 +63,8 @@ Before implementation, recover and freeze the exact owner-approved 208-item cata
 ## Completion gate
 
 Phase 1.1 can close only after all R1–R8 have evidence, blockers are resolved or explicitly accepted by the owner, regressions pass, production remains unchanged unless separately authorised, and a final audit/sign-off is recorded. Phase 2 is on hold until then.
+
+
+## 2026-12-18 implementation update
+
+R4 and R5 have initial implementation on the remediation branch: fabric weave, dots, geometric shapes, corner marks, and sampled WCAG contrast warnings. Initial Chromium smoke checks passed for those controls and one Story PNG export. This is partial evidence only; R4/R5 remain PARTIAL pending cross-format/style parity, fuller colour test fixtures and accessibility review. The exact individual names of the 208-item catalogue have not been recovered; the known category ranges are recorded in PROJECT_CONTROL.md. R6 remains OPEN and must not be populated with invented original labels.
