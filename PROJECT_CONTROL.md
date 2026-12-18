@@ -722,3 +722,29 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 **Verification:** GitHub read-back and subsequent source/document audit are required before treating the documentation package as fully recorded. No application code or production deployment changed in this documentation-only task.
 
 **Disposition:** P2.1.2 specification COMPLETE. Design-system implementation remains open. Phase 2 remains IN PROGRESS; P2.1.3 is next. Production aliases, SSO protection and release permissions are unchanged.
+
+
+### Phase 2 — Screen architecture and experience prototypes — 2026-12-18
+
+**Scope:** P2.1.3 mobile-first screen architecture, responsive prototypes, interaction states and traceability.
+
+**Canonical architecture:** `standards/TEXTURE_SCREEN_ARCHITECTURE.md`  
+**Architecture commit:** `4810705c38111a05d012344f518f9a8499ba8099`  
+**Roadmap update commit:** `f6387a7ae5e7ee83cbfa466ba14957ca32f2593b`
+
+**Completed design decisions**
+- Defined the single continuous creation journey: Write → Choose a design → Preview → Export or Share.
+- Specified mobile single-column and desktop two-column workspace text wireframes.
+- Documented header, writing field, recipe browser, style gallery, canvas selector, advanced controls, live preview and four export/copy actions.
+- Defined empty, focused, selected, busy, success, unsupported, error and other relevant interaction states.
+- Recorded logical focus order, keyboard behavior, reduced-motion behavior, responsive checkpoints and content/microcopy rules.
+- Preserved all 30 recipe definitions and five collections; recorded the 25-style target (nine retained + 16 qualified additions); preserved four validated canvas formats.
+- Added requirement traceability IDs and an implementation sequence for P2.1.4/P2.1.5.
+
+**Verification and limits**
+- The architecture file was created in the active branch. Its content and the roadmap/register updates require GitHub read-back to complete this record.
+- This is a documented architecture and text-wireframe prototype, not a rendered clickable Figma/browser prototype.
+- No application code, deployment or production alias was changed in this documentation-only task.
+- No interactive browser, screenshot, physical-device or assistive-technology test is claimed here.
+
+**Disposition:** P2.1.3 architecture specification COMPLETE. P2.1.4 implementation remains IN PROGRESS; P2.1.5 verification remains OPEN. Phase 2 remains IN PROGRESS. Production aliases and SSO protection remain unchanged.
