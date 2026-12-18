@@ -799,5 +799,16 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Re-ran Chromium / Playwright interaction suite against the exact Build 03.1 commit: six featured cards visible initially; Browse all reveals 15; all 15 style selections pass; all 30 recipes preserve user text; Birthday search and Business filter each return six; all four format labels/dimensions update; six responsive widths (320, 360, 390, 768, 1024, 1280) have no horizontal overflow; PNG download starts; zero browser page/console errors.
 - Re-ran PNG export audit: all four canvas formats produced PNG-signature-valid files with exact dimensions; all 15 styles produced PNG-signature-valid Landscape files at 1920×1080.
 - No visual screenshot-diff, physical-device, real assistive-technology or independent-user review has been performed.
-- Preview deployment: `dpl_5rqhkZbaEU1GbdudiFs64yVQhWeG`; https://texture-beautiful-text-4cbirhfjh.vercel.app; state READY; target null (preview). Exact source commit is Build 03.1. Vercel SSO remains enabled; unauthenticated request redirects to Vercel login. Production alias and production deployment remain unchanged.
+- Preview deployment for Build 03.1: `dpl_5rqhkZbaEU1GbdudiFs64yVQhWeG`; https://texture-beautiful-text-4cbirhfjh.vercel.app; state READY; target null (preview). Exact source commit is Build 03.1. Vercel SSO remains enabled; unauthenticated request redirects to Vercel login. Production alias and production deployment remain unchanged.
 - P2.1.4 remains IN PROGRESS. P2.1.5 broader visual/accessibility/browser acceptance remains open. Target 25 styles total: 15 implemented, ten still to qualify. All 30 recipes retained.
+
+### Phase 2 Build 03.2 — Featured recipe accessible-name remediation (2026-12-18)
+
+- Source commit: `670a08c56d6ce0e4f169ddc1f0b68707cf14fea2`.
+- Removed an unnecessary overriding `aria-label` from dynamically generated recipe cards so the visible recipe name and collection remain the accessible button name.
+- The first axe-core scan identified five featured recipe-card label/content mismatches. The markup was corrected; the complete scan was repeated.
+- Final axe-core scan at 390×844 CSS px: zero automated WCAG 2.2 A/AA violations; 23 rules passed, two checks were incomplete and require manual review. This is a single-viewport automated scan, not accessibility certification.
+- Re-ran JavaScript parse, full Chromium interaction suite and PNG export suite after the correction: PASS; all 15 styles, 30 recipes, four canvas formats, six responsive widths and 15 style PNG exports passed; no page/console errors.
+- Latest preview deployment: `dpl_8FjLewHfWa71FujQfSnp181uo1m2`; https://texture-beautiful-text-g4xylr2qu.vercel.app; READY; target null (preview); exact source commit `670a08c56d6ce0e4f169ddc1f0b68707cf14fea2`.
+- Vercel SSO protection remains enabled; production alias and production deployment are unchanged.
+- P2.1.4 remains IN PROGRESS. P2.1.5 still requires visual screenshot review, additional browser/device coverage, actual assistive-technology testing and independent usability evidence.
