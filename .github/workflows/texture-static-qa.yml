@@ -17,3 +17,11 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Run dependency-free source checks
         run: node scripts/texture-static-qa.mjs
+      - name: Install isolated Playwright runner
+        run: npm install --prefix "$RUNNER_TEMP/texture-browser" playwright@1.58.2
+      - name: Install Chromium
+        run: "$RUNNER_TEMP/texture-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run browser and export acceptance suite
+        run: node scripts/texture-browser-qa.cjs
+        env:
+          NODE_PATH: ${{ runner.temp }}/texture-browser/node_modules
