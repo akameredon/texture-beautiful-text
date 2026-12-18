@@ -20,7 +20,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
  page.setDefaultTimeout(15000); page.setDefaultNavigationTimeout(20000);
  page.on('pageerror',error=>pageErrors.push(error.message));
  try {
-  await page.goto('http://127.0.0.1:'+port,{waitUntil:'networkidle'}); await page.evaluate(()=>document.fonts.ready);
+  await page.goto('http://127.0.0.1:'+port,{waitUntil:'networkidle'}); await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,8000))]));
   check(await page.title()==='TEXTURE — Words, with feeling','app loads with expected title');
   check(await page.locator('#copy').count()===1,'writing editor is present');
   check(await page.locator('.style').count()===25,'25 style controls are present');
