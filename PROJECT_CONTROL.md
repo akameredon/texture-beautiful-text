@@ -24,7 +24,7 @@ Percentages below are provisional completion estimates informed by source inspec
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
 | 1 | Core beauty engine | — | PASSED WITH ACCEPTED LIMITATIONS; external physical-device and assistive-technology verification limitations remain |
-| 2 | More beauty, more expression | — | IN PROGRESS; visual recipe browser, nine style cards and four canvas-format cards implemented in preview; interaction and full acceptance audits remain |
+| 2 | More beauty, more expression | — | IN PROGRESS; Build 03 has 15 visual styles, 30 retained recipes, four canvas cards and refined workspace hierarchy; Chromium interaction/export checks passed; broader visual, device and accessibility acceptance remains |
 | 3 | Social publishing formats | — | NOT STARTED |
 | 4 | Creation workflow and retention | — | NOT STARTED |
 | 5 | Quality, growth and sustainable business | — | NOT STARTED |
@@ -748,3 +748,43 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - No interactive browser, screenshot, physical-device or assistive-technology test is claimed here.
 
 **Disposition:** P2.1.3 architecture specification COMPLETE. P2.1.4 implementation remains IN PROGRESS; P2.1.5 verification remains OPEN. Phase 2 remains IN PROGRESS. Production aliases and SSO protection remain unchanged.
+
+
+### Phase 2 Build 03 — 15-style gallery and editorial workspace implementation (2026-12-18)
+
+**Source**
+- Implementation commit: `8cf072a92f0184ad8acd0cfb5f56c6743b3cfa94`.
+- Changed application file: `index.html`.
+- The original nine styles remain unchanged in the catalogue. Six additional distinct styles were added: Cinematic, Botanical, Retro, Atelier, Monochrome and Aurora.
+- Current style count: 15. Governed target: 25 total; ten further styles remain conditional on distinct design quality and acceptance.
+- All 30 original recipe definitions and five collections remain present and unchanged.
+- Four validated canvas formats and existing advanced controls/export actions remain in place.
+- First-screen hero hierarchy, style gallery hierarchy, preview heading and export-details hierarchy refined.
+- Style randomisation now includes all 15 theme definitions. Gradient presets receive sampled contrast checks.
+
+**Automated browser evidence**
+- Environment: isolated Vercel sandbox; Chromium 161.0.8219.4 / Playwright; exact source commit checked out.
+- JavaScript source parsed successfully with Node `new Function`.
+- All 15 style cards were clicked; each selected the corresponding artwork theme.
+- All 30 recipes were applied; the user's input text remained unchanged after every application.
+- Recipe search returned six Birthday recipes; collection filter returned six Business recipes.
+- All four canvas selections updated the exact displayed dimensions.
+- Responsive viewport checks at 320, 360, 390, 768, 1024 and 1280 CSS px found no horizontal overflow.
+- PNG download was initiated successfully.
+- Export verification: four format PNGs had valid PNG signatures and exact dimensions (Story 1080×1920; Portrait 1080×1350; Square 1080×1080; Landscape 1920×1080). Each of the 15 styles also produced a valid PNG at the selected Landscape dimensions (1920×1080).
+- No browser page errors or console errors were recorded in the interaction suite.
+- These checks ran against the isolated local checkout of the exact commit. They do not establish physical-device, screen-reader, independent-user or cross-browser acceptance. No screenshot-diff review was recorded. Export PNGs were signature/dimension checked; subjective visual quality remains for human review.
+
+**Preview deployment**
+- Vercel deployment: `dpl_jWxx5VZnwCqDfCRxXprXpGZ8xxEo`.
+- URL: https://texture-beautiful-text-3588u7s7l.vercel.app
+- Source commit: `8cf072a92f0184ad8acd0cfb5f56c6743b3cfa94`.
+- State: READY; target null (preview only); no production alias or promotion.
+- Unauthenticated HTTP request reached the Vercel SSO login redirect. Preview remains protected; no claim of public unauthenticated access.
+- Production URL, production aliases and SSO protection remain unchanged.
+
+**Disposition**
+- P2.1.4 remains IN PROGRESS. Build 03 implements the first hierarchy refinement and 15-style visual gallery; remaining work includes complete control/export state polish, systematic screenshot review, full token migration and wider browser/accessibility/usability acceptance.
+- P2.1.5 remains IN PROGRESS/OPEN for broader visual and cross-browser audit; this Build 03 browser suite is recorded evidence, not full Phase 2 acceptance.
+- P2.1.7 target remains 25 distinct styles total; 15 implemented, ten still to qualify.
+- All 30 recipe definitions retained. No production release or promotion was performed.
