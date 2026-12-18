@@ -2,10 +2,10 @@ name: TEXTURE static QA
 on:
   push:
     branches:
-      - phase-2/90-percent-execution
+      - main
   pull_request:
     branches:
-      - phase-1/undeferred-remediation
+      - main
   workflow_dispatch:
 permissions:
   contents: read
