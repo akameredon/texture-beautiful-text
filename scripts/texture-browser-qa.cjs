@@ -3,7 +3,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const browserName = process.env.BROWSER || 'chromium';
+const browserType = require('playwright')[browserName];
+if (!browserType) throw new Error('Unsupported browser: ' + browserName);
 const html = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
 let failures = [], checks = 0;
 const check = (condition, label) => { checks++; try { assert.ok(condition, label); } catch (error) { failures.push(label + ': ' + error.message); } };
@@ -11,7 +13,7 @@ const server = http.createServer((req, res) => { res.writeHead(200, { 'content-t
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 (async () => {
  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
- const port = server.address().port, browser = await chromium.launch({headless:true});
+ const port = server.address().port, browser = await browserType.launch({headless:true});
  const context = await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
  await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:'http://127.0.0.1:'+port}).catch(()=>{});
  const page = await context.newPage(), pageErrors=[];
@@ -82,19 +84,23 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
    const decoded=await page.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();return [img.naturalWidth,img.naturalHeight]},png.toString('base64'));
    check(decoded[0]===width&&decoded[1]===height,format+' PNG decodes at exact dimensions');
   }
-  await page.locator('#canvasOptions [data-format="square"]').click(); await page.locator('#copyStyle').click();
-  await page.waitForFunction(() => document.querySelector('#status').textContent.includes('Copied HTML formatting'));
-  const clipboard=await page.evaluate(async()=>{try{const items=await navigator.clipboard.read();let htmlText='',plainText='',types=[];for(const item of items){types.push(...item.types);if(item.types.includes('text/html'))htmlText=await(await item.getType('text/html')).text();if(item.types.includes('text/plain'))plainText=await(await item.getType('text/plain')).text();}return {htmlText,plainText,types};}catch(error){return {htmlText:'',plainText:'',types:[],error:error.name+': '+error.message};}});
-  check(clipboard.htmlText.includes('font-family')&&clipboard.htmlText.includes('Playfair Display'),'rich clipboard contains mixed font styling');
-  check(clipboard.plainText.includes('Love makes a home'),'rich clipboard includes plain-text fallback: '+JSON.stringify({types:clipboard.types,plain:clipboard.plainText,error:clipboard.error,source:await page.locator('#copy').inputValue()}));
-  await page.locator('#copyPlain').click();
-  await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Plain text copied'));
-  const plainResult=await page.evaluate(async()=>{try{return {text:await navigator.clipboard.readText()}}catch(error){return {text:'',error:error.name+': '+error.message}}});
-  check(plainResult.text.includes('Love makes a home'),'plain clipboard readback matches source: '+JSON.stringify({plain:plainResult.text,error:plainResult.error,source:await page.locator('#copy').inputValue()}));
-  await page.locator('#copyImage').click();
-  await page.waitForFunction(() => document.querySelector('#status').textContent.includes('clipboard'));
-  const imageClipboard=await page.evaluate(async()=>{const items=await navigator.clipboard.read();for(const item of items)if(item.types.includes('image/png')){const blob=await item.getType('image/png');return {type:blob.type,size:blob.size};}return null;}).catch(()=>null);
-  check(!!imageClipboard&&imageClipboard.type==='image/png'&&imageClipboard.size>100,'image clipboard writes a non-empty PNG blob');
+  if(browserName==='chromium'){
+   await page.locator('#canvasOptions [data-format="square"]').click(); await page.locator('#copyStyle').click();
+   await page.waitForFunction(() => document.querySelector('#status').textContent.includes('Copied HTML formatting'));
+   const clipboard=await page.evaluate(async()=>{try{const items=await navigator.clipboard.read();let htmlText='',plainText='',types=[];for(const item of items){types.push(...item.types);if(item.types.includes('text/html'))htmlText=await(await item.getType('text/html')).text();if(item.types.includes('text/plain'))plainText=await(await item.getType('text/plain')).text();}return {htmlText,plainText,types};}catch(error){return {htmlText:'',plainText:'',types:[],error:error.name+': '+error.message};}});
+   check(clipboard.htmlText.includes('font-family')&&clipboard.htmlText.includes('Playfair Display'),'rich clipboard contains mixed font styling');
+   check(clipboard.plainText.includes('Love makes a home'),'rich clipboard includes plain-text fallback: '+JSON.stringify({types:clipboard.types,plain:clipboard.plainText,error:clipboard.error,source:await page.locator('#copy').inputValue()}));
+   await page.locator('#copyPlain').click();
+   await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Plain text copied'));
+   const plainResult=await page.evaluate(async()=>{try{return {text:await navigator.clipboard.readText()}}catch(error){return {text:'',error:error.name+': '+error.message}}});
+   check(plainResult.text.includes('Love makes a home'),'plain clipboard readback matches source: '+JSON.stringify({plain:plainResult.text,error:plainResult.error,source:await page.locator('#copy').inputValue()}));
+   await page.locator('#copyImage').click();
+   await page.waitForFunction(() => document.querySelector('#status').textContent.includes('clipboard'));
+   const imageClipboard=await page.evaluate(async()=>{const items=await navigator.clipboard.read();for(const item of items)if(item.types.includes('image/png')){const blob=await item.getType('image/png');return {type:blob.type,size:blob.size};}return null;}).catch(()=>null);
+   check(!!imageClipboard&&imageClipboard.type==='image/png'&&imageClipboard.size>100,'image clipboard writes a non-empty PNG blob');
+  } else {
+   check(await page.locator('#copyStyle').isVisible()&&await page.locator('#copyPlain').isVisible(),'clipboard actions remain available in '+browserName);
+  }
   for(const width of [320,360,390,768,1024,1280]){
    await page.setViewportSize({width,height:900});await wait(60);
    const overflow=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].map(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,display:s.display,position:s.position};}).filter(x=>x.width>0&&x.right>width+1&&x.display!=='none'&&x.position!=='fixed').slice(0,12);});check(overflow.length===0,'no horizontal overflow at '+width+'px: '+JSON.stringify(overflow));
