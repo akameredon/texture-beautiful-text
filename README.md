@@ -9,12 +9,19 @@ TEXTURE is a lightweight, mobile-first typography design tool. People type anyth
 
 People should not need to learn graphic design, open a complex editor, or hire a designer just to make a short message look beautiful.
 
-**Type → Choose a beauty → Preview → Download → Share.**
+**Type → Choose a ready-made design (or style) → Preview → Download → Share.
+
+The first-use interface is intentionally simple. Advanced controls are grouped into expandable sections so people can start quickly and customise only when they want to.**
 
 ## Current MVP
 
 - Live text preview
 - Nine visual treatments: Luxury, Minimal, Vibrant, Romantic, Editorial, Street, Futuristic, Playful and Bold
+- 30 ready-made design recipes across Quotes, Poetry, Announcements, Birthday and Business
+- Progressive disclosure: simple first-use flow with optional advanced Colour Symphony, typography and finishing controls
+- Per-character colour overrides, gradient/word/alternate colour modes, five editable palette colours and sampled contrast warnings
+- Rich clipboard, image clipboard where supported, and plain-text copy (destination formatting remains app-dependent)
+- Fabric/paper/grain surfaces, frames, dots, geometric shapes and corner marks
 - Social canvas presets: Story 9:16, Portrait 4:5, Square 1:1 and Landscape 16:9
 - PNG export generated in the browser
 - Surprise Me style picker
