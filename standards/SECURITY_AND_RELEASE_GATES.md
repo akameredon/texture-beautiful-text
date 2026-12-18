@@ -3,7 +3,7 @@
 **Status:** Build 04 candidate; preview only. Production unchanged.
 **Source branch:** `phase-1/undeferred-remediation`
 **Application commit:** `2ee15337bd6121ead4c9dcdca568bf5a93a3cba0`
-**Security-header configuration commit:** `2c8972d9182a2682a4f4fe9a8744330e5a9ca518`
+**Security-header configuration commit:** `eabd243e2e9fc85337a12e46647aee18898a46c0`
 
 ## 1. Mandatory Definition of Done
 
@@ -58,14 +58,14 @@ This is a recorded Chromium regression suite on the exact source. It is not proo
 ### Gitleaks
 
 - Scanner: Gitleaks 8.30.1.
-- Scope: Git history, 100 commits, approximately 399.72 KB scanned.
+- Scope: Git history, 107 commits, approximately 425.73 KB scanned (before the final CSP allow-list-only correction).
 - Result: **0 leaks found**.
 
 ### Semgrep
 
 - Scanner: Semgrep CLI.
 - Rulesets: `p/javascript`, `p/secrets`, `p/security-audit`.
-- Scope: application `index.html`, including inline JavaScript; 45 rules.
+- Scope: 15 Git-tracked files; 127 rules, including JavaScript, HTML/multilang and JSON.
 - Result: **0 findings, 0 blocking findings**; scan completed successfully.
 
 ### Dependency inventory
@@ -81,7 +81,7 @@ The new `vercel.json` configures:
 - Content Security Policy with explicit self, inline app, Google Fonts, data/blob image and worker allowances; no object embedding; no framing; self-only form actions.
 - HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and a restrictive Permissions-Policy.
 
-The exact deployed preview must still be checked for actual response headers before this gate is marked complete. CSP is intentionally compatible with the current inline HTML/CSS/JavaScript and Google Fonts usage; browser console review remains required to detect policy violations.
+A local HTTP simulation using the exact `vercel.json` headers returned all six headers, zero CSP violations, zero browser console errors, and zero axe-core WCAG 2.2 A/AA violations (23 rules passed; two checks incomplete/manual). An initial simulation caught a blocked Google Fonts preconnect; the CSP `connect-src` allow-list was corrected to include only `fonts.googleapis.com` and `fonts.gstatic.com`. Exact deployed response headers still need to be checked on the protected preview before this gate is marked complete. The local simulation is not a substitute for observing the deployed response.
 
 ### Limits
 
