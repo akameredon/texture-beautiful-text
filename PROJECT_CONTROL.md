@@ -1,6 +1,6 @@
 # TEXTURE — Master Project Control & Phase Audit Register
 
-Last reviewed: 2026-12-17
+Last reviewed: 2026-12-18
 Repository: https://github.com/akameredon/texture-beautiful-text
 Live deployment reported: https://texture-beautiful-text.vercel.app
 
@@ -23,11 +23,11 @@ Percentages below are provisional completion estimates informed by source inspec
 
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
-| 1 | Core beauty engine | 89% | Candidate deployed; automated acceptance passed in Chromium, Firefox and WebKit; physical-device, human screen-reader and final sign-off gates remain |
-| 2 | More beauty, more expression | 0% | Planned; blocked pending Phase 1 sign-off |
-| 3 | Social publishing formats | 0% | Planned |
-| 4 | Creation workflow and retention | 0% | Planned |
-| 5 | Quality, growth and sustainable business | 0% | Planned |
+| 1 | Core beauty engine | — | PASSED WITH ACCEPTED LIMITATIONS; external physical-device and assistive-technology verification limitations remain |
+| 2 | More beauty, more expression | — | IN PROGRESS; visual recipe browser, nine style cards and four canvas-format cards implemented in preview; interaction and full acceptance audits remain |
+| 3 | Social publishing formats | — | NOT STARTED |
+| 4 | Creation workflow and retention | — | NOT STARTED |
+| 5 | Quality, growth and sustainable business | — | NOT STARTED |
 
 ## Phase 1 — Core beauty engine audit
 
