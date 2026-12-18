@@ -539,3 +539,13 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Previous metered browser-session cost remains UNKNOWN; the earlier billing lookup returned costs_not_found. Do not claim zero spend.
 
 **Disposition:** the identified accessibility defects are fixed and the Phase 2 recipe path has strong local Chromium evidence. Phase 2 remains IN PROGRESS; no phase closure, production promotion or public launch is authorized by this entry.
+
+### Phase 2 verified preview deployment — 2026-12-18
+
+- Accessibility remediation and the complete QA record were deployed from commit `7640f4c50626759037e5b099559cc09f4375928d`.
+- Vercel deployment: `dpl_7s5XGCEWhXo5LyZCct5KjBinBuEw`.
+- Preview URL: https://texture-beautiful-text-g1qhvxx4w.vercel.app
+- Deployment state: READY; target null; no production alias/promotion.
+- Authenticated deployment fetch returned HTTP 200 and the served HTML includes the updated muted contrast colour, 30-recipe library, letter-position slider and advanced disclosure controls.
+- Vercel project protection remains enabled; this preview is not a public launch URL for unauthenticated users.
+- Production URL and aliases remain unchanged.
