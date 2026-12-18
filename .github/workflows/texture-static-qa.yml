@@ -1,0 +1,18 @@
+name: TEXTURE static QA
+on:
+  push:
+    branches:
+      - phase-2/90-percent-execution
+  pull_request:
+    branches:
+      - phase-2/90-percent-execution
+permissions:
+  contents: read
+jobs:
+  static-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run dependency-free source checks
+        run: node scripts/texture-static-qa.mjs
