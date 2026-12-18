@@ -884,3 +884,14 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Gitleaks 8.30.1 scanned 111 commits / approximately 429.84 KB: zero leaks.
 - Semgrep scanned 15 tracked files with 127 rules across JavaScript, HTML/multilang and JSON: zero findings, zero blocking findings, zero scan errors.
 - JavaScript source parse and `vercel.json` JSON parse: PASS.
+
+### Build 04 final preview deployment (2026-12-18)
+
+- Preview deployment: `dpl_6aUMkdcpEbRJCkPJNKFpTznW1gp6`.
+- Preview URL: https://texture-beautiful-text-hw9i2ic0d.vercel.app
+- Vercel state: READY; target null (preview); exact source commit `36428ab37171860fafc24f3452b184c0d58e9c64`.
+- Build events: source cloned from the expected branch/commit; `vercel build` completed; deployment completed.
+- Project SSO protection remains enabled (`all_except_custom_domains`). No temporary share/bypass link was created.
+- Project production domains remain unchanged. Production-target deployment inventory still returns only `dpl_EZss78UanPAT1RZwJqvrhr22Ji9z`, READY, and marked as a rollback candidate.
+- The exact deployed response headers were not fetched because doing so through the available protected-preview fetch route would create a temporary bearer share link. The app's exact header configuration passed the local HTTP/CSP simulation; deployed response-header verification remains an explicit pending gate.
+- No production deployment, alias, database or data was changed.
