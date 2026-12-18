@@ -72,7 +72,7 @@ Use short purposeful transitions for selection, panel disclosure, preview change
 
 ### Current recorded baseline
 Source inspection recorded:
-- 9 styles: Luxury, Minimal, Vibrant, Romantic, Editorial, Street, Futuristic, Playful, Bold.
+- 15 styles: Luxury, Minimal, Vibrant, Romantic, Editorial, Street, Futuristic, Playful, Bold, Cinematic, Botanical, Retro, Atelier, Monochrome, Aurora. The original nine are retained; six additions are implemented in Build 03.
 - 30 recipes across five collections.
 - 4 fixed formats: Story 1080×1920; Portrait 1080×1350; Square 1080×1080; Landscape 1920×1080.
 - 6 font families plus style default.
@@ -189,7 +189,7 @@ Per-character colour, StyleLock rich HTML/image/plain text, contrast fixes, keyb
 4. Replace flat style buttons with visual gallery, featured subset and browse-all.
 5. Purposeful motion, clear feedback, reduced-motion support.
 6. Complete approved composition scope: single-word/initials, highlighted-word backgrounds, mixed-font/editorial composition, image/pattern backgrounds with readable overlays.
-7. Expand the style library to **25 distinct styles total**. Retain all nine existing styles and add 16 only when each is genuinely distinct, fully specified and tested. Preserve all 30 existing recipe definitions across the five collections; do not remove or silently rewrite them.
+7. Expand the style library to **25 distinct styles total**. Retain all 15 currently implemented styles and add ten only when each is genuinely distinct, fully specified and tested. Preserve all 30 existing recipe definitions across the five collections; do not remove or silently rewrite them.
 8. Add validated output presets and safe custom sizing where justified.
 9. Full regression, visual, export, accessibility, performance, real-device and independent usability audit.
 **Exit:** every approved requirement reconciled, mandatory gates passed, external verification completed or explicitly left unverified with owner-approved named deferral, and owner sign-off. No Phase 3 until then.
@@ -258,10 +258,10 @@ Execute in order; do not skip ahead:
 1. **P2.1.1 — Re-audit current source and rendered state:** COMPLETE for the current branch/source snapshot; reconcile again after subsequent changes.
 2. **P2.1.2 — Design-system specification:** COMPLETE — canonical specification authored in `standards/TEXTURE_DESIGN_SYSTEM.md`. This completes the design decision/specification only; token consolidation and component migration remain implementation work.
 3. **P2.1.3 — Screen architecture/prototypes:** COMPLETE — canonical mobile-first screen architecture and text wireframes authored in `standards/TEXTURE_SCREEN_ARCHITECTURE.md`, including screen states, focus order, responsive behavior, recipe/style/canvas decisions and implementation traceability. This is a design specification, not implemented UI acceptance.
-4. **P2.1.4 — Implement front-end redesign:** IN PROGRESS — existing visual recipe browser, nine visual style cards and four visual canvas-format cards remain. Next implement the specified first-screen hierarchy, featured/browse-all style gallery, mobile/desktop preview hierarchy, complete control/export states and consistent token migration.
+4. **P2.1.4 — Implement front-end redesign:** IN PROGRESS — Build 03 implements the refined first-screen hierarchy, preview/export hierarchy and 15 distinct visual style cards while retaining the visual recipe browser, all 30 recipes and four canvas-format cards. Chromium interaction checks passed for all 15 styles, all 30 recipes, search/filter, four formats, six responsive widths and PNG download. Remaining: complete UI state polish, formal screenshot comparison, full design-token migration and broader browser/accessibility review.
 5. **P2.1.5 — Visual/functional verification:** OPEN — interactive browser, screenshot comparisons, responsive/browser checks, keyboard/focus, reduced motion, export and regression.
 6. **P2.1.6 — Complete composition scope:** word/initials treatments, highlights, mixed-font editorial compositions and image/pattern backgrounds with readable overlays and output parity.
-7. **P2.1.7 — Expand style and size libraries:** target 25 distinct styles total (nine retained + 16 qualified additions); retain all 30 recipes and four validated formats. Only expand after browsing UX and shared rendering are sound.
+7. **P2.1.7 — Expand style and size libraries:** target 25 distinct styles total (15 implemented + ten qualified additions); retain all 30 recipes and four validated formats. Only expand after browsing UX and shared rendering are sound.
 8. **P2.1.8 — Complete Phase 2 acceptance:** reconcile Colour Symphony inventory, independent usability, physical-device and assistive-technology evidence, owner sign-off.
 
 ### Current verified status snapshot
