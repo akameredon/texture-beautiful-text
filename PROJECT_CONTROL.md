@@ -690,3 +690,35 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Format card selection has source/static evidence only; runtime interaction is not yet independently browser-tested.
 
 **Disposition:** IN PROGRESS. Build 02 is a coherent visual selection slice; it does not complete P2.1.2, P2.1.4 or Phase 2.
+
+
+### Phase 2 — Design-system specification and catalogue decision — 2026-12-18
+
+**Scope:** P2.1.2 design-system specification and owner clarification of style/recipe catalogue targets.
+
+**Canonical specification:** `standards/TEXTURE_DESIGN_SYSTEM.md`  
+**Specification commit:** `83f4271b20745fedc98ef3bcd953d8ea2baf15ed`  
+**Roadmap update commit:** `23c084ac4d3efd0dd431c6ca6e6174fafd77f303`
+
+**Decisions recorded**
+- Preserve the nine existing styles; set the target at **25 distinct styles total**, meaning 16 additional qualified styles.
+- Preserve all **30 existing recipe definitions** across the five current collections. No recipe deletion or replacement is authorized by this task.
+- Keep the four currently validated canvas formats unchanged unless a separately validated preset is justified.
+- Style additions must have distinct composition, use case, typography, responsive rules and preview/export evidence. A colour-only or font-only variation does not count as a new style.
+
+**Specification completed**
+- Documented semantic colour, typography, spacing, radius, elevation, motion, layout and focus token groups.
+- Recorded the existing token values as the current partial foundation, not a completed refactor.
+- Specified typography roles, responsive layout rules, surfaces, cards, control states, motion, accessibility, choice architecture and composition/export integrity.
+- Added component and design-system implementation checklists.
+
+**Not completed by this work**
+- CSS token consolidation and migration of all components.
+- Mobile-first screen architecture/prototypes (P2.1.3).
+- Front-end implementation polish and interactive browser verification.
+- The 16 additional style implementations and their acceptance tests.
+- Any change to the 30 recipe definitions.
+
+**Verification:** GitHub read-back and subsequent source/document audit are required before treating the documentation package as fully recorded. No application code or production deployment changed in this documentation-only task.
+
+**Disposition:** P2.1.2 specification COMPLETE. Design-system implementation remains open. Phase 2 remains IN PROGRESS; P2.1.3 is next. Production aliases, SSO protection and release permissions are unchanged.
