@@ -189,7 +189,7 @@ Per-character colour, StyleLock rich HTML/image/plain text, contrast fixes, keyb
 4. Replace flat style buttons with visual gallery, featured subset and browse-all.
 5. Purposeful motion, clear feedback, reduced-motion support.
 6. Complete approved composition scope: single-word/initials, highlighted-word backgrounds, mixed-font/editorial composition, image/pattern backgrounds with readable overlays.
-7. Expand styles toward 30–36 distinct curated choices.
+7. Expand the style library to **25 distinct styles total**. Retain all nine existing styles and add 16 only when each is genuinely distinct, fully specified and tested. Preserve all 30 existing recipe definitions across the five collections; do not remove or silently rewrite them.
 8. Add validated output presets and safe custom sizing where justified.
 9. Full regression, visual, export, accessibility, performance, real-device and independent usability audit.
 **Exit:** every approved requirement reconciled, mandatory gates passed, external verification completed or explicitly left unverified with owner-approved named deferral, and owner sign-off. No Phase 3 until then.
@@ -256,19 +256,19 @@ Never claim celebrity endorsement, universal font availability, universal clipbo
 Execute in order; do not skip ahead:
 
 1. **P2.1.1 — Re-audit current source and rendered state:** COMPLETE for the current branch/source snapshot; reconcile again after subsequent changes.
-2. **P2.1.2 — Design-system specification:** OPEN — formalise tokens, typography, spacing, colour, surfaces, cards, control states, focus and motion.
-3. **P2.1.3 — Screen architecture/prototypes:** OPEN — specify mobile-first create screen, style gallery, recipe browser, canvas selector, advanced panels and export states.
+2. **P2.1.2 — Design-system specification:** COMPLETE — canonical specification authored in `standards/TEXTURE_DESIGN_SYSTEM.md`. This completes the design decision/specification only; token consolidation and component migration remain implementation work.
+3. **P2.1.3 — Screen architecture/prototypes:** NEXT / OPEN — specify mobile-first create screen, style gallery, recipe browser, canvas selector, advanced panels and export states.
 4. **P2.1.4 — Implement front-end redesign:** IN PROGRESS — visual recipe browser, nine visual style cards and four visual canvas-format cards are implemented in successive preview builds. Remaining first-screen/preview hierarchy, complete screen states and visual polish are not complete.
 5. **P2.1.5 — Visual/functional verification:** OPEN — interactive browser, screenshot comparisons, responsive/browser checks, keyboard/focus, reduced motion, export and regression.
 6. **P2.1.6 — Complete composition scope:** word/initials treatments, highlights, mixed-font editorial compositions and image/pattern backgrounds with readable overlays and output parity.
-7. **P2.1.7 — Expand style and size libraries:** only after browsing UX and shared rendering are sound.
+7. **P2.1.7 — Expand style and size libraries:** target 25 distinct styles total (nine retained + 16 qualified additions); retain all 30 recipes and four validated formats. Only expand after browsing UX and shared rendering are sound.
 8. **P2.1.8 — Complete Phase 2 acceptance:** reconcile Colour Symphony inventory, independent usability, physical-device and assistive-technology evidence, owner sign-off.
 
 ### Current verified status snapshot
 - Phase 1: PASSED WITH ACCEPTED LIMITATIONS.
 - Phase 1.1: remediation evidence recorded; external verification limitations remain.
 - Phase 2: IN PROGRESS.
-- Source audit baseline: 9 styles, 30 recipes, 4 fixed formats.
+- Source audit baseline: 9 implemented styles, 30 retained recipes across five collections, 4 fixed formats. Owner-approved style-library target: 25 distinct styles total; 16 qualified additions remain future work.
 - Recipe selector has been replaced by featured cards and a searchable/filterable visual browser in preview build 01; canvas selector has been replaced by four visual format cards in preview build 02. Both are source/deployment-verified, but interactive browser acceptance remains open.
 - Historic 208 individual labels remain unrecovered; never fabricate them.
 - Stage A per-character override has recorded Chromium acceptance evidence.
