@@ -36,7 +36,7 @@ for (const token of ['story:{w:1080,h:1920','portrait:{w:1080,h:1350','square:{w
 for (const feature of ['compositionMode','single-word','initials','highlightWords','highlightColor','highlightTextColor','backgroundPattern','backgroundImage','clearBackgroundImage']) {
   assert.ok(html.includes(feature), 'composition capability exists: ' + feature);
 }
-for (const feature of ['fontMix','secondaryFont','function fontForWord(','function measureMixed(','function wrapTextMixed(','lines.wordStarts[index]||0','font-family=\"\'+esc(glyphFont)+\', sans-serif\"']) {
+for (const feature of ['fontMix','secondaryFont','function fontForWord(','function measureMixed(','function wrapTextMixed(','lines.wordStarts[index]||0','node.style.fontFamily=']) {
   assert.ok(html.includes(feature), 'mixed-font composition capability exists: ' + feature);
 }
 assert.ok(html.includes("'fontMix','secondaryFont'"), 'font pairing controls repaint the composition');
