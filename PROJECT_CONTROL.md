@@ -24,7 +24,7 @@ Percentages below are provisional completion estimates informed by source inspec
 | Phase | Scope | Estimate | Status |
 |---|---|---:|---|
 | 1 | Core beauty engine | — | PASSED WITH ACCEPTED LIMITATIONS; external physical-device and assistive-technology verification limitations remain |
-| 2 | More beauty, more expression | — | IN PROGRESS; Build 03 has 15 visual styles, 30 retained recipes, four canvas cards and refined workspace hierarchy; Chromium interaction/export checks passed; broader visual, device and accessibility acceptance remains |
+| 2 | More beauty, more expression | — | IN PROGRESS; Build 03.1 has 15 styles (six featured plus browse-all), 30 retained recipes, four canvas cards, refined workspace hierarchy and export busy feedback; Chromium interaction/export checks passed; broader visual, device and accessibility acceptance remains |
 | 3 | Social publishing formats | — | NOT STARTED |
 | 4 | Creation workflow and retention | — | NOT STARTED |
 | 5 | Quality, growth and sustainable business | — | NOT STARTED |
@@ -788,3 +788,16 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - P2.1.5 remains IN PROGRESS/OPEN for broader visual and cross-browser audit; this Build 03 browser suite is recorded evidence, not full Phase 2 acceptance.
 - P2.1.7 target remains 25 distinct styles total; 15 implemented, ten still to qualify.
 - All 30 recipe definitions retained. No production release or promotion was performed.
+
+### Phase 2 Build 03.1 — Progressive style gallery and export feedback (2026-12-18)
+
+- Application commit: `3c740286f9624d666df9bebad87772aaa6636161`.
+- Six curated styles are shown by default; a keyboard-operable, state-announced Browse all control reveals all 15 styles. The control reports expanded/collapsed state and the number of additional/featured styles.
+- All 15 style cards remain in the same catalogue and the randomiser continues to include every style.
+- PNG export now sets `aria-busy`, announces preparation through the live status region, prevents conflicting editing while preparing and restores previous disabled states on completion/failure.
+- Re-ran Node JavaScript parse: PASS.
+- Re-ran Chromium / Playwright interaction suite against the exact Build 03.1 commit: six featured cards visible initially; Browse all reveals 15; all 15 style selections pass; all 30 recipes preserve user text; Birthday search and Business filter each return six; all four format labels/dimensions update; six responsive widths (320, 360, 390, 768, 1024, 1280) have no horizontal overflow; PNG download starts; zero browser page/console errors.
+- Re-ran PNG export audit: all four canvas formats produced PNG-signature-valid files with exact dimensions; all 15 styles produced PNG-signature-valid Landscape files at 1920×1080.
+- No visual screenshot-diff, physical-device, real assistive-technology or independent-user review has been performed.
+- Preview deployment: `dpl_5rqhkZbaEU1GbdudiFs64yVQhWeG`; https://texture-beautiful-text-4cbirhfjh.vercel.app; state READY; target null (preview). Exact source commit is Build 03.1. Vercel SSO remains enabled; unauthenticated request redirects to Vercel login. Production alias and production deployment remain unchanged.
+- P2.1.4 remains IN PROGRESS. P2.1.5 broader visual/accessibility/browser acceptance remains open. Target 25 styles total: 15 implemented, ten still to qualify. All 30 recipes retained.
