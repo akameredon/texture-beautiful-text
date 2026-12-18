@@ -126,6 +126,6 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const duration=await page.locator('#download').evaluate(el=>getComputedStyle(el).transitionDuration);
   check(duration.split(',').every(v=>parseFloat(v)<=0.01),'reduced-motion preference minimizes transitions');
   check(pageErrors.length===0,'no uncaught browser errors: '+pageErrors.join('; '));
- } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
+ } finally {await context.close().catch(()=>{});await Promise.race([browser.close(),wait(5000)]);if(server.closeAllConnections)server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
  const report={result:failures.length?'FAIL':'PASS',checks,failures};process.stdout.write(JSON.stringify(report,null,2)+'\n');if(failures.length)process.exitCode=1;
 })().catch(error=>{console.error(error);process.exitCode=1;server.close();});
