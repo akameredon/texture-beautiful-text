@@ -336,3 +336,44 @@ Prepare detailed acceptance criteria and tests before implementation.
 - Mobile emulation at 390px: all three controls visible; document width equals viewport width (no horizontal overflow); no page errors.
 - Destination applications are not universal: acceptance confirms clipboard payload creation and Chromium clipboard readback, not identical formatting in every third-party paste target. Native iOS/Safari and physical-device acceptance remain outstanding.
 - StyleLock implementation is **browser-tested, not fully accepted** pending native mobile/browser and destination-app compatibility checks. Phase 1 remains **NOT PASSED**; Phase 2 remains blocked; production remains unchanged.
+
+
+## PHASE 1.1 — UNDEFERRED REMEDIATION & VERIFICATION (OPENED 2026-12-18)
+
+**Owner instruction:** “undeferred and verily” / “Go goodly ahead go ahead.” Interpreted as approval to bring the previously accepted limitations and deferred Phase 1 work back into active scope, implement what is within the project, and verify it before declaring closure. This does not erase the historical Phase 1 owner sign-off; Phase 1 remains historically closed with accepted limitations. Phase 1.1 is a new, explicit remediation gate.
+
+- Working branch: `phase-1/undeferred-remediation`.
+- Branch base: `b245a6cb2dfb23cf8571abdb307e63fcd1684e97`.
+- Latest known candidate deployment at opening: `dpl_GSLhJt2jkCJXpR7XJ27XyadVxiXW`, READY, preview-only; production aliases unchanged.
+- Production promotion is not authorised. Keep all remediation deployments as unaliased previews.
+- Approved cash budget remains ₦0 unless separately authorised. Do not initiate metered browser sessions, paid devices, subscriptions or paid APIs without confirming the available budget/approval. Existing prior browser spend is not yet reconciled; do not invent a charge.
+
+### Workstream register and exit evidence
+
+| ID | Undeferred item | Required implementation / verification | Exit evidence |
+|---|---|---|---|
+| R1 | Physical mobile and native browser | Test current iOS Safari on a physical iPhone and Android Chrome on a physical device; cover text entry, touch targets, keyboard/viewport resizing, style and colour controls, PNG export/share, orientation and interruptions. Record device/OS/browser versions. | Dated device matrix, screen recordings/screenshots, exported PNGs and pass/fail results. If physical access is unavailable, record blocked—not passed. |
+| R2 | Assistive technology and human accessibility | Manual keyboard-only review; VoiceOver on iOS and NVDA on desktop (TalkBack on Android where available); check names, roles, values, focus order, live announcements, error messages, colour controls and clipboard/export status. Fix issues and repeat. | AT/browser/version matrix, issue log, remediation commits and human review checklist. Automated markup checks alone do not pass this gate. |
+| R3 | Low-end performance, memory and long sessions | Establish repeatable performance baseline; profile initial render, typing, palette changes, font load, large text, repeated exports and long editing sessions on constrained hardware. Inspect memory growth and recoverability after failures. | Device specs, repeatable measurements, traces/screenshots, thresholds agreed before test, regression results. Do not call the 1,000-character smoke test a benchmark. |
+| R4 | Fabric and decorative treatments | Implement a fabric-like surface plus useful dot and shape decoration families, with deterministic settings and responsive rendering. Ensure texture/decorative layers remain behind text and match SVG/PNG output. | Controls, preview/export parity evidence across representative styles and formats, regression screenshots and source tests. |
+| R5 | Custom colour contrast validation | Validate custom foreground/background pairs and every relevant gradient stop against WCAG 2.2 AA text contrast (4.5:1 normal text; 3:1 large text), with clear warnings and accessible alternatives. Include per-character and gradient modes; do not falsely label complex multicolour text as globally compliant where it cannot be guaranteed. | Unit tests for known pass/fail pairs, gradient sampling tests, keyboard/screen-reader warning tests, visible guidance and documented limitations. |
+| R6 | Full Colour Symphony catalogue | Reconstruct and freeze the owner-approved 208-capability catalogue from project history before implementation. Build in auditable slices: direct per-character overrides; saved named palettes; image palette extraction; advanced gradient geometry; effects; word backgrounds/highlighting; animation; additional export formats; remaining approved catalogue features. Maintain one source-of-truth renderer for preview/export wherever technically possible. | Frozen catalogue with unique IDs and acceptance criteria; feature-by-feature status; automated tests; exported-file checks; no claim that the full catalogue is complete until every item is tested or explicitly descoped by the owner. |
+| R7 | Real-world StyleLock compatibility | Define a supported destination matrix (at minimum browser contenteditable and available real-world email/document/messaging destinations across desktop and mobile). Test rich HTML, plain fallback, image clipboard, paste behavior, permissions and unsupported-format fallbacks. | Destination/device/browser matrix with exact results. State that formatting is destination-dependent; do not promise universal fidelity. |
+| R8 | Metered test-cost reconciliation | Reconcile prior metered browser session usage against Vercel/team billing records. Record actual amount, currency, date, evidence and approval. Future metered runs require budget visibility and approval before execution. | Billing evidence and reconciled ledger entry; if unavailable, mark amount unknown and keep gate open. |
+
+### Execution order
+
+1. Freeze the 208-item catalogue and the R1–R8 acceptance matrices before implementing broad new effects.
+2. Run static source/security/accessibility review and add automated unit/regression tests for current renderer and export pipeline.
+3. Implement R4 and R5 foundations; implement R6 in small vertical slices, with preview/export parity at each slice.
+4. Complete R7 destination tests and fix compatibility defects within the declared support matrix.
+5. Run R1–R3 physical-device, assistive-technology and performance gates after the implementation stabilises; fix and retest findings.
+6. Reconcile R8 without guessing or initiating unapproved spend.
+7. Perform a final independent audit of every R1–R8 row, attach evidence and request owner sign-off. Only then close Phase 1.1. Phase 2 remains on hold until Phase 1.1 closure.
+
+### Current status at opening
+
+- R1–R8: OPEN / NOT VERIFIED.
+- No new feature implementation or device/human test is claimed by this register entry.
+- Branch created from the latest known candidate source. Production remains unchanged.
+- Any item that cannot be tested due to missing physical hardware, human tester or billing evidence remains explicitly blocked; it must not be converted into a pass by assumption.
