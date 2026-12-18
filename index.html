@@ -306,58 +306,101 @@ $('#canvasOptions').addEventListener('click',event=>{const button=event.target.c
 copy.addEventListener('input',()=>{letterOverrides={};selectedGlyphIndex=null;paint()});
 $('#random').addEventListener('click',()=>{const name=styles.filter(x=>x!==current)[Math.floor(Math.random()*(styles.length-1))];setStyle(name);const palettes=[['#111111','#f5e8c8'],['#f5f0e6','#26231f'],['#ff6c8a','#160f26'],['#142d4e','#f3d58a'],['#e8ef42','#171717'],['#bfe8df','#174d45']];const p=palettes[Math.floor(Math.random()*palettes.length)];$('#bgcolor').value=p[0];$('#textcolor').value=p[1];$('#texture').value=['none','texture-grain','texture-paper'][Math.floor(Math.random()*3)];$('#decoration').value=['auto','none','frame'][Math.floor(Math.random()*3)];paint();toast('A fresh design recipe is ready.')});
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function svgForExport(){
- const format=lastLayout.s.format,sourceWidth=art.clientWidth,sourceHeight=art.clientHeight;
- if(!sourceWidth||!sourceHeight)throw Error('The live design has no measurable dimensions.');
- const scale=format.w/sourceWidth;
- if(Math.abs(sourceHeight*scale-format.h)>2)throw Error('The preview and export canvas proportions do not match. Repaint the preview and try again.');
- const clone=art.cloneNode(true);
- clone.removeAttribute('id');
- clone.querySelectorAll('.is-selected').forEach(node=>node.classList.remove('is-selected'));
- const copyStyles=(source,target)=>{
-  const computed=getComputedStyle(source);
-  let css='';
-  for(let i=0;i<computed.length;i++){const property=computed[i];if(property.startsWith('transition')||property.startsWith('animation')||property==='cursor'||property==='caret-color')continue;css+=property+':'+computed.getPropertyValue(property)+';'}
-  target.setAttribute('style',css);
-  const addPseudo=(pseudo,prepend)=>{
-   const style=getComputedStyle(source,pseudo),content=style.content;
-   if(!content||content==='none'||content==='normal')return;
-   const node=document.createElement('span');
-   let pseudoCss='';
-   for(let i=0;i<style.length;i++){const property=style[i];if(property.startsWith('transition')||property.startsWith('animation'))continue;pseudoCss+=property+':'+style.getPropertyValue(property)+';'}
-   node.setAttribute('style',pseudoCss);
-   const value=content.replace(/^["']|["']$/g,'');
-   if(value&&value!=='none')node.textContent=value;
-   if(prepend)target.insertBefore(node,target.firstChild);else target.append(node);
-  };
-  const sourceChildren=Array.from(source.children),targetChildren=Array.from(target.children);
-  addPseudo('::before',true);
-  sourceChildren.forEach((child,index)=>{if(targetChildren[index])copyStyles(child,targetChildren[index])});
-  addPseudo('::after',false);
- };
- copyStyles(art,clone);
- clone.style.setProperty('width',sourceWidth+'px','important');
- clone.style.setProperty('height',sourceHeight+'px','important');
- clone.style.setProperty('max-width','none','important');
- clone.style.setProperty('max-height','none','important');
- clone.style.setProperty('min-width','0','important');
- clone.style.setProperty('min-height','0','important');
- clone.style.setProperty('aspect-ratio','auto','important');
- clone.style.setProperty('margin','0','important');
- clone.style.setProperty('box-shadow','none','important');
- const markup=new XMLSerializer().serializeToString(clone);
- const wrapper='<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+sourceWidth+'px;height:'+sourceHeight+'px;overflow:hidden;transform:scale('+scale+');transform-origin:top left;">'+markup+'</div>';
- return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="'+format.w+'" height="'+format.h+'" viewBox="0 0 '+format.w+' '+format.h+'"><foreignObject x="0" y="0" width="'+format.w+'" height="'+format.h+'">'+wrapper+'</foreignObject></svg>';
+function loadExportImage(src){
+ return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('A design image could not be decoded for export.'));image.src=src});
+}
+function roundedRect(ctx,x,y,w,h,r){
+ const radius=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(x+w,y,x+w,y+h,radius);ctx.arcTo(x+w,y+h,x,y+h,radius);ctx.arcTo(x,y+h,x,y,radius);ctx.arcTo(x,y,x+w,y,radius);ctx.closePath();
+}
+function drawExportGradient(ctx,w,h,name){
+ let gradient;
+ if(name==='vibrant'){gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#ff6c8a');gradient.addColorStop(.48,'#ffb84c');gradient.addColorStop(1,'#8b69e8')}
+ else if(name==='future'){gradient=ctx.createRadialGradient(w*.5,h*.35,0,w*.5,h*.35,Math.max(w,h)*.78);gradient.addColorStop(0,'#34276b');gradient.addColorStop(1,'#090b18')}
+ else if(name==='cinematic'){gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#101827');gradient.addColorStop(.55,'#273b59');gradient.addColorStop(1,'#111827')}
+ else if(name==='botanical'){gradient=ctx.createRadialGradient(w*.15,h*.15,0,w*.15,h*.15,Math.max(w,h)*.82);gradient.addColorStop(0,'#d9e7cf');gradient.addColorStop(.48,'#a9c3a1');gradient.addColorStop(1,'#526f5a')}
+ else if(name==='retro'){gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#f2b65d');gradient.addColorStop(1,'#e8754e')}
+ else if(name==='aurora'){gradient=ctx.createRadialGradient(w*.2,h*.2,0,w*.2,h*.2,Math.max(w,h)*.9);gradient.addColorStop(0,'#226d75');gradient.addColorStop(.52,'#25315f');gradient.addColorStop(1,'#15162e')}
+ if(gradient){ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h)}
+}
+async function canvasForExport(s){
+ const f=s.format,box=art.getBoundingClientRect(),width=box.width,height=box.height;
+ if(!width||!height)throw Error('The live design has no measurable dimensions.');
+ const canvas=document.createElement('canvas');canvas.width=f.w;canvas.height=f.h;
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('PNG canvas is unavailable.');
+ const sx=f.w/width,sy=f.h/height;ctx.save();ctx.scale(sx,sy);
+ const css=getComputedStyle(art),w=width,h=height;
+ const gradientDefault=(current==='vibrant'&&s.bg.toLowerCase()==='#ff6c8a')||(current==='future'&&s.bg.toLowerCase()==='#17102f')||(current==='cinematic'&&s.bg.toLowerCase()==='#101827')||(current==='botanical'&&s.bg.toLowerCase()==='#a9c3a1')||(current==='retro'&&s.bg.toLowerCase()==='#f2b65d')||(current==='aurora'&&s.bg.toLowerCase()==='#25315f');
+ ctx.fillStyle=css.backgroundColor==='rgba(0, 0, 0, 0)'?s.bg:css.backgroundColor;ctx.fillRect(0,0,w,h);
+ if(backgroundImageData){
+  const image=await loadExportImage(backgroundImageData),scale=Math.max(w/image.naturalWidth,h/image.naturalHeight),dw=image.naturalWidth*scale,dh=image.naturalHeight*scale;
+  ctx.drawImage(image,(w-dw)/2,(h-dh)/2,dw,dh);ctx.fillStyle='rgba(12,12,18,.42)';ctx.fillRect(0,0,w,h);
+ }else if(gradientDefault)drawExportGradient(ctx,w,h,current);
+ if(s.pattern==='grid'){ctx.save();ctx.strokeStyle='rgba(119,119,119,.13)';ctx.lineWidth=1;for(let x=0;x<=w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<=h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore()}
+ else if(s.pattern==='dots'){ctx.save();ctx.fillStyle='rgba(119,119,119,.5)';for(let y=8;y<h;y+=16)for(let x=8;x<w;x+=16){ctx.beginPath();ctx.arc(x,y,.8,0,Math.PI*2);ctx.fill()}ctx.restore()}
+ else if(s.pattern==='diagonal'){ctx.save();ctx.strokeStyle='rgba(119,119,119,.19)';ctx.lineWidth=1;for(let x=-h;x<w;x+=13){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke()}ctx.restore()}
+ if(art.classList.contains('texture-grain')){let seed=173;const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};ctx.save();ctx.globalAlpha=.12;ctx.fillStyle='#777';for(let i=0;i<Math.min(12000,Math.round(w*h/180));i++){const x=rand()*w,y=rand()*h;ctx.fillRect(x,y,.7,.7)}ctx.restore()}
+ else if(art.classList.contains('texture-paper')){ctx.save();ctx.strokeStyle='rgba(119,119,119,.12)';ctx.lineWidth=1;for(let y=5;y<h;y+=6){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore()}
+ else if(art.classList.contains('texture-fabric')){ctx.save();ctx.strokeStyle='rgba(119,119,119,.18)';ctx.lineWidth=1;for(let y=4;y<h;y+=4){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}for(let x=4;x<w;x+=4){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}ctx.restore()}
+ const ornamentSvg=ornament.querySelector('svg');
+ if(ornamentSvg){const markup=new XMLSerializer().serializeToString(ornamentSvg),url=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml;charset=utf-8'}));try{const image=await loadExportImage(url);ctx.drawImage(image,0,0,w,h)}finally{URL.revokeObjectURL(url)}}
+ if(getComputedStyle(art).getPropertyValue('--frame-display').trim()==='block'){ctx.save();ctx.strokeStyle=getComputedStyle(art).getPropertyValue('--frame-color').trim()||s.fg;ctx.lineWidth=1;ctx.strokeRect(w*.06,h*.06,w*.88,h*.88);ctx.restore()}
+ const wordsRect=rendered.getBoundingClientRect();
+ for(const line of rendered.querySelectorAll('.line')){
+  const lineRect=line.getBoundingClientRect();
+  for(const glyph of line.querySelectorAll('.glyph')){
+   const character=glyph.textContent;if(!character||/^\s+$/u.test(character))continue;
+   const r=glyph.getBoundingClientRect(),style=getComputedStyle(glyph),fontSize=parseFloat(style.fontSize)||16;
+   const font=[style.fontStyle,style.fontWeight,fontSize+'px',style.fontFamily].join(' ');
+   ctx.save();ctx.font=font;ctx.textBaseline='alphabetic';
+   const metrics=ctx.measureText(character),ascent=metrics.actualBoundingBoxAscent||fontSize*.78,descent=metrics.actualBoundingBoxDescent||fontSize*.2;
+   const lineHeight=parseFloat(getComputedStyle(line).lineHeight)||lineRect.height;
+   const baseline=lineRect.top-box.top+(lineHeight-fontSize)/2+(fontSize+ascent-descent)/2;
+   const x=r.left-box.left,highlight=style.backgroundColor;
+   if(highlight&&highlight!=='rgba(0, 0, 0, 0)'&&highlight!=='transparent'){ctx.fillStyle=highlight;ctx.fillRect(x,lineRect.top-box.top,r.width,lineRect.height)}
+   const shadow=style.textShadow;
+   if(shadow&&shadow!=='none'){const match=shadow.match(/(rgba?\([^)]+\)|#[\da-fA-F]{3,8})\s+(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+([\d.]+)px)?/);if(match){ctx.shadowColor=match[1];ctx.shadowOffsetX=parseFloat(match[2]);ctx.shadowOffsetY=parseFloat(match[3]);ctx.shadowBlur=parseFloat(match[4]||0)}}
+   ctx.fillStyle=style.color;ctx.fillText(character,x,baseline);ctx.restore();
+  }
+ }
+ if(s.signature){
+  const mark=$('#mark'),r=mark.getBoundingClientRect(),x=r.left-box.left,y=r.top-box.top;
+  ctx.save();roundedRect(ctx,x,y,r.width,r.height,8);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();ctx.strokeStyle='rgba(23,23,23,.08)';ctx.lineWidth=1;ctx.stroke();
+  const brand=$('#mark .mark-word'),tag=$('#mark .mark-tag'),br=brand.getBoundingClientRect(),tr=tag.getBoundingClientRect(),bs=getComputedStyle(brand),ts=getComputedStyle(tag);
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font=bs.fontWeight+' '+parseFloat(bs.fontSize)+'px '+bs.fontFamily;
+  const by=br.top-box.top+parseFloat(bs.fontSize)*.83,bx=br.left-box.left;
+  const full='TEXTURE',left=bx+br.width/2-ctx.measureText(full).width/2;ctx.fillStyle='#171717';ctx.fillText('TEXT',left,by);const prefix=ctx.measureText('TEXT').width;ctx.fillStyle='#1677ff';ctx.fillText('U',left+prefix,by);ctx.fillStyle='#171717';ctx.fillText('RE',left+prefix+ctx.measureText('U').width,by);
+  ctx.font=ts.fontWeight+' '+parseFloat(ts.fontSize)+'px '+ts.fontFamily;ctx.fillStyle=ts.color;ctx.fillText(tag.textContent,tr.left-box.left+tr.width/2,tr.top-box.top+parseFloat(ts.fontSize)*.85);ctx.restore();
+ }
+ ctx.restore();return canvas;
+}
+async function blobFromCanvas(canvas){
+ const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(Error('PNG creation returned an empty file.')),'image/png'));
+ if(blob&&blob.size)return blob;
+ const data=canvas.toDataURL('image/png'),parts=data.split(','),binary=atob(parts[1]);let bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type:'image/png'});
 }
 async function waitForFonts(s){if(document.fonts&&document.fonts.load){await Promise.race([document.fonts.load(fontString(s,32)),new Promise(resolve=>setTimeout(resolve,2500))]);await document.fonts.ready}}
-async function download(){const btn=$('#download'),controls=Array.from(document.querySelectorAll('.workspace button,.workspace input,.workspace select,.workspace textarea')),disabledBefore=controls.map(el=>el.disabled);controls.forEach(el=>el.disabled=true);btn.setAttribute('aria-busy','true');btn.textContent='Preparing PNG…';$('#status').textContent='Preparing your high-resolution PNG. Please wait.';try{const s=getSettings();await waitForFonts(s);if(!paint()||!lastLayout)throw Error('Live preview is unavailable; PNG export cannot continue.');const svg=svgForExport(),blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob);try{const img=new Image();img.decoding='async';await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('The design image could not be decoded.'));img.src=url});const c=document.createElement('canvas');c.width=s.format.w;c.height=s.format.h;const ctx=c.getContext('2d');if(!ctx)throw Error('PNG canvas is unavailable.');ctx.drawImage(img,0,0,c.width,c.height);const png=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('PNG creation returned an empty file.')),'image/png'));const fileUrl=URL.createObjectURL(png);try{const a=document.createElement('a');a.href=fileUrl;a.download='texture-creation.png';document.body.append(a);a.click();a.remove();$('#status').textContent='PNG export created: '+s.format.label+'.';toast('Your PNG is ready.')}finally{setTimeout(()=>URL.revokeObjectURL(fileUrl),1500)}}finally{URL.revokeObjectURL(url)}}catch(err){$('#status').textContent='Export failed: '+err.message;toast('Export failed. Please try again.')}finally{controls.forEach((el,i)=>el.disabled=disabledBefore[i]);btn.removeAttribute('aria-busy');btn.textContent='↓ Download PNG'}}
+async function download(){
+ const btn=$('#download'),controls=Array.from(document.querySelectorAll('.workspace button,.workspace input,.workspace select,.workspace textarea')),disabledBefore=controls.map(el=>el.disabled);
+ controls.forEach(el=>el.disabled=true);btn.setAttribute('aria-busy','true');btn.textContent='Preparing PNG…';$('#status').textContent='Preparing your high-resolution PNG. Please wait.';
+ try{
+  const s=getSettings();await waitForFonts(s);if(!paint()||!lastLayout)throw Error('Live preview is unavailable; PNG export cannot continue.');
+  const canvas=await canvasForExport(s),png=await blobFromCanvas(canvas),file=new File([png],'texture-creation.png',{type:'image/png'});
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+   try{await navigator.share({files:[file],title:'TEXTURE creation'});$('#status').textContent='PNG shared. Choose Save Image or Save to Files.';toast('Your PNG is ready to save.');return}
+   catch(shareError){if(shareError&&shareError.name==='AbortError'){$('#status').textContent='Save sheet closed. Tap Download PNG to try again.';return}}
+  }
+  const url=URL.createObjectURL(png),a=document.createElement('a');a.href=url;a.download='texture-creation.png';a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  $('#status').textContent='PNG export created: '+s.format.label+'.';toast('Your PNG is ready.');
+ }catch(err){$('#status').textContent='Export failed: '+(err&&err.message?err.message:String(err));toast('Export failed. Please try again.')}
+ finally{controls.forEach((el,i)=>el.disabled=disabledBefore[i]);btn.removeAttribute('aria-busy');btn.textContent='↓ Download PNG'}
+}
 ['colourMode','colourSpread','swatch1','swatch2','swatch3','swatch4','swatch5'].forEach(id=>$('#'+id).addEventListener('input',paint));$('#shufflePalette').addEventListener('click',()=>{const p=palette().sort(()=>Math.random()-.5);p.forEach((c,i)=>$('#swatch'+(i+1)).value=c);paint()});$('#reversePalette').addEventListener('click',()=>{palette().reverse().forEach((c,i)=>$('#swatch'+(i+1)).value=c);paint()});$('#resetPalette').addEventListener('click',()=>{defaultPalette.forEach((c,i)=>$('#swatch'+(i+1)).value=c);paint()});
 
 function plainTextForCopy(){return copy.value||''}
 function richHtmlForCopy(){if(!lastLayout&&!paint())throw Error('The design preview is unavailable.');const {s,l}=lastLayout;let charIndex=0,wordIndex=0,inside=false,total=graphemes(l.lines.join('\n')).filter(ch=>!/^\s+$/.test(ch)).length;const lines=l.lines.map(line=>{let html='',localWord=0,localInside=false;const words=line.split(/\s+/u);for(const ch of graphemes(line||' ')){if(/^\s+$/.test(ch)){html+=esc(ch).replace(/ /g,'&nbsp;');localInside=false;inside=false;continue}if(!localInside){localWord++;localInside=true}if(!inside){wordIndex++;inside=true}const marked=isHighlightedWord(words[localWord-1]||'',s),colour=colourFor(charIndex,total,wordIndex-1,ch);const style=['color:'+(marked?s.highlightTextColor:colour),'background-color:'+(marked?s.highlightColor:'transparent'),'font-family:'+JSON.stringify(fontForWord(s,wordIndex-1))+',sans-serif','font-size:'+l.size+'px','font-weight:'+s.weight,'font-style:'+(s.italic?'italic':'normal'),'letter-spacing:'+s.spacing+'px'].join(';');html+='<span style="'+esc(style)+'">'+esc(ch)+'</span>';charIndex++}inside=false;return '<div style="line-height:'+s.lineHeight+';text-align:'+s.align+';white-space:pre-wrap">'+(html||'&nbsp;')+'</div>'}).join('');const bg=s.bg;const pattern=s.pattern==='grid'?'background-image:linear-gradient(#7772 1px,transparent 1px),linear-gradient(90deg,#7772 1px,transparent 1px);background-size:24px 24px;':s.pattern==='dots'?'background-image:radial-gradient(#7778 .8px,transparent .9px);background-size:16px 16px;':s.pattern==='diagonal'?'background-image:repeating-linear-gradient(135deg,transparent 0 12px,#7773 12px 13px);':'';const image=backgroundImageData?'background-image:linear-gradient(rgba(12,12,18,.42),rgba(12,12,18,.42)),url('+JSON.stringify(backgroundImageData)+');background-size:cover;background-position:center;':pattern;const sig=s.signature?'<div style="margin-top:24px;text-align:center;font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.8px;color:#171717">TEXT<span style="color:#1677ff">U</span>RE<div style="font-size:8px;letter-spacing:1.5px;color:#555">WORDS, WITH FEELING.</div></div>':'';return '<!doctype html><html><body><div style="display:inline-block;box-sizing:border-box;padding:48px;background:'+bg+';'+image+'color:'+s.fg+';font-family:'+esc(s.font)+',sans-serif;font-weight:'+s.weight+';font-style:'+(s.italic?'italic':'normal')+'">'+lines+sig+'</div></body></html>'}
 async function copyPlain(){const value=plainTextForCopy();if(!value){toast('There is no text to copy.');return}try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(value);else{const temp=document.createElement('textarea');temp.value=value;temp.style.position='fixed';temp.style.opacity='0';document.body.append(temp);temp.select();const ok=document.execCommand('copy');temp.remove();if(!ok)throw Error('Clipboard access was denied.')}toast('Plain text copied.')}catch(err){toast('Copy failed. Check clipboard permission.');$('#status').textContent='Plain-text copy failed: '+err.message}}
 async function copyStyled(){try{if(!navigator.clipboard||!navigator.clipboard.write||typeof ClipboardItem==='undefined')throw Error('Rich clipboard is not supported in this browser.');const html=richHtmlForCopy(),plain=plainTextForCopy();const item=new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})});await navigator.clipboard.write([item]);toast('Rich text copied. Paste into a compatible editor.');$('#status').textContent='Copied HTML formatting and plain-text fallback.'}catch(err){$('#status').textContent='Style copy unavailable: '+err.message;toast('Could not copy rich formatting. Try Plain Text.')} }
-async function pngBlobForCopy(){const s=getSettings();await waitForFonts(s);if(!paint()||!lastLayout)throw Error('The design preview is unavailable.');const svg=svgForExport(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));try{const img=new Image();img.decoding='async';await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('The design image could not be decoded.'));img.src=url});const canvas=document.createElement('canvas');canvas.width=s.format.w;canvas.height=s.format.h;const ctx=canvas.getContext('2d');if(!ctx)throw Error('PNG canvas is unavailable.');ctx.drawImage(img,0,0,canvas.width,canvas.height);return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('PNG creation returned an empty file.')),'image/png'))}finally{URL.revokeObjectURL(url)}}
+async function pngBlobForCopy(){const s=getSettings();await waitForFonts(s);if(!paint()||!lastLayout)throw Error('The design preview is unavailable.');return blobFromCanvas(await canvasForExport(s))}
 async function copyImage(){try{if(!navigator.clipboard||!navigator.clipboard.write||typeof ClipboardItem==='undefined'||!ClipboardItem.supports||!ClipboardItem.supports('image/png'))throw Error('Image clipboard is not supported here. Use Download PNG instead.');const blob=await pngBlobForCopy();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Image copied to clipboard.');$('#status').textContent='Your PNG image is on the clipboard.'}catch(err){$('#status').textContent='Image copy unavailable: '+err.message;toast('Image copy unavailable. Download PNG instead.')} }
 $('#copyStyle').addEventListener('click',copyStyled);$('#copyPlain').addEventListener('click',copyPlain);$('#copyImage').addEventListener('click',copyImage);
 
