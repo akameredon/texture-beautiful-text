@@ -589,3 +589,17 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Do not market unverified endorsements or imply any association with Barack Obama.
 
 **Disposition:** This is a newly adopted design and quality standard, not evidence that the implementation already conforms. UI redesign, style/recipe browsing, expanded validated output sizes and usability testing remain open work. Phase 2 stays IN PROGRESS; no production promotion or phase closure is authorized.
+
+### Mandatory aesthetic governance skill created — 2026-12-18
+
+- Canonical detailed standard: `standards/TEXTURE_AESTHETIC_GOVERNANCE.md`.
+- Canonical document commit: `e4751e5992bbb77da28702657356dcb7a59cd588`.
+- Private ChatGPT plugin/skill created: **TEXTURE Aesthetic Governance**, version 1.0.0.
+- Plugin ID: `plugins_6b24d170405881918aafa21f6e726b65`.
+- Release ID: `splugrel_6b24d170ca5c819197241e5e90234903`.
+- Scope: USER; discoverability: PRIVATE.
+- Plugin package was read back successfully; it contains `skills/texture-aesthetic-governance/SKILL.md` and both plugin manifests.
+- Enforcement model: fail-closed quality gates. Failed mandatory checks block acceptance, phase advancement, production promotion and completion claims. Explicit owner-approved, named deferrals are required. The skill does not override higher-priority safety, legal, privacy, security or platform requirements.
+- Invocation limitation: plugin creation and read-back do not prove that its instructions are automatically injected into every future chat or every model turn. Use it as the mandatory TEXTURE workflow and ensure the plugin is available/selected in future work; verify invocation rather than claiming invisible enforcement.
+- The detailed standard and bundled skill are related but separately stored: the GitHub document is the canonical full policy; the plugin skill is the operational instruction package.
+- This standard does not change phase status, production aliases, SSO protection, or release permissions. Phase 2 remains IN PROGRESS.
