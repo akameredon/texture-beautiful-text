@@ -86,18 +86,18 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   await page.waitForFunction(() => document.querySelector('#status').textContent.includes('Copied HTML formatting'));
   const clipboard=await page.evaluate(async()=>{const items=await navigator.clipboard.read();let htmlText='',plainText='';for(const item of items){if(item.types.includes('text/html'))htmlText=await(await item.getType('text/html')).text();if(item.types.includes('text/plain'))plainText=await(await item.getType('text/plain')).text();}return {htmlText,plainText};}).catch(()=>({htmlText:'',plainText:''}));
   check(clipboard.htmlText.includes('font-family')&&clipboard.htmlText.includes('Playfair Display'),'rich clipboard contains mixed font styling');
-  check(clipboard.plainText.includes('A long editorial composition'),'rich clipboard includes plain-text fallback');
+  check(clipboard.plainText.includes('Love makes a home'),'rich clipboard includes plain-text fallback');
   await page.locator('#copyPlain').click();
   await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Plain text copied'));
   const plain=await page.evaluate(()=>navigator.clipboard.readText()).catch(()=>'');
-  check(plain.includes('A long editorial composition'),'plain clipboard readback matches source');
+  check(plain.includes('Love makes a home'),'plain clipboard readback matches source');
   await page.locator('#copyImage').click();
   await page.waitForFunction(() => document.querySelector('#status').textContent.includes('clipboard'));
   const imageClipboard=await page.evaluate(async()=>{const items=await navigator.clipboard.read();for(const item of items)if(item.types.includes('image/png')){const blob=await item.getType('image/png');return {type:blob.type,size:blob.size};}return null;}).catch(()=>null);
   check(!!imageClipboard&&imageClipboard.type==='image/png'&&imageClipboard.size>100,'image clipboard writes a non-empty PNG blob');
   for(const width of [320,360,390,768,1024,1280]){
    await page.setViewportSize({width,height:900});await wait(60);
-   check(!(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth)),'no horizontal overflow at '+width+'px');
+   const overflow=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].map(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,display:s.display,position:s.position};}).filter(x=>x.width>0&&x.right>width+1&&x.display!=='none'&&x.position!=='fixed').slice(0,12);});check(overflow.length===0,'no horizontal overflow at '+width+'px: '+JSON.stringify(overflow));
   }
   await page.setViewportSize({width:390,height:844});await page.locator('#copy').focus();await page.keyboard.press('Tab');
   check(await page.locator(':focus').count()===1,'keyboard focus remains on a real control');
