@@ -355,7 +355,7 @@ async function canvasForExport(s){
    const metrics=ctx.measureText(character),ascent=metrics.actualBoundingBoxAscent||fontSize*.78,descent=metrics.actualBoundingBoxDescent||fontSize*.2;
    const lineHeight=parseFloat(getComputedStyle(line).lineHeight)||lineRect.height;
    const baseline=lineRect.top-box.top+(lineHeight-fontSize)/2+(fontSize+ascent-descent)/2;
-   const x=r.left-box.left,highlight=style.backgroundColor;
+   const x=r.left-box.left,highlight=glyph.classList.contains('is-selected')?'transparent':style.backgroundColor;
    if(highlight&&highlight!=='rgba(0, 0, 0, 0)'&&highlight!=='transparent'){ctx.fillStyle=highlight;ctx.fillRect(x,lineRect.top-box.top,r.width,lineRect.height)}
    const shadow=style.textShadow;
    if(shadow&&shadow!=='none'){const match=shadow.match(/(rgba?\([^)]+\)|#[\da-fA-F]{3,8})\s+(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+([\d.]+)px)?/);if(match){ctx.shadowColor=match[1];ctx.shadowOffsetX=parseFloat(match[2]);ctx.shadowOffsetY=parseFloat(match[3]);ctx.shadowBlur=parseFloat(match[4]||0)}}
@@ -374,11 +374,17 @@ async function canvasForExport(s){
  ctx.restore();return canvas;
 }
 async function blobFromCanvas(canvas){
- const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(Error('PNG creation returned an empty file.')),'image/png'));
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
  if(blob&&blob.size)return blob;
  const data=canvas.toDataURL('image/png'),parts=data.split(','),binary=atob(parts[1]);let bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type:'image/png'});
 }
-async function waitForFonts(s){if(document.fonts&&document.fonts.load){await Promise.race([document.fonts.load(fontString(s,32)),new Promise(resolve=>setTimeout(resolve,2500))]);await document.fonts.ready}}
+async function waitForFonts(s){
+ if(!document.fonts)return;
+ const loads=[document.fonts.load(fontString(s,32))];
+ if(s.fontMix!=='none'&&s.secondaryFont)loads.push(document.fonts.load(fontString({...s,font:s.secondaryFont},32)));
+ await Promise.race([Promise.allSettled(loads),new Promise(resolve=>setTimeout(resolve,3000))]);
+ await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]);
+}
 async function download(){
  const btn=$('#download'),controls=Array.from(document.querySelectorAll('.workspace button,.workspace input,.workspace select,.workspace textarea')),disabledBefore=controls.map(el=>el.disabled);
  controls.forEach(el=>el.disabled=true);btn.setAttribute('aria-busy','true');btn.textContent='Preparing PNG…';$('#status').textContent='Preparing your high-resolution PNG. Please wait.';
