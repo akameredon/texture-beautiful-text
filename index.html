@@ -330,8 +330,8 @@ function svgForExport(){
    if(value&&value!=='none')node.textContent=value;
    if(prepend)target.insertBefore(node,target.firstChild);else target.append(node);
   };
-  addPseudo('::before',true);
   const sourceChildren=Array.from(source.children),targetChildren=Array.from(target.children);
+  addPseudo('::before',true);
   sourceChildren.forEach((child,index)=>{if(targetChildren[index])copyStyles(child,targetChildren[index])});
   addPseudo('::after',false);
  };
