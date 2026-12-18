@@ -479,3 +479,33 @@ Owner direction: finish the phase quickly for a public-user launch, with a very 
 - Static source inspection confirmed 30 unique recipe rows across five collections and three native expandable advanced sections.
 - The web retrieval path could not access the preview, and no interactive browser session was run. READY is a successful deployment/build state, not proof that client-side interactions or exports work.
 - Phase 2 remains IN PROGRESS pending runtime acceptance, export checks and remaining composition scope. Production URL remains unchanged.
+
+### Phase 2 quality benchmark — editorial-grade, public-figure-ready experience (2026-12-18)
+
+Owner direction: treat a hypothetical first-use by Barack Obama as a demanding quality benchmark, not as an endorsement, partnership, commitment or promised promotion. TEXTURE must earn sharing through product quality. Do not use his name, likeness, quote, logo, implied approval or affiliation in product marketing without explicit authorization.
+
+**Product quality principles**
+1. **Immediate clarity:** one primary action and one obvious path: write → choose a design → preview → export/share. No tutorial required for the basic flow.
+2. **Editorial restraint:** excellent typography, intentional whitespace, disciplined colour, alignment and hierarchy. Avoid visual noise, gratuitous gradients, excessive decoration and novelty effects that weaken readability.
+3. **Content first:** the user's words remain the hero. Designs support the message rather than compete with it.
+4. **Premium defaults:** curated presets must look finished before customisation; no awkward line breaks, clipped text, inconsistent margins, low contrast or weak signatures.
+5. **Progressive disclosure:** beginner controls stay simple; advanced colour, typography and finishing options remain discoverable and accessible.
+6. **Trustworthy output:** exported PNG and copied content must match the preview; dimensions, sharpness, text wrapping, colour and signature are checked at target sizes.
+7. **Inclusive usability:** keyboard access, screen-reader labels, visible focus, contrast checks, mobile touch targets, responsive layouts and reduced-motion respect.
+8. **Fast and private:** no account required for the core experience; no unnecessary tracking or AI dependency; clear local-data behavior and reliable performance on ordinary phones.
+9. **Share-worthy result:** each design should look intentional in a real social feed, presentation, message or print context; include clean export and attribution options without forced branding.
+10. **Proof before promotion:** independent first-time-user testing, documented defects, and verified public access before any marketing campaign.
+
+**Release acceptance additions (newly authored):**
+- P2-QUALITY01 — a first-time tester can create and export a polished design without instruction.
+- P2-QUALITY02 — at least 10 representative messages (short, long, emoji, multiline, multilingual) render without clipping or awkward overflow across mobile and desktop.
+- P2-QUALITY03 — every featured preset passes visual review for hierarchy, spacing, legibility and intentional composition.
+- P2-QUALITY04 — preview/export parity is verified for every export format and representative preset.
+- P2-QUALITY05 — primary flow works on narrow mobile screens with accessible labels, keyboard operation and adequate touch targets.
+- P2-QUALITY06 — a small independent test group can complete the core task and explain the next action without coaching.
+- P2-QUALITY07 — public URL opens without team SSO or authentication for the core product.
+- P2-QUALITY08 — privacy, data retention, attribution and third-party font behavior are explained honestly.
+- P2-QUALITY09 — no broken controls, dead-end buttons, placeholder copy or misleading success messages remain.
+- P2-QUALITY10 — launch assets and claims describe actual verified capabilities only.
+
+These criteria are additional to the existing Phase 2 scope. They do not sign off Phase 2 or authorize production promotion.
