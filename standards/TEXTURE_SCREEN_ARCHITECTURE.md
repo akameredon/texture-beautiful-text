@@ -177,7 +177,7 @@ The intended order is:
 
 **Purpose:** choose the overall visual personality.
 
-- The gallery currently presents 15 distinct styles (the original nine plus six qualified additions); its governed target remains 25 total, leaving ten further qualified additions.
+- The gallery currently presents 25 distinct styles: the original nine, six Build 03 additions and ten Build 04 additions. Six featured cards are visible initially; Browse all reveals the full 25-card catalogue.
 - Present a limited featured set initially, with a deliberate “Browse all styles” affordance.
 - Each card uses a representative sample that communicates its actual composition, not merely the letters “Aa” in a different colour.
 - Each style must have a short human-readable description and an identifiable visual signature.
@@ -324,7 +324,7 @@ Acceptance:
 | P2.1.3-01 | Workspace | Mobile single column; desktop editor/preview split | Existing responsive workspace | Reconcile exact DOM/focus order and validate screenshots |
 | P2.1.3-02 | Writing | First action, visible counter and 1,200 limit | Existing textarea/counter | Refine hierarchy, empty/limit states and microcopy |
 | P2.1.3-03 | Recipes | Featured cards + searchable collection browser | 30 recipes, 5 collections, visual browser | Visual polish, state and interactive acceptance |
-| P2.1.3-04 | Styles | Featured gallery + browse-all for 25 | 15 visual style cards in Build 03 | Keep all 15; add ten more only after individual design qualification |
+| P2.1.3-04 | Styles | Featured gallery + browse-all for 25 | 25 visual style cards in Build 04; six featured, 25 on expansion | Catalogue target met; future additions require new owner-approved scope |
 | P2.1.3-05 | Canvas | Four ratio cards with dimensions | 4 visual format cards | Browser interaction and accessibility acceptance |
 | P2.1.3-06 | Advanced | Three optional intent-based disclosures | Three advanced groups | State, keyboard, spacing and responsive refinement |
 | P2.1.3-07 | Preview | Large, central, ratio-preserving artwork | Existing live preview | Improve visual hierarchy and all rendering states |
