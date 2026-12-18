@@ -22,6 +22,4 @@ jobs:
       - name: Install Chromium
         run: "$RUNNER_TEMP/texture-browser/node_modules/.bin/playwright" install --with-deps chromium
       - name: Run browser and export acceptance suite
-        run: node scripts/texture-browser-qa.cjs
-        env:
-          NODE_PATH: ${{ runner.temp }}/texture-browser/node_modules
+        run: NODE_PATH="$RUNNER_TEMP/texture-browser/node_modules" node scripts/texture-browser-qa.cjs
