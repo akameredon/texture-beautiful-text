@@ -78,7 +78,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   await page.locator('#fontMix').selectOption('alternate'); await page.locator('#font').selectOption('DM Sans'); await page.locator('#secondaryFont').selectOption('Playfair Display');
   const formats=[['story',1080,1920],['portrait',1080,1350],['square',1080,1080],['landscape',1920,1080]];
   for(const [format,width,height] of formats){
-   await page.locator('#canvasOptions button[data-format="' + format + '"]').click(); const dl=page.waitForEvent('download'); await page.locator('#download').click(); const download=await dl,path=await download.path(),png=fs.readFileSync(path);
+   await page.locator('#canvasOptions button[data-format="' + format + '"]').click(); const dl=page.waitForEvent('download',{timeout:20000}); await page.locator('#download').click(); await page.waitForFunction(()=>{const status=document.querySelector('#status').textContent;return status.includes('PNG export created')||status.includes('PNG export failed')||status.includes('PNG export unavailable')},{timeout:20000}).catch(()=>{}); const download=await dl,path=await download.path(),png=fs.readFileSync(path);
    check(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),format+' export has PNG signature');
    check(png.readUInt32BE(16)===width&&png.readUInt32BE(20)===height,format+' PNG has exact dimensions');
    const decoded=await page.evaluate(async b64=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();return [img.naturalWidth,img.naturalHeight]},png.toString('base64'));
