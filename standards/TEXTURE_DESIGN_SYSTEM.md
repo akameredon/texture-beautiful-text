@@ -3,7 +3,7 @@
 **Status:** DESIGNED — specification approved for implementation work; not evidence of a complete code refactor.  
 **Product:** TEXTURE — Words, with feeling.  
 **Scope:** Phase 2, P2.1.2.  
-**Baseline inspected:** `phase-1/undeferred-remediation`, Build 03 source snapshot.  
+**Baseline inspected:** `phase-1/undeferred-remediation`, Build 04 source snapshot.  
 **Current implementation:** `index.html`; this document describes the target system and records the existing foundation.
 
 ## 1. Purpose and design principles
@@ -193,7 +193,7 @@ Automated scans are necessary but not certification. VoiceOver, NVDA, TalkBack a
 
 - **Styles:** visual gallery with featured choices and browse-all. Do not expose the entire library as a dense wall of equal-weight buttons.
 - **Recipes:** retain all 30 current definitions and five collections. Preserve search/filter and featured cards. Applying a recipe must preserve user text.
-- **Style library target:** 25 distinct styles total. The original nine styles remain intact; Build 03 brings the current catalogue to 15 by adding Cinematic, Botanical, Retro, Atelier, Monochrome and Aurora. Ten further styles may be added only when each has a meaningful visual identity, use case, composition treatment, typography specification, responsive behavior and preview/export tests. Do not add hue-only or font-only duplicates.
+- **Style library target:** 25 distinct styles total. Build 04 completes the catalogue: the original nine and the six Build 03 additions remain, plus Coastal, Art Deco, Pastel, Industrial, Heritage, Neon, Nordic, Desert, Cyberpunk and Newspaper. All 25 have individual theme definitions, gallery cards and visual treatments. Future additions require a separately approved target and the same distinctness, use-case, typography, responsive and preview/export qualification.
 - **Canvas:** retain the four validated formats: Story 1080×1920, Portrait 1080×1350, Square 1080×1080 and Landscape 1920×1080. New presets require current authoritative platform evidence and output tests.
 - **Advanced tools:** remain grouped under descriptive progressive disclosures; preserve a clear first-use path.
 
