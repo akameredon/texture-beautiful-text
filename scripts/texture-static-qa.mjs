@@ -45,6 +45,11 @@ for (const contract of ['function compositionText(','function isHighlightedWord(
 }
 assert.ok(html.includes('probe.naturalWidth*probe.naturalHeight>25000000'), 'local image pixel-count limit is enforced');
 assert.ok(html.includes('hasHighlights?contrastRatio'), 'highlight text contrast is included in the warning');
+assert.ok(html.includes('async function canvasForExport(s)'), 'PNG export uses a native Canvas 2D renderer');
+assert.ok(html.includes('async function blobFromCanvas(canvas)'), 'PNG export has a canvas-to-blob and data URL fallback');
+assert.ok(html.includes('return blobFromCanvas(await canvasForExport(s))'), 'image clipboard uses the same renderer');
+assert.ok(!html.includes('<foreignObject'), 'PNG export does not depend on SVG foreignObject rendering');
+assert.ok(html.includes('navigator.canShare({files:[file]})'), 'iOS supports the native Save Image / Files share sheet');
 
 const csp = vercel.headers?.flatMap((entry) => entry.headers || []).find((header) => header.key === 'Content-Security-Policy')?.value || '';
 assert.ok(csp.includes("img-src 'self' data: blob:"), 'CSP permits local data/blob image rendering');
