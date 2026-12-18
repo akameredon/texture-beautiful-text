@@ -895,3 +895,10 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Project production domains remain unchanged. Production-target deployment inventory still returns only `dpl_EZss78UanPAT1RZwJqvrhr22Ji9z`, READY, and marked as a rollback candidate.
 - The exact deployed response headers were not fetched because doing so through the available protected-preview fetch route would create a temporary bearer share link. The app's exact header configuration passed the local HTTP/CSP simulation; deployed response-header verification remains an explicit pending gate.
 - No production deployment, alias, database or data was changed.
+
+### Final security scan after release documentation update
+
+- Source head scanned: `316f0d5a7adbfd3493ce29282847a0b2670f73ad`.
+- Gitleaks 8.30.1: 115 commits / approximately 431.97 KB scanned; zero leaks.
+- Semgrep: 127 rules across 15 tracked files; zero findings and zero scan errors.
+- The following final commit only updates the security scan record; no application source or deployment configuration changed after this scan.
