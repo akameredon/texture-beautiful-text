@@ -603,3 +603,14 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Invocation limitation: plugin creation and read-back do not prove that its instructions are automatically injected into every future chat or every model turn. Use it as the mandatory TEXTURE workflow and ensure the plugin is available/selected in future work; verify invocation rather than claiming invisible enforcement.
 - The detailed standard and bundled skill are related but separately stored: the GitHub document is the canonical full policy; the plugin skill is the operational instruction package.
 - This standard does not change phase status, production aliases, SSO protection, or release permissions. Phase 2 remains IN PROGRESS.
+
+### Canonical product and delivery roadmap established — 2026-12-18
+
+- Canonical roadmap: `PRODUCT_ROADMAP.md`.
+- Commit: `0fa68ba380f4852ed13b3fc01d82953696a7905f`.
+- The existing `ROADMAP.md` is retained as the historical 50-step feature backlog; it is not deleted or misrepresented as the phase-control document.
+- `PRODUCT_ROADMAP.md` governs product definition, information architecture, visual system, style/recipe/canvas policy, Colour Symphony dependency architecture, technical modules, accessibility, performance, phased delivery, traceability, fail-closed gates and immediate execution queue.
+- Current state preserved: Phase 1 PASSED WITH ACCEPTED LIMITATIONS; Phase 1.1 remediation evidence recorded with external verification limitations; Phase 2 IN PROGRESS; Phases 3–5 NOT STARTED.
+- Immediate next work is Phase 2.1.1: re-audit current source and rendered state, followed by design-system specification, screen architecture, front-end redesign and verification.
+- No production aliases, deployment protection, phase status or release permissions changed.
+- This roadmap is a management and architecture baseline, not a claim that its planned features have already been implemented.
