@@ -27,4 +27,9 @@ jobs:
       - name: Install browser engine
         run: $RUNNER_TEMP/texture-browser/node_modules/.bin/playwright install --with-deps ${{ matrix.browser }}
       - name: Run browser and export acceptance suite
-        run: NODE_PATH="$RUNNER_TEMP/texture-browser/node_modules" BROWSER=${{ matrix.browser }} node scripts/texture-browser-qa.cjs
+        run: |
+          if [ "${{ matrix.browser }}" = "webkit" ]; then
+            NODE_PATH="$RUNNER_TEMP/texture-browser/node_modules" node scripts/texture-webkit-export-qa.cjs
+          else
+            NODE_PATH="$RUNNER_TEMP/texture-browser/node_modules" BROWSER=${{ matrix.browser }} node scripts/texture-browser-qa.cjs
+          fi
