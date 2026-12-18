@@ -902,3 +902,126 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Gitleaks 8.30.1: 115 commits / approximately 431.97 KB scanned; zero leaks.
 - Semgrep: 127 rules across 15 tracked files; zero findings and zero scan errors.
 - The following final commit only updates the security scan record; no application source or deployment configuration changed after this scan.
+
+
+
+## Latest delegated-execution addendum — 2026-12-18
+
+This addendum supersedes earlier Phase 2 snapshots in this register where they conflict. It records the isolated Phase 2 composition build; it does not change production or grant launch approval.
+
+### Current work package
+- Branch: phase-2/90-percent-execution.
+- Draft review: https://github.com/akameredon/texture-beautiful-text/pull/2
+- Application preview source commit: afdead7cf8fa5352c5a76137df41118993b7999e; subsequent branch commits update project-control/roadmap documentation only.
+- Vercel preview: https://texture-beautiful-text-ezprng08i.vercel.app; deployment dpl_DhFn1TwbqdigUwppQncm4zdgJHpP; state READY; target is preview (null target); source is the exact branch head above. SSO protection remains enabled. This is not a public unauthenticated release.
+- Production alias, production deployment, account access, secrets, billing and database were not changed.
+
+### Implemented in this package
+- Full-text, first-word hero composition and initials composition. Original writing remains in the editor; composition mode changes only the artwork text.
+- Word highlighting with configurable background and foreground colours.
+- Grid, dot and diagonal pattern backgrounds.
+- Local-only PNG/JPEG/WebP background image selection, 5 MB file-size limit and 25-megapixel decoded-image limit. The selected image remains in browser memory and is embedded into the SVG/PNG and rich-HTML output; no image-upload service is used.
+- Shared composition settings are consumed by preview and SVG/PNG export; SVG word-highlight rectangles and local image/pattern layers are emitted for output. Rich HTML clipboard was updated to retain highlight and background treatments.
+- Contrast warning now includes the chosen highlight foreground/background pair when highlights are enabled. Background-image contrast remains a manual visual check because image pixels vary.
+- Existing 25 styles, 30 recipe definitions and four canvas dimensions retained.
+- No new runtime package dependency.
+
+### Verification performed in this work session
+- Inline application JavaScript parsed successfully with Node/V8 compilation (new Function compile-only; application code was not executed).
+- Static source assertions passed: 66 unique HTML IDs, 28 label targets resolve, 25 style definitions, 30 recipe definitions, four expected canvas formats, 10 composition/export contract assertions, and CSP data/blob image allowance.
+- Static QA script itself parsed successfully. A dependency-free GitHub Actions workflow was added, but the GitHub workflow-run lookup returned no run records; CI execution is therefore UNVERIFIED, not passed.
+- Vercel build reached READY for the exact branch head.
+- No browser interaction, visual screenshot comparison, real PNG decode/readback, clipboard paste, device test, screen-reader test or independent usability session has yet been run against this new build.
+
+### Remaining Phase 2 gates
+1. Browser regression for all three composition modes, word highlights, all three patterns and local image upload/clear, including export and rich clipboard parity.
+2. Mixed-font/editorial hierarchy treatment remains open; no claim that the full composition scope is complete.
+3. Test local-image failure cases: malformed image, wrong MIME, over-5-MB file, over-25-MP dimensions, decode failure, memory pressure and clear/reselect.
+4. Test highlighted words across wrapping, repeated spaces, punctuation, case differences, Unicode graphemes and multiple lines; verify text contrast warning and SVG rectangle geometry.
+5. Verify preview/export visual parity and exact PNG dimensions for all four formats and the new treatments.
+6. Run keyboard/focus/reduced-motion and WCAG 2.2 AA checks; perform physical device and real assistive-technology acceptance where available.
+7. Reconcile remaining design-token migration and independent first-time-user usability.
+
+### Current ruling
+- Phase 2: IN PROGRESS; new composition implementation slice committed and protected preview built.
+- Static source verification: PASS for the checks listed above.
+- Runtime/browser acceptance: NOT RUN.
+- CI workflow execution: UNVERIFIED.
+- Phase 2 acceptance: NOT PASSED.
+- Production launch: NOT CLEARED.
+
+Do not label Phase 2 90% accepted until runtime regression, visual/export parity and the required accessibility/usability evidence are complete. The next delegated task is the browser acceptance pass on the protected preview; if a metered browser tool would incur spend, do not incur it without owner approval.
+
+
+## 2026-12-18 — Mixed-font composition and browser-suite build addendum
+
+**Branch:** `phase-2/90-percent-execution`  
+**Application source commit:** `bf04ea930e365ca1246df3ea9b8ff36d7359d13a`  
+**Latest branch head at this addendum:** `b54da1654ea5bd0f277c223e7923688265b86954`  
+**Preview:** `https://texture-beautiful-text-c0tb37s8e.vercel.app`  
+**Vercel deployment:** `dpl_FAw6HT2NkZ9Lhi8k2Uuy9ecb2Nby` — READY, target `null` (preview only).
+
+### Implementation added
+- Font pairing controls: one font, alternating words, and first-word/supporting-text pairing.
+- Word-aware text measurement and wrapping account for the selected font assigned to each word.
+- Per-word font assignments are applied to live preview glyphs, SVG (and therefore PNG) export, and rich HTML clipboard output.
+- Added a dependency-isolated Chromium browser acceptance script covering the 25-style gallery, 30 recipes, composition modes, mixed-font selection/wrapping, highlights, patterns, local image valid/invalid/oversize/decode cases, four PNG dimensions and decode, clipboard readback, responsive widths, keyboard focus, reduced motion, and page errors.
+- No production deployment, alias, project protection, database, billing, analytics, or secret changes.
+
+### Evidence and limitations
+- Inline application JavaScript compiles successfully with `new Function` against the fetched branch source.
+- Static inspection confirms 68 unique HTML IDs and zero duplicate IDs.
+- The Chromium suite is committed but has **not** produced browser results. GitHub Actions run `50248259524` / run number 36 completed with failure and returned zero jobs; no browser assertions can be called passed from that run.
+- The protected Vercel preview is READY and matches branch head `b54da1654ea5bd0f277c223e7923688265b86954`; browser interaction against that protected deployment has not been performed.
+- No metered external browser session was opened. A connected, approved browser session or successful non-metered CI execution is still required for real browser evidence.
+- Physical iOS/Android, native Safari, VoiceOver/NVDA/TalkBack, independent usability, visual screenshot comparison, and full accessibility review remain outstanding.
+
+### Acceptance ruling
+- Mixed-font implementation: **IMPLEMENTED — RUNTIME ACCEPTANCE PENDING**.
+- Browser/export suite: **AUTHORED — EXECUTION NOT VERIFIED**.
+- Phase 2: **IN PROGRESS / NOT ACCEPTED**. Keep PR #2 in draft. No merge or production promotion.
+- Phases 3, 4 and 5: **NOT STARTED**. This work is not a claim that the whole product is 90% complete.
+
+
+## 2026-12-18 — Chromium acceptance run: release blocked
+
+**Run:** GitHub Actions run `50248927713` (run 36), job `154979263678`  
+**Source commit:** `c5d5a5ffb53cd39d761e4f84bdfa91377cfad836`  
+**Runner:** Ubuntu 24.04; Chromium installed successfully.
+
+- Dependency-free static QA: PASS.
+- Playwright install and Chromium installation: PASS.
+- Browser/export suite: **FAIL — 100 assertions executed, 5 failures**.
+- Mixed-font rendering, mixed-font word pairing/wrapping, all four PNG export signatures/dimensions/decode assertions, and most interactive checks passed in this run.
+- Clipboard fallback/readback assertions failed. The test output does not yet establish whether the failure is a test harness issue or application behavior; investigate actual clipboard payload and operation status before classifying.
+- Horizontal overflow assertions failed at 320px, 360px and 390px. This is a genuine release blocker until diagnosed and corrected.
+- Do not infer a 95% product pass rate from assertion count; the suite is a partial automated scope, not the complete acceptance matrix.
+
+### Release decision
+**Production promotion DENIED pending remediation and a successful rerun.** The owner’s explicit request to deploy does not override the previously stated evidence gate: production remains held until browser/export acceptance evidence exists. PR #2 remains draft and unmerged. Preview only; production aliases and configuration unchanged. Phases 3–5 remain NOT STARTED and are outside this Phase 2 build.
+
+
+## 2026-12-18 — Investor-readiness preparation and cross-browser status
+
+**Branch:** `phase-2/90-percent-execution`  
+**Investor preparation files:** `investor/README.md`, `01-investment-brief.md`, `02-pitch-deck-narrative.md`, `03-financial-model.md`, `04-data-room-checklist.md`, `05-validation-plan.md`.
+
+### Investor preparation delivered
+- Added an evidence-based investor preparation room with an investment brief, pitch-deck narrative, financial-model specification, data-room checklist and 90-day validation plan.
+- Updated the README to reflect the current 25-style product catalogue and link the investor preparation room.
+- The materials position TEXTURE as a working, early-stage text-composition product seeking potential equity/strategic investment while founder retains ownership; they do not represent a priced round, binding offer or approved valuation.
+- Unknowns remain explicitly marked: revenue, customers, active users, retention, conversion, CAC, pricing validation, market sizing, legal entity, cap table, IP assignments, registered IP and valuation. No such facts were invented.
+
+### Browser evidence — latest observed run
+- GitHub Actions run ID: `50251503380`.
+- Static source checks: PASS in Chromium, Firefox and WebKit jobs.
+- Browser acceptance: Chromium job PASS; Firefox job PASS; WebKit job was still IN PROGRESS at the time of this record.
+- Do not declare the complete cross-browser suite green until the WebKit job and overall workflow conclude successfully.
+- External physical-device, native Safari/iOS, real-world clipboard destinations, assistive-technology and independent usability evidence remain outstanding.
+
+### Investor and release ruling
+- Investor materials are **prepared as a draft evidence room**, not final diligence clearance.
+- Product status remains **working product / pre-traction evidence not supplied**.
+- Do not claim product-market fit, revenue, customer traction, valuation, registered IP or investment commitments without evidence.
+- Do not merge PR #2 or promote production solely because the investor package exists. Keep the production release gate tied to complete browser and release evidence.
+- No production aliases, project security settings, billing, database, analytics, secrets or existing user data were changed by this investor-preparation work.

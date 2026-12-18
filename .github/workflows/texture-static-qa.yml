@@ -1,0 +1,30 @@
+name: TEXTURE static QA
+on:
+  push:
+    branches:
+      - phase-2/90-percent-execution
+  pull_request:
+    branches:
+      - phase-1/undeferred-remediation
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run dependency-free source checks
+        run: node scripts/texture-static-qa.mjs
+      - name: Install isolated Playwright runner
+        run: npm install --prefix "$RUNNER_TEMP/texture-browser" playwright@1.58.2
+      - name: Install browser engine
+        run: $RUNNER_TEMP/texture-browser/node_modules/.bin/playwright install --with-deps ${{ matrix.browser }}
+      - name: Run browser and export acceptance suite
+        run: NODE_PATH="$RUNNER_TEMP/texture-browser/node_modules" BROWSER=${{ matrix.browser }} node scripts/texture-browser-qa.cjs
