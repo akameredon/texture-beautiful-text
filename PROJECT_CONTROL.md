@@ -509,3 +509,33 @@ Owner direction: treat a hypothetical first-use by Barack Obama as a demanding q
 - P2-QUALITY10 — launch assets and claims describe actual verified capabilities only.
 
 These criteria are additional to the existing Phase 2 scope. They do not sign off Phase 2 or authorize production promotion.
+
+### Phase 2 deep QA and accessibility remediation — 2026-12-18
+
+**Source fix:** commit `3703ec8a58174a18ebf761f9a77fbe3469221d8b`; `index.html` blob `d4f4d04a2a69abe4e15cc9facd90fd425aef4f7b`.
+
+**Defects discovered and fixed**
+- Automated axe-core WCAG 2.2 AA scan of the default screen found four text-contrast failures: header tagline (4.36:1), hero copy (4.22:1), selected-style description (4.23:1), and footer (2.95:1). Darkened the shared muted text colour and footer colour. A repeat automated scan reported zero violations.
+- Automated target-size scan found the direct per-glyph keyboard buttons were too small and too tightly packed for reliable touch access. Removed each tiny glyph from the tab order; direct pointer selection remains available. Added a full-width, keyboard-operable letter-position slider with a 32px minimum control height as the accessible alternative. Colour application, reset and per-grapheme overrides continue to work.
+
+**New Phase 2 browser acceptance evidence (local candidate source, headless Chromium 161.0.8219.4)**
+- All 30 recipe choices applied successfully; all 30 preserved the user's original text, rendered visible text, and updated the applied-state message.
+- All 30 recipes exported actual PNG files. The test rotated through Story 1080×1920, Portrait 1080×1350, Square 1080×1080 and Landscape 1920×1080; every file had a valid PNG signature and exact expected dimensions.
+- Ten text fixtures rendered: single character, ordinary phrase, multiline paragraph, emoji, non-Latin text, 1,200-character input, long unbroken token, blank lines, typographic quotation and punctuation-rich sentence.
+- Responsive widths 320, 360, 390, 768 and 1280 CSS px: no horizontal overflow after layout settled.
+- Recipe first-use flow: 30 options present, all three advanced sections closed by default, opening the advanced section works, square PNG download succeeds, no uncaught page errors.
+- Letter editor regression: pointer selection, slider selection, keyboard arrow movement, custom colour application and reset all passed; no page errors.
+- Axe-core scan on the default view and with advanced sections open: zero automated WCAG 2.2 A/AA violations (24 rules passed; two checks incomplete and require human/manual review). This is not certification or a substitute for VoiceOver/NVDA/TalkBack and independent human review.
+- Browser tests ran against the checked-out branch source via local file origin; they do not prove the currently deployed preview has this fix until a matching Vercel preview is created and fetched.
+
+**Remaining open gates (not waived)**
+- Physical iPhone/iOS Safari and Android/Chrome tests.
+- VoiceOver, NVDA and TalkBack sessions plus independent accessibility review.
+- Real-device performance, memory and long-session tests.
+- Exact historic names and complete implementation/acceptance of the approved 208-item Colour Symphony inventory remain unresolved; do not invent the missing original names.
+- Phase 2 composition scope still includes single-word/initials treatments, highlighted-word backgrounds, mixed-font/editorial composition and image/pattern backgrounds with readable overlays; these have not been implemented or accepted as deferred by the owner.
+- Preview must be redeployed from this source commit, and deployed source must be fetched and verified.
+- Small independent first-time-user comprehension test remains outstanding.
+- Previous metered browser-session cost remains UNKNOWN; the earlier billing lookup returned costs_not_found. Do not claim zero spend.
+
+**Disposition:** the identified accessibility defects are fixed and the Phase 2 recipe path has strong local Chromium evidence. Phase 2 remains IN PROGRESS; no phase closure, production promotion or public launch is authorized by this entry.
