@@ -84,13 +84,13 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   }
   await page.locator('#canvasOptions [data-format="square"]').click(); await page.locator('#copyStyle').click();
   await page.waitForFunction(() => document.querySelector('#status').textContent.includes('Copied HTML formatting'));
-  const clipboard=await page.evaluate(async()=>{const items=await navigator.clipboard.read();let htmlText='',plainText='';for(const item of items){if(item.types.includes('text/html'))htmlText=await(await item.getType('text/html')).text();if(item.types.includes('text/plain'))plainText=await(await item.getType('text/plain')).text();}return {htmlText,plainText};}).catch(()=>({htmlText:'',plainText:''}));
+  const clipboard=await page.evaluate(async()=>{try{const items=await navigator.clipboard.read();let htmlText='',plainText='',types=[];for(const item of items){types.push(...item.types);if(item.types.includes('text/html'))htmlText=await(await item.getType('text/html')).text();if(item.types.includes('text/plain'))plainText=await(await item.getType('text/plain')).text();}return {htmlText,plainText,types};}catch(error){return {htmlText:'',plainText:'',types:[],error:error.name+': '+error.message};}});
   check(clipboard.htmlText.includes('font-family')&&clipboard.htmlText.includes('Playfair Display'),'rich clipboard contains mixed font styling');
-  check(clipboard.plainText.includes('Love makes a home'),'rich clipboard includes plain-text fallback');
+  check(clipboard.plainText.includes('Love makes a home'),'rich clipboard includes plain-text fallback: '+JSON.stringify({types:clipboard.types,plain:clipboard.plainText,error:clipboard.error,source:await page.locator('#copy').inputValue()}));
   await page.locator('#copyPlain').click();
   await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Plain text copied'));
-  const plain=await page.evaluate(()=>navigator.clipboard.readText()).catch(()=>'');
-  check(plain.includes('Love makes a home'),'plain clipboard readback matches source');
+  const plainResult=await page.evaluate(async()=>{try{return {text:await navigator.clipboard.readText()}}catch(error){return {text:'',error:error.name+': '+error.message}}});
+  check(plainResult.text.includes('Love makes a home'),'plain clipboard readback matches source: '+JSON.stringify({plain:plainResult.text,error:plainResult.error,source:await page.locator('#copy').inputValue()}));
   await page.locator('#copyImage').click();
   await page.waitForFunction(() => document.querySelector('#status').textContent.includes('clipboard'));
   const imageClipboard=await page.evaluate(async()=>{const items=await navigator.clipboard.read();for(const item of items)if(item.types.includes('image/png')){const blob=await item.getType('image/png');return {type:blob.type,size:blob.size};}return null;}).catch(()=>null);
