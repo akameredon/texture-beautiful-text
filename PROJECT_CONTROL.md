@@ -877,3 +877,10 @@ These criteria are additional to the existing Phase 2 scope. They do not sign of
 - Clipboard regression with Chromium permission grants: Copy Plain Text returned the exact original text; Copy with Style produced `text/html` and `text/plain` clipboard types, and an actual paste into a contenteditable target retained styled spans and the supplied text; Copy as Image returned `image/png`. PASS.
 - The clipboard test uses a local Chromium browser and is not an external iOS/Safari or third-party app certification.
 - The local response-header simulation validates the header configuration and CSP compatibility, not the actual protected Vercel response. Exact deployed response headers remain pending because the preview is SSO-protected and no temporary public share bypass was created.
+
+### Final Build 04 static-scan rerun (2026-12-18)
+
+- Exact source head scanned: `9daeb3d1ce3e686aca29ff8e523cbdff46e45ad7`.
+- Gitleaks 8.30.1 scanned 111 commits / approximately 429.84 KB: zero leaks.
+- Semgrep scanned 15 tracked files with 127 rules across JavaScript, HTML/multilang and JSON: zero findings, zero blocking findings, zero scan errors.
+- JavaScript source parse and `vercel.json` JSON parse: PASS.
